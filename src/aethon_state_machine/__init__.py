@@ -1,5 +1,13 @@
 """aethon-state-machine: pure state machine + Redis Streams event infrastructure."""
 
+from aethon_state_machine.delegation_channel import (
+    DelegationChannel,
+    DelegationRequest,
+    DelegationResponse,
+    build_delegation_request,
+    check_delegation_timeouts,
+    parse_delegation_response,
+)
 from aethon_state_machine.dispatcher import CommandDispatcher
 from aethon_state_machine.event_store import (
     GLOBAL_PIPELINE_STREAM,
@@ -38,6 +46,12 @@ from aethon_state_machine.transition import (
 __all__ = [
     "ACTIVE_THRESHOLD",
     "Action",
+    "DelegationChannel",
+    "DelegationRequest",
+    "DelegationResponse",
+    "build_delegation_request",
+    "check_delegation_timeouts",
+    "parse_delegation_response",
     "Command",
     "CommandDispatcher",
     "DECLARED_FIELDS",
