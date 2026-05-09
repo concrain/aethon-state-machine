@@ -4,17 +4,23 @@ from typing import Any
 
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.label_syncer import GitLabLabelSyncer
+from aethon_state_machine.story_hash import validate_fields
 
 _PROJECTOR_GROUP = "cg:projector"
 _PROJECTOR_CONSUMER = "projector-worker"
 
-# Fields in each event that map directly to the state hash
+# Fields in each event that map directly to the state hash (AC-6: must be
+# a subset of StoryHash DECLARED_FIELDS — validate_fields() enforces this).
 _DIRECT_FIELDS = (
     "state",
-    "retry_count",
-    "last_pass",
-    "last_reason_code",
+    "version",
     "last_action_ts",
+    "retry_count",
+    "pass",            # WorkerVerdict outcome; "pass" is the Redis key name
+    "last_reason_code",
+    "work_completed",       # AC-9: WorkerVerdict evidence block
+    "problems_outstanding", # AC-9: WorkerVerdict evidence block
+    "graphify_ref",         # AC-9: WorkerVerdict evidence block
     "branch_name",
     "mr_iid",
 )
@@ -48,6 +54,7 @@ class Projector:
         old_state = old_state_raw.decode() if isinstance(old_state_raw, bytes) else old_state_raw
         update = {k: event[k] for k in _DIRECT_FIELDS if k in event}
         if update:
+            validate_fields(update)  # AC-6: raises StoryHashFieldError on undeclared key
             self._redis.hset(hash_key, mapping=update)
         new_state = event.get("state")
         if self._syncer is not None and new_state is not None:
