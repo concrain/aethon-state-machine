@@ -112,5 +112,12 @@ def transition(
             return TransitionResult(State.Blocked, Action.ReEnqueue)
         return TransitionResult(State.Founder_Escalated, Action.NoOp)
 
+    if current_state == State.Imaged:
+        if event_type == "SkipDeploy":
+            return TransitionResult(State.Closed, Action.Close)
+        if event_type == "StartDeploy":
+            return TransitionResult(State.Deployed, Action.Deploy)
+        return TransitionResult(State.Imaged, Action.NoOp)
+
     # Default fallthrough
     return TransitionResult(current_state, Action.NoOp)

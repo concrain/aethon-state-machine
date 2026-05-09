@@ -275,3 +275,29 @@ def test_retry_ceiling_env_default_is_three() -> None:
     """Default RETRY_CEILING is 3 (no env override)."""
     from aethon_state_machine.transition import RETRY_CEILING
     assert RETRY_CEILING == 3
+
+
+# ---------------------------------------------------------------------------
+# Imaged state transitions (DEV-173)
+# ---------------------------------------------------------------------------
+
+
+def test_imaged_skip_deploy_goes_to_closed() -> None:
+    """SkipDeploy event from Imaged → Closed + Close."""
+    result = transition(State.Imaged, "SkipDeploy", pass_=False, retry_count=0)
+    assert result.next_state == State.Closed
+    assert result.action == Action.Close
+
+
+def test_imaged_start_deploy_goes_to_deployed() -> None:
+    """StartDeploy event from Imaged → Deployed + Deploy."""
+    result = transition(State.Imaged, "StartDeploy", pass_=False, retry_count=0)
+    assert result.next_state == State.Deployed
+    assert result.action == Action.Deploy
+
+
+def test_imaged_unknown_event_is_noop() -> None:
+    """Unknown event from Imaged → Imaged + NoOp (fail-open)."""
+    result = transition(State.Imaged, "UnknownEvent", pass_=False, retry_count=0)
+    assert result.next_state == State.Imaged
+    assert result.action == Action.NoOp
