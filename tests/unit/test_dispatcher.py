@@ -1,9 +1,10 @@
-"""Unit tests for CommandDispatcher retry_count Redis integration."""
+"""Unit tests for CommandDispatcher retry_count Redis integration and rule registry wiring."""
 
 from unittest.mock import MagicMock
 
 import pytest
 
+from aethon_rule_registry.models import RuleAction as RegistryRuleAction, RuleMatch
 from aethon_state_machine.dispatcher import (
     CommandDispatcher,
     _increment_retry_count,
@@ -83,3 +84,77 @@ def test_dispatch_no_re_enqueue_does_not_increment() -> None:
     result = dispatcher.dispatch("DEV-155", event)
     assert result.action == Action.DispatchWorker2
     redis.hincrby.assert_not_called()
+
+
+# ---------------------------------------------------------------------------
+# CommandDispatcher — rule registry wiring (AC-3)
+# ---------------------------------------------------------------------------
+
+
+def _make_dispatcher_with_registry(
+    registry: MagicMock, hget_return: int = 0
+) -> tuple[CommandDispatcher, MagicMock]:
+    redis = MagicMock()
+    redis.hget.return_value = hget_return
+    store = MagicMock()
+    return CommandDispatcher(redis_client=redis, event_store=store, registry=registry), redis
+
+
+def test_registry_escalate_founder_short_circuits() -> None:
+    """credit_balance reason_code → registry returns ESCALATE_FOUNDER → Founder_Escalated."""
+    registry = MagicMock()
+    registry.match.return_value = RuleMatch(
+        action=RegistryRuleAction.ESCALATE_FOUNDER,
+        retry_allowed=False,
+        description="credit balance low",
+    )
+    dispatcher, _ = _make_dispatcher_with_registry(registry)
+    event = {
+        "state": "In_Progress",
+        "pass": "false",
+        "type": "Worker1Completed",
+        "reason_code": "credit_balance_low",
+        "details": "API quota exhausted",
+    }
+    result = dispatcher.dispatch("DEV-156", event)
+    registry.match.assert_called_once_with("credit_balance_low", "API quota exhausted")
+    assert result.next_state == State.Founder_Escalated
+    assert result.action == Action.Escalate
+
+
+def test_registry_escalate_manager_passed_to_transition() -> None:
+    """merge_conflict reason_code → registry returns ESCALATE_MANAGER → passed to transition."""
+    registry = MagicMock()
+    registry.match.return_value = RuleMatch(
+        action=RegistryRuleAction.ESCALATE_MANAGER,
+        retry_allowed=False,
+        description="merge conflict detected",
+    )
+    dispatcher, _ = _make_dispatcher_with_registry(registry)
+    event = {
+        "state": "In_Progress",
+        "pass": "false",
+        "type": "Worker1Completed",
+        "reason_code": "merge_conflict",
+        "details": "conflict in src/main.py",
+    }
+    dispatcher.dispatch("DEV-156", event)
+    registry.match.assert_called_once_with("merge_conflict", "conflict in src/main.py")
+
+
+def test_registry_no_match_passes_none_to_transition() -> None:
+    """Unknown reason_code → registry returns None → rule_match=None → state logic runs."""
+    registry = MagicMock()
+    registry.match.return_value = None
+    dispatcher, _ = _make_dispatcher_with_registry(registry)
+    event = {
+        "state": "In_Progress",
+        "pass": "true",
+        "type": "Worker1Completed",
+        "reason_code": "unknown",
+        "details": "",
+    }
+    result = dispatcher.dispatch("DEV-156", event)
+    registry.match.assert_called_once_with("unknown", "")
+    # No rule match → state machine applies In_Progress + pass=True → DispatchWorker2
+    assert result.action == Action.DispatchWorker2

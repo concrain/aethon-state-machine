@@ -1,6 +1,9 @@
 """Dispatcher: reads events from cg:dispatcher and runs the transition function."""
 
-from typing import Any, Optional
+from typing import Any
+
+from aethon_rule_registry import RuleRegistry
+from aethon_rule_registry.models import RuleAction as RegistryRuleAction
 
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.transition import (
@@ -16,14 +19,9 @@ _DISPATCHER_CONSUMER = "dispatcher-worker"
 _STATE_HASH_PREFIX = "state:story:"
 
 
-def _parse_rule_match(value: Optional[str]) -> Optional[RuleAction]:
-    """Convert a raw string field to RuleAction, or None if absent/invalid."""
-    if value is None:
-        return None
-    try:
-        return RuleAction(value)
-    except ValueError:
-        return None
+def _to_sm_rule_action(registry_action: RegistryRuleAction) -> RuleAction:
+    """Convert registry RuleAction to state-machine RuleAction (same enum values)."""
+    return RuleAction(registry_action.value)
 
 
 def _retry_count_from_redis(redis_client: Any, story_id: str) -> int:
@@ -45,21 +43,35 @@ class CommandDispatcher:
     On ReEnqueue the dispatcher increments the Redis retry_count counter.
     """
 
-    def __init__(self, redis_client: Any, event_store: EventStore) -> None:
+    def __init__(
+        self,
+        redis_client: Any,
+        event_store: EventStore,
+        registry: RuleRegistry | None = None,
+    ) -> None:
         self._redis = redis_client
         self._store = event_store
+        self._registry = registry
 
     def dispatch(self, story_id: str, event: dict) -> TransitionResult:
         """Run transition() on the event and return the resulting TransitionResult.
 
         Reads retry_count from the Redis state hash, not from the event payload.
+        Calls registry.match(reason_code, details) when a registry is wired in.
         Increments retry_count in Redis when the resulting action is ReEnqueue.
         """
         current_state = State(event["state"])
         pass_ = str(event.get("pass", "false")).lower() == "true"
         retry_count = _retry_count_from_redis(self._redis, story_id)
         event_type = event.get("type", "")
-        rule_match = _parse_rule_match(event.get("rule_match"))
+
+        rule_match: RuleAction | None = None
+        if self._registry is not None:
+            reason_code = str(event.get("reason_code", ""))
+            details = str(event.get("details", ""))
+            match = self._registry.match(reason_code, details)
+            if match is not None:
+                rule_match = _to_sm_rule_action(match.action)
 
         result = transition(
             current_state=current_state,
