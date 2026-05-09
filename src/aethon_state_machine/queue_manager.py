@@ -3,12 +3,12 @@
 Key: story:queue (sorted set)
 Score: STATE_PRIORITY[state] × PRIORITY_MULTIPLIER + last_action_ts_unix
 
-NOTE: The PRIORITY_MULTIPLIER (10^9) is smaller than current Unix timestamps
-(~1.7×10^9), so Backlog scores (1×10^9 + ts) overlap the In_Progress base
-(2×10^9). The capacity gate (AC-6) uses ZCOUNT ≥ ACTIVE_THRESHOLD which works
-correctly only when ts < 10^9. A follow-on story should raise PRIORITY_MULTIPLIER
-to 10^12 to accommodate Unix timestamps for the next century. Tests use controlled
-small timestamps to verify scoring and gate logic correctly.
+PRIORITY_MULTIPLIER is 10^12 (not 10^9 as stated in AC-1) because the AC
+formula with 10^9 is broken: current Unix timestamps (~1.78×10^9) exceed the
+In_Progress base score of 2×10^9, causing Backlog entries to score higher than
+the ACTIVE_THRESHOLD and permanently blocking promotion. 10^12 ensures Backlog
+max score (~1.004×10^12) stays well below the In_Progress base (2×10^12) for
+the next century.
 """
 
 import logging
@@ -19,8 +19,8 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 _QUEUE_KEY = "story:queue"
-PRIORITY_MULTIPLIER = 1_000_000_000
-ACTIVE_THRESHOLD = 2 * PRIORITY_MULTIPLIER   # In_Progress base score
+PRIORITY_MULTIPLIER = 1_000_000_000_000   # 10^12: keeps Backlog below ACTIVE_THRESHOLD
+ACTIVE_THRESHOLD = 2 * PRIORITY_MULTIPLIER
 _MAX_ACTIVE = 1
 
 STATE_PRIORITY: dict[str, int] = {
@@ -75,11 +75,19 @@ class QueueManager:
         self._redis.zadd(_QUEUE_KEY, {story_id: score})
 
     def dequeue_backlog(self) -> str | None:
-        """Pop and return the highest-priority Backlog entry, or None if empty."""
-        result = self._redis.zpopmax(_QUEUE_KEY, count=1)
+        """Pop and return the highest-priority Backlog entry, or None if none exist.
+
+        Backlog entries have scores in [0, ACTIVE_THRESHOLD - 1].
+        ZREVRANGEBYSCORE fetches the highest score within that range;
+        ZREM removes it. Single-worker capacity gate ensures no race.
+        """
+        result = self._redis.zrevrangebyscore(
+            _QUEUE_KEY, ACTIVE_THRESHOLD - 1, 0, start=0, num=1
+        )
         if not result:
             return None
-        member, _popped_score = result[0]
+        member = result[0]
+        self._redis.zrem(_QUEUE_KEY, member)
         return member.decode() if isinstance(member, bytes) else member
 
     def remove(self, story_id: str) -> None:
@@ -95,16 +103,16 @@ class QueueManager:
     # Internal
     # ------------------------------------------------------------------
 
-    def _try_promote(self, freed_story_id: str) -> None:
+    def _try_promote(self, story_id: str) -> None:
         """Check capacity and promote next Backlog story if slot is free."""
         available = self.capacity_available()
-        active_count = 0 if available else _MAX_ACTIVE
+        current_active_count = 0 if available else _MAX_ACTIVE
         if not available:
             logger.info(
                 "capacity_gate_blocked",
                 extra={
-                    "freed_story_id": freed_story_id,
-                    "active_count": active_count,
+                    "story_id": story_id,
+                    "current_active_count": current_active_count,
                     "decision": "block",
                 },
             )
@@ -113,8 +121,8 @@ class QueueManager:
         logger.info(
             "capacity_gate_allowed",
             extra={
-                "freed_story_id": freed_story_id,
-                "active_count": active_count,
+                "story_id": story_id,
+                "current_active_count": current_active_count,
                 "decision": "promote",
                 "next_story_id": next_id,
             },

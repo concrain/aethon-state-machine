@@ -15,12 +15,19 @@ _STORY_B = "DEV-169"
 _TS = 100  # controlled small timestamp so scores stay within expected ranges
 
 
-def _make_qm(*, zcount: int = 0, zpopmax_result: list | None = None) -> tuple[QueueManager, MagicMock]:
+def _make_qm(
+    *,
+    zcount: int = 0,
+    backlog_member: str | None = None,
+) -> tuple[QueueManager, MagicMock]:
+    """Return (qm, mock_redis) with a controlled clock and optional Backlog entry."""
     redis = MagicMock()
     redis.zcount.return_value = zcount
-    redis.zpopmax.return_value = zpopmax_result or []
-    qm = QueueManager(redis, _now=lambda: _TS)
-    return qm, redis
+    if backlog_member is not None:
+        redis.zrevrangebyscore.return_value = [backlog_member.encode()]
+    else:
+        redis.zrevrangebyscore.return_value = []
+    return QueueManager(redis, _now=lambda: _TS), redis
 
 
 # ---------------------------------------------------------------------------
@@ -33,19 +40,28 @@ def test_score_formula_backlog():
 
 
 def test_score_formula_in_progress():
-    expected = STATE_PRIORITY["In_Progress"] * PRIORITY_MULTIPLIER + _TS
-    assert _score("In_Progress", _TS) == expected
-    assert expected >= ACTIVE_THRESHOLD + _TS
+    assert _score("In_Progress", _TS) == STATE_PRIORITY["In_Progress"] * PRIORITY_MULTIPLIER + _TS
+
+
+def test_backlog_score_below_active_threshold():
+    """Core invariant: Backlog score must be < ACTIVE_THRESHOLD for any reasonable ts."""
+    max_ts_year_2100 = 4_102_444_800  # ~year 2100 Unix timestamp
+    assert _score("Backlog", max_ts_year_2100) < ACTIVE_THRESHOLD
+
+
+def test_in_progress_score_above_active_threshold_at_ts_zero():
+    assert _score("In_Progress", 0) >= ACTIVE_THRESHOLD
 
 
 def test_state_priorities_ordered():
-    """Higher-priority states must have higher scores."""
-    ordered = ["Backlog", "In_Progress", "Changes_Needed", "Testing", "Verified", "Manager_Triage", "Blocked"]
+    """Higher-priority states must produce higher scores at the same timestamp."""
+    ordered = ["Backlog", "In_Progress", "Changes_Needed", "Testing",
+               "Verified", "Manager_Triage", "Blocked"]
     scores = [_score(s, 0) for s in ordered]
     assert scores == sorted(scores)
 
 
-def test_active_threshold_is_in_progress_base():
+def test_active_threshold_equals_in_progress_base():
     assert ACTIVE_THRESHOLD == STATE_PRIORITY["In_Progress"] * PRIORITY_MULTIPLIER
 
 
@@ -85,14 +101,14 @@ def test_enqueue_all_non_terminal_states_call_zadd():
 def test_enqueue_closed_calls_zrem_not_zadd():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "Closed")
-    redis.zrem.assert_called_once_with("story:queue", _STORY)
+    redis.zrem.assert_any_call("story:queue", _STORY)
     redis.zadd.assert_not_called()
 
 
 def test_enqueue_abandoned_calls_zrem_not_zadd():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "Abandoned")
-    redis.zrem.assert_called_once_with("story:queue", _STORY)
+    redis.zrem.assert_any_call("story:queue", _STORY)
     redis.zadd.assert_not_called()
 
 
@@ -108,17 +124,17 @@ def test_remove_calls_zrem():
 
 
 def test_capacity_available_returns_true_when_count_zero():
-    qm, redis = _make_qm(zcount=0)
+    qm, _ = _make_qm(zcount=0)
     assert qm.capacity_available() is True
 
 
 def test_capacity_available_returns_false_when_count_one():
-    qm, redis = _make_qm(zcount=1)
+    qm, _ = _make_qm(zcount=1)
     assert qm.capacity_available() is False
 
 
 def test_capacity_available_returns_false_when_count_above_one():
-    qm, redis = _make_qm(zcount=3)
+    qm, _ = _make_qm(zcount=3)
     assert qm.capacity_available() is False
 
 
@@ -129,29 +145,38 @@ def test_capacity_available_queries_correct_range():
 
 
 # ---------------------------------------------------------------------------
-# dequeue_backlog — priority ordering
+# dequeue_backlog — Backlog-bounded range, priority ordering (AC-5)
 # ---------------------------------------------------------------------------
 
 
-def test_dequeue_backlog_returns_story_id_from_zpopmax():
-    qm, redis = _make_qm(zpopmax_result=[(_STORY.encode(), 1_000_000_100)])
-    result = qm.dequeue_backlog()
-    assert result == _STORY
-    redis.zpopmax.assert_called_once_with("story:queue", count=1)
+def test_dequeue_backlog_queries_bounded_range():
+    """Must filter to [0, ACTIVE_THRESHOLD - 1] — not the full queue."""
+    qm, redis = _make_qm(backlog_member=_STORY)
+    qm.dequeue_backlog()
+    redis.zrevrangebyscore.assert_called_once_with(
+        "story:queue", ACTIVE_THRESHOLD - 1, 0, start=0, num=1
+    )
+
+
+def test_dequeue_backlog_removes_popped_entry():
+    qm, redis = _make_qm(backlog_member=_STORY)
+    qm.dequeue_backlog()
+    redis.zrem.assert_called_once_with("story:queue", _STORY.encode())
+
+
+def test_dequeue_backlog_returns_story_id():
+    qm, _ = _make_qm(backlog_member=_STORY)
+    assert qm.dequeue_backlog() == _STORY
 
 
 def test_dequeue_backlog_returns_none_when_queue_empty():
-    qm, redis = _make_qm(zpopmax_result=[])
+    qm, _ = _make_qm()
     assert qm.dequeue_backlog() is None
 
 
 def test_dequeue_backlog_decodes_bytes_member():
-    qm, redis = _make_qm(zpopmax_result=[(b"DEV-200", 1_000_000_100)])
-    assert qm.dequeue_backlog() == "DEV-200"
-
-
-def test_dequeue_backlog_handles_string_member():
-    qm, redis = _make_qm(zpopmax_result=[("DEV-200", 1_000_000_100)])
+    qm, redis = _make_qm()
+    redis.zrevrangebyscore.return_value = [b"DEV-200"]
     assert qm.dequeue_backlog() == "DEV-200"
 
 
@@ -161,9 +186,9 @@ def test_dequeue_backlog_handles_string_member():
 
 
 def test_promotion_fires_on_story_closed():
-    """AC-9: promotion fires when terminal state is enqueued (StoryClosed)."""
+    """AC-9: promotion fires when terminal state (StoryClosed) is enqueued."""
     callback = MagicMock()
-    qm, redis = _make_qm(zcount=0, zpopmax_result=[(_STORY_B.encode(), 1_000_000_100)])
+    qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
     qm.on_capacity_freed(callback)
     qm.enqueue(_STORY, "Closed")
     callback.assert_called_once_with(_STORY_B)
@@ -171,7 +196,7 @@ def test_promotion_fires_on_story_closed():
 
 def test_promotion_fires_on_story_abandoned():
     callback = MagicMock()
-    qm, redis = _make_qm(zcount=0, zpopmax_result=[(_STORY_B.encode(), 1_000_000_100)])
+    qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
     qm.on_capacity_freed(callback)
     qm.enqueue(_STORY, "Abandoned")
     callback.assert_called_once_with(_STORY_B)
@@ -180,32 +205,29 @@ def test_promotion_fires_on_story_abandoned():
 def test_promotion_does_not_fire_on_non_terminal_state():
     """AC-9: promotion must NOT fire for non-terminal state transitions."""
     callback = MagicMock()
-    qm, redis = _make_qm(zcount=0)
+    qm, _ = _make_qm(zcount=0)
     qm.on_capacity_freed(callback)
     qm.enqueue(_STORY, "In_Progress")
     callback.assert_not_called()
 
 
 def test_promotion_does_not_fire_when_capacity_full():
-    """AC-6: when capacity is in use, no promotion fires."""
+    """AC-6: when active_count ≥ 1, no promotion."""
     callback = MagicMock()
-    qm, redis = _make_qm(zcount=1, zpopmax_result=[])  # active_count=1 → gate blocked
+    qm, _ = _make_qm(zcount=1)
     qm.on_capacity_freed(callback)
     qm.enqueue(_STORY, "Closed")
     callback.assert_not_called()
 
 
 def test_promotion_does_not_fire_when_backlog_empty():
-    """No callback when queue is empty after capacity freed."""
     callback = MagicMock()
-    qm, redis = _make_qm(zcount=0, zpopmax_result=[])
+    qm, _ = _make_qm(zcount=0)
     qm.on_capacity_freed(callback)
     qm.enqueue(_STORY, "Closed")
     callback.assert_not_called()
 
 
-def test_promotion_does_not_fire_without_registered_callback():
-    """on_capacity_freed not called → no error, no promotion."""
-    qm, redis = _make_qm(zcount=0, zpopmax_result=[(_STORY_B.encode(), 1_000_000_100)])
-    # No on_capacity_freed registered
+def test_promotion_does_not_error_without_registered_callback():
+    qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
     qm.enqueue(_STORY, "Closed")  # must not raise
