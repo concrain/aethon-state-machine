@@ -86,9 +86,10 @@ def transition(
     if current_state == State.Testing:
         if pass_:
             return TransitionResult(State.Verified, Action.PushAndMerge)
-        if retry_count < RETRY_CEILING:
-            return TransitionResult(State.In_Progress, Action.DispatchWorker1)
-        return TransitionResult(State.Manager_Triage, Action.Triage)
+        return TransitionResult(State.Changes_Needed, Action.NoOp)
+
+    if current_state == State.Changes_Needed:
+        return TransitionResult(State.In_Progress, Action.DispatchWorker1)
 
     if current_state == State.Blocked:
         return TransitionResult(State.Manager_Triage, Action.Triage)

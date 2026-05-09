@@ -110,28 +110,36 @@ def test_testing_pass_true_auto_advance():
     assert result.action == Action.PushAndMerge
 
 
-def test_testing_pass_false_retry_0_re_dispatches_worker1():
+def test_testing_pass_false_goes_to_changes_needed():
+    """Testing + pass=False always routes to Changes_Needed regardless of retry_count."""
     result = transition(State.Testing, "Worker2Completed", pass_=False, retry_count=0)
-    assert result.next_state == State.In_Progress
-    assert result.action == Action.DispatchWorker1
+    assert result.next_state == State.Changes_Needed
+    assert result.action == Action.NoOp
 
 
-def test_testing_pass_false_retry_2_re_dispatches_worker1():
-    result = transition(State.Testing, "Worker2Completed", pass_=False, retry_count=2)
-    assert result.next_state == State.In_Progress
-    assert result.action == Action.DispatchWorker1
-
-
-def test_testing_pass_false_retry_3_goes_to_manager_triage():
-    result = transition(State.Testing, "Worker2Completed", pass_=False, retry_count=3)
-    assert result.next_state == State.Manager_Triage
-    assert result.action == Action.Triage
-
-
-def test_testing_pass_false_retry_10_goes_to_manager_triage():
+def test_testing_pass_false_high_retry_still_goes_to_changes_needed():
     result = transition(State.Testing, "Worker2Completed", pass_=False, retry_count=10)
-    assert result.next_state == State.Manager_Triage
-    assert result.action == Action.Triage
+    assert result.next_state == State.Changes_Needed
+    assert result.action == Action.NoOp
+
+
+# ---------------------------------------------------------------------------
+# Changes_Needed rules (AC-7 / AC-10)
+# ---------------------------------------------------------------------------
+
+
+def test_changes_needed_auto_advances_to_in_progress():
+    """Changes_Needed auto-advances to In_Progress + DispatchWorker1 on any event."""
+    result = transition(State.Changes_Needed, "ChangesNeededEntry", pass_=False, retry_count=0)
+    assert result.next_state == State.In_Progress
+    assert result.action == Action.DispatchWorker1
+
+
+def test_changes_needed_auto_advance_pass_true():
+    """Auto-advance fires regardless of pass value."""
+    result = transition(State.Changes_Needed, "ChangesNeededEntry", pass_=True, retry_count=0)
+    assert result.next_state == State.In_Progress
+    assert result.action == Action.DispatchWorker1
 
 
 # ---------------------------------------------------------------------------
