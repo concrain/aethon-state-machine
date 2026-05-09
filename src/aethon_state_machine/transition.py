@@ -38,6 +38,7 @@ class Action(str, Enum):
     Triage = "Triage"
     Close = "Close"
     ReEnqueue = "ReEnqueue"
+    Abandon = "Abandon"
 
 
 class RuleAction(str, Enum):
@@ -103,6 +104,13 @@ def transition(
         if pass_:
             return TransitionResult(State.Blocked, Action.ReEnqueue)
         return TransitionResult(State.Founder_Escalated, Action.Escalate)
+
+    if current_state == State.Founder_Escalated:
+        if event_type == "FounderClosed":
+            return TransitionResult(State.Abandoned, Action.Abandon)
+        if event_type == "FounderResolved":
+            return TransitionResult(State.Blocked, Action.ReEnqueue)
+        return TransitionResult(State.Founder_Escalated, Action.NoOp)
 
     # Default fallthrough
     return TransitionResult(current_state, Action.NoOp)
