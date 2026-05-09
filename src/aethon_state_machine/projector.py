@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from aethon_state_machine.deploy_targets import DeployTargetsRegistry, compute_merged_fields
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.label_syncer import GitLabLabelSyncer
 from aethon_state_machine.story_hash import validate_fields
@@ -38,10 +39,12 @@ class Projector:
         redis_client: Any,
         event_store: EventStore,
         syncer: GitLabLabelSyncer | None = None,
+        registry: DeployTargetsRegistry | None = None,
     ) -> None:
         self._redis = redis_client
         self._store = event_store
         self._syncer = syncer
+        self._registry = registry
 
     def apply(self, story_id: str, event: dict) -> None:
         """Apply a single event to state:story:{story_id}.
@@ -57,6 +60,11 @@ class Projector:
             validate_fields(update)  # AC-6: raises StoryHashFieldError on undeclared key
             self._redis.hset(hash_key, mapping=update)
         new_state = event.get("state")
+        if new_state == "Merged":
+            merged = compute_merged_fields(self._redis, hash_key, self._registry)
+            if merged:
+                validate_fields(merged)
+                self._redis.hset(hash_key, mapping=merged)
         if self._syncer is not None and new_state is not None:
             self._syncer.sync(story_id, old_state, str(new_state))
 
