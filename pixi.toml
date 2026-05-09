@@ -1,6 +1,6 @@
 [workspace]
 name = "aethon-state-machine"
-version = "0.2.0"
+version = "0.2.1"
 description = "Pure state machine transition function and Redis Streams event infrastructure for MANAGER orchestration."
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
@@ -10,6 +10,7 @@ python = ">=3.13,<3.14"
 
 [pypi-dependencies]
 redis = ">=5.0"
+aethon-rule-registry = { path = "../rule-registry", editable = true }
 
 [feature.dev.pypi-dependencies]
 pytest = ">=8.0"
