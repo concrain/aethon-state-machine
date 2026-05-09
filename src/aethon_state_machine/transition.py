@@ -1,8 +1,11 @@
 """Pure state machine transition function — no I/O, no side effects."""
 
+import os
 from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
+
+RETRY_CEILING: int = int(os.environ.get("RETRY_CEILING", "3"))
 
 
 class State(str, Enum):
@@ -76,14 +79,14 @@ def transition(
     if current_state == State.In_Progress:
         if pass_:
             return TransitionResult(State.Testing, Action.DispatchWorker2)
-        if retry_count < 3:
+        if retry_count < RETRY_CEILING:
             return TransitionResult(State.In_Progress, Action.DispatchWorker1)
         return TransitionResult(State.Manager_Triage, Action.Triage)
 
     if current_state == State.Testing:
         if pass_:
             return TransitionResult(State.Verified, Action.PushAndMerge)
-        if retry_count < 3:
+        if retry_count < RETRY_CEILING:
             return TransitionResult(State.In_Progress, Action.DispatchWorker1)
         return TransitionResult(State.Manager_Triage, Action.Triage)
 

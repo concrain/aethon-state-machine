@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aethon-state-machine"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pure state machine transition function and Redis Streams event infrastructure for MANAGER orchestration."
 requires-python = ">=3.13"
 dependencies = ["redis>=5.0"]
@@ -21,6 +21,7 @@ select = ["E", "F", "I", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
+pythonpath = ["src"]
 
 [tool.pyright]
 pythonVersion = "3.13"

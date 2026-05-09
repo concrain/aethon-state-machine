@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.transition import (
+    Action,
     RuleAction,
     State,
     TransitionResult,
@@ -12,6 +13,7 @@ from aethon_state_machine.transition import (
 
 _DISPATCHER_GROUP = "cg:dispatcher"
 _DISPATCHER_CONSUMER = "dispatcher-worker"
+_STATE_HASH_PREFIX = "state:story:"
 
 
 def _parse_rule_match(value: Optional[str]) -> Optional[RuleAction]:
@@ -24,11 +26,23 @@ def _parse_rule_match(value: Optional[str]) -> Optional[RuleAction]:
         return None
 
 
+def _retry_count_from_redis(redis_client: Any, story_id: str) -> int:
+    """Read retry_count from the story state hash; default 0 if absent."""
+    raw = redis_client.hget(f"{_STATE_HASH_PREFIX}{story_id}", "retry_count")
+    return int(raw) if raw is not None else 0
+
+
+def _increment_retry_count(redis_client: Any, story_id: str) -> None:
+    """Atomically increment retry_count in the story state hash."""
+    redis_client.hincrby(f"{_STATE_HASH_PREFIX}{story_id}", "retry_count", 1)
+
+
 class CommandDispatcher:
     """Reads events from a Redis Stream and returns TransitionResults.
 
     The dispatcher is intentionally pure: it returns actions for the caller
     (orchestrator) to execute — it never submits actions itself.
+    On ReEnqueue the dispatcher increments the Redis retry_count counter.
     """
 
     def __init__(self, redis_client: Any, event_store: EventStore) -> None:
@@ -38,21 +52,27 @@ class CommandDispatcher:
     def dispatch(self, story_id: str, event: dict) -> TransitionResult:
         """Run transition() on the event and return the resulting TransitionResult.
 
-        Reads current_state from event['state'] and pass_ from event['pass'].
+        Reads retry_count from the Redis state hash, not from the event payload.
+        Increments retry_count in Redis when the resulting action is ReEnqueue.
         """
         current_state = State(event["state"])
         pass_ = str(event.get("pass", "false")).lower() == "true"
-        retry_count = int(event.get("retry_count", 0))
+        retry_count = _retry_count_from_redis(self._redis, story_id)
         event_type = event.get("type", "")
         rule_match = _parse_rule_match(event.get("rule_match"))
 
-        return transition(
+        result = transition(
             current_state=current_state,
             event_type=event_type,
             pass_=pass_,
             retry_count=retry_count,
             rule_match=rule_match,
         )
+
+        if result.action == Action.ReEnqueue:
+            _increment_retry_count(self._redis, story_id)
+
+        return result
 
     def run_once(
         self, stream_key: str, story_id: str
