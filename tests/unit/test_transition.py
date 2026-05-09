@@ -236,3 +236,34 @@ def test_no_rule_match_does_not_override():
     )
     assert result.next_state == State.Testing
     assert result.action == Action.DispatchWorker2
+
+
+# ---------------------------------------------------------------------------
+# Configurable RETRY_CEILING
+# ---------------------------------------------------------------------------
+
+
+def test_retry_ceiling_enforced_at_boundary(monkeypatch: pytest.MonkeyPatch) -> None:
+    """At retry_count == RETRY_CEILING the transition escalates to Manager_Triage."""
+    import sys
+    t = sys.modules["aethon_state_machine.transition"]
+    monkeypatch.setattr(t, "RETRY_CEILING", 2)
+    result = transition(State.In_Progress, "Worker1Completed", pass_=False, retry_count=2)
+    assert result.next_state == State.Manager_Triage
+    assert result.action == Action.Triage
+
+
+def test_retry_ceiling_not_enforced_below_boundary(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Below RETRY_CEILING the transition re-dispatches Worker1."""
+    import sys
+    t = sys.modules["aethon_state_machine.transition"]
+    monkeypatch.setattr(t, "RETRY_CEILING", 2)
+    result = transition(State.In_Progress, "Worker1Completed", pass_=False, retry_count=1)
+    assert result.next_state == State.In_Progress
+    assert result.action == Action.DispatchWorker1
+
+
+def test_retry_ceiling_env_default_is_three() -> None:
+    """Default RETRY_CEILING is 3 (no env override)."""
+    from aethon_state_machine.transition import RETRY_CEILING
+    assert RETRY_CEILING == 3
