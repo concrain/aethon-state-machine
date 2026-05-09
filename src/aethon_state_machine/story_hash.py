@@ -64,8 +64,10 @@ class StoryHash(TypedDict, total=False):
 
 
 # Derived once at module load — source of truth for field validation.
-# Redis key "pass" maps to TypedDict key "pass_" to avoid keyword clash.
-DECLARED_FIELDS: frozenset[str] = frozenset(StoryHash.__annotations__) | {"pass"}
+# "pass_" is the TypedDict alias for the Redis key "pass" (Python keyword clash).
+# Strip "pass_" and replace with "pass" so validate_fields only accepts the
+# actual Redis key name, not the Python alias.
+DECLARED_FIELDS: frozenset[str] = (frozenset(StoryHash.__annotations__) - {"pass_"}) | {"pass"}
 
 
 class StoryHashFieldError(Exception):
@@ -101,7 +103,7 @@ def initial_hash(
     """Return a flat str→str dict suitable for Redis HMSET at EnqueueStory.
 
     All 33 fields are present; non-identity fields default to empty string / 0.
-    description and acceptance_criteria are truncated if over their caps.
+    description is truncated at DESCRIPTION_CAP bytes if over the cap.
     """
     desc = truncate_field(description, DESCRIPTION_CAP, gitlab_issue_iid)
     return {
