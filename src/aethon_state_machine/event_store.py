@@ -2,6 +2,8 @@
 
 from typing import Any
 
+GLOBAL_PIPELINE_STREAM = "stream:pipeline:events"
+
 
 class VersionMismatchError(Exception):
     """Raised when XADD expected_version does not match actual stream length."""
@@ -11,6 +13,8 @@ class EventStore:
     """Append-only event store backed by Redis Streams.
 
     Optimistic concurrency is enforced via XLEN before every XADD.
+    Every append dual-writes atomically to the per-story stream and the
+    global pipeline stream (GLOBAL_PIPELINE_STREAM) via a Redis pipeline.
     """
 
     def __init__(self, redis_client: Any) -> None:
@@ -21,15 +25,19 @@ class EventStore:
     ) -> int:
         """Append event to stream with optimistic concurrency check.
 
-        Raises VersionMismatchError if current stream length != expected_version.
-        Returns new version (stream length after append).
+        Dual-writes atomically to stream_key AND GLOBAL_PIPELINE_STREAM via
+        a Redis pipeline (MULTI/EXEC equivalent). Raises VersionMismatchError
+        if current stream length != expected_version. Returns new version.
         """
         current = self._redis.xlen(stream_key)
         if current != expected_version:
             raise VersionMismatchError(
                 f"Expected version {expected_version}, got {current} for {stream_key}"
             )
-        self._redis.xadd(stream_key, event)
+        pipe = self._redis.pipeline()
+        pipe.xadd(stream_key, event)
+        pipe.xadd(GLOBAL_PIPELINE_STREAM, event)
+        pipe.execute()
         return current + 1
 
     def read_group(

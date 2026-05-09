@@ -1,51 +1,71 @@
 """Unit tests for EventStore using a mock Redis client."""
 
 import pytest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, call
 
-from aethon_state_machine.event_store import EventStore, VersionMismatchError
+from aethon_state_machine.event_store import (
+    GLOBAL_PIPELINE_STREAM,
+    EventStore,
+    VersionMismatchError,
+)
 
 _STREAM = "stream:story:DEV-153"
 _GROUP = "cg:projector"
 _CONSUMER = "projector-worker"
 
 
+def _make_store_with_pipeline(xlen_value: int) -> tuple[EventStore, MagicMock, MagicMock]:
+    """Return (store, mock_redis, mock_pipe)."""
+    mock_redis = MagicMock()
+    mock_redis.xlen.return_value = xlen_value
+    mock_pipe = MagicMock()
+    mock_redis.pipeline.return_value = mock_pipe
+    return EventStore(mock_redis), mock_redis, mock_pipe
+
+
 # ---------------------------------------------------------------------------
-# append
+# append — dual-write via pipeline (AC-1)
 # ---------------------------------------------------------------------------
 
 
 def test_append_succeeds_when_version_matches():
-    mock_redis = MagicMock()
-    mock_redis.xlen.return_value = 3
-    store = EventStore(mock_redis)
+    store, mock_redis, mock_pipe = _make_store_with_pipeline(3)
 
     new_version = store.append(_STREAM, {"type": "Worker1Completed"}, expected_version=3)
 
-    mock_redis.xadd.assert_called_once_with(_STREAM, {"type": "Worker1Completed"})
+    mock_redis.pipeline.assert_called_once()
+    assert call(_STREAM, {"type": "Worker1Completed"}) in mock_pipe.xadd.call_args_list
+    assert call(GLOBAL_PIPELINE_STREAM, {"type": "Worker1Completed"}) in mock_pipe.xadd.call_args_list
+    mock_pipe.execute.assert_called_once()
     assert new_version == 4
 
 
 def test_append_raises_on_version_mismatch():
-    mock_redis = MagicMock()
-    mock_redis.xlen.return_value = 5
-    store = EventStore(mock_redis)
+    store, mock_redis, mock_pipe = _make_store_with_pipeline(5)
 
     with pytest.raises(VersionMismatchError):
         store.append(_STREAM, {"type": "Worker1Completed"}, expected_version=3)
 
-    mock_redis.xadd.assert_not_called()
+    mock_redis.pipeline.assert_not_called()
 
 
 def test_append_at_version_zero_succeeds_on_empty_stream():
-    mock_redis = MagicMock()
-    mock_redis.xlen.return_value = 0
-    store = EventStore(mock_redis)
+    store, mock_redis, mock_pipe = _make_store_with_pipeline(0)
 
     new_version = store.append(_STREAM, {"type": "StoryOpened"}, expected_version=0)
 
     assert new_version == 1
-    mock_redis.xadd.assert_called_once()
+    assert mock_pipe.xadd.call_count == 2
+
+
+def test_append_dual_write_includes_global_stream():
+    """AC-1: every append fans out to GLOBAL_PIPELINE_STREAM."""
+    store, _, mock_pipe = _make_store_with_pipeline(0)
+
+    store.append(_STREAM, {"type": "StoryOpened"}, expected_version=0)
+
+    streams_written = [c.args[0] for c in mock_pipe.xadd.call_args_list]
+    assert GLOBAL_PIPELINE_STREAM in streams_written
 
 
 def test_version_mismatch_error_message_contains_stream_key():
