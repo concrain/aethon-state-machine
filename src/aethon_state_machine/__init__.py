@@ -8,6 +8,12 @@ from aethon_state_machine.event_store import (
 )
 from aethon_state_machine.label_syncer import GitLabLabelSyncer, UnmappedStateError
 from aethon_state_machine.projector import Projector
+from aethon_state_machine.queue_manager import (
+    ACTIVE_THRESHOLD,
+    PRIORITY_MULTIPLIER,
+    STATE_PRIORITY,
+    QueueManager,
+)
 from aethon_state_machine.retry_policy import Command, RetryPolicy
 from aethon_state_machine.story_hash import (
     DECLARED_FIELDS,
@@ -30,6 +36,7 @@ from aethon_state_machine.transition import (
 )
 
 __all__ = [
+    "ACTIVE_THRESHOLD",
     "Action",
     "Command",
     "CommandDispatcher",
@@ -39,8 +46,11 @@ __all__ = [
     "GLOBAL_PIPELINE_STREAM",
     "GitLabLabelSyncer",
     "MR_DIFF_CAP",
+    "PRIORITY_MULTIPLIER",
     "Projector",
+    "QueueManager",
     "RetryPolicy",
+    "STATE_PRIORITY",
     "RuleAction",
     "State",
     "StoryHash",
