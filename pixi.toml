@@ -1,6 +1,6 @@
 [workspace]
 name = "aethon-state-machine"
-version = "0.3.0"
+version = "0.4.0"
 description = "Pure state machine transition function and Redis Streams event infrastructure for MANAGER orchestration."
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
