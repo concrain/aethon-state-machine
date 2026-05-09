@@ -10,6 +10,7 @@ python = ">=3.13,<3.14"
 
 [pypi-dependencies]
 redis = ">=5.0"
+pyyaml = ">=6.0"
 aethon-rule-registry = { path = "../rule-registry", editable = true }
 aethon-circuit-breaker = { path = "../circuit-breaker", editable = true }
 
