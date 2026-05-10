@@ -37,6 +37,7 @@ class Action(str, Enum):
     Deploy = "Deploy"
     Escalate = "Escalate"
     Triage = "Triage"
+    MonitorEscalate = "MonitorEscalate"  # DEV-164: MONITOR haiku pre-triage
     Close = "Close"
     ReEnqueue = "ReEnqueue"
     Abandon = "Abandon"
@@ -46,6 +47,7 @@ class Action(str, Enum):
 class RuleAction(str, Enum):
     ESCALATE_FOUNDER = "ESCALATE_FOUNDER"
     ESCALATE_MANAGER = "ESCALATE_MANAGER"
+    ESCALATE_MONITOR = "ESCALATE_MONITOR"  # DEV-164: unknown errors → MONITOR haiku pre-triage
     DLQ = "DLQ"
 
 
@@ -76,6 +78,8 @@ def transition(
         return TransitionResult(State.Founder_Escalated, Action.Escalate)
     if rule_match == RuleAction.ESCALATE_MANAGER:
         return TransitionResult(State.Manager_Triage, Action.Triage)
+    if rule_match == RuleAction.ESCALATE_MONITOR:
+        return TransitionResult(State.Manager_Triage, Action.MonitorEscalate)
     if rule_match == RuleAction.DLQ:
         if retry_count >= RETRY_CEILING:
             return TransitionResult(State.Manager_Triage, Action.Triage)
@@ -108,6 +112,12 @@ def transition(
 
     if current_state == State.Changes_Needed:
         return TransitionResult(State.In_Progress, Action.DispatchWorker1)
+
+    if current_state == State.Verified:
+        # DEV-181: Verified → Merged only via MergeCompleted event (no bypass path).
+        if event_type == "MergeCompleted":
+            return TransitionResult(State.Merged, Action.NoOp)
+        return TransitionResult(State.Verified, Action.NoOp)
 
     if current_state == State.Blocked:
         return TransitionResult(State.Manager_Triage, Action.Triage)
