@@ -1,0 +1,54 @@
+include:
+  - project: 'concrain-system/aethon/infra/pipeline/ci-templates'
+    ref: main
+    file:
+      - ci/rules.yml
+      - ci/version-check.yml
+      - ci/lint-python.yml
+      - ci/pixi-lock-check.yml
+
+# Suppress duplicate pipelines: run MR pipeline when an MR is open; branch pipeline otherwise.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+stages:
+  - validate
+  - build
+  - test
+  - lint
+
+.pixi-setup: &pixi-setup
+  tags:
+    - self-hosted
+  before_script:
+    - export PATH="$HOME/.pixi/bin:$PATH"
+    - printf "machine gitlab.com login oauth2 password %s\n" "${GITLAB_TOKEN}" > ~/.netrc.tmp && mv ~/.netrc.tmp ~/.netrc
+    - chmod 600 ~/.netrc
+    - pixi install --environment dev
+
+build-job:
+  stage: build
+  <<: *pixi-setup
+  script:
+    - pixi run python -m compileall src
+
+unit-test-job:
+  stage: test
+  <<: *pixi-setup
+  script:
+    - pixi run --environment dev test
+  artifacts:
+    reports:
+      junit: reports/junit.xml
+    when: always
+
+lint-python:
+  stage: lint
+  extends: .rules-mr-and-main
+  <<: *pixi-setup
+  script:
+    - pixi run --environment dev lint
+    - pixi run --environment dev typecheck
