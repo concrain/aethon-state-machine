@@ -72,43 +72,40 @@ class CommandDispatcher:
         self._store = event_store
         self._registry = registry
 
-    def dispatch(self, story_id: str, event: dict) -> TransitionResult:
-        """Run transition() on the event and return the resulting TransitionResult.
+    def _resolve_rule_match(self, event: dict) -> RuleAction | None:
+        """Look up rule match from registry if wired; return None if no match."""
+        if self._registry is None:
+            return None
+        reason_code = str(event.get("reason_code", ""))
+        details = str(event.get("details", ""))
+        match = self._registry.match(reason_code, details)
+        if match is not None:
+            return _to_sm_rule_action(match.action)
+        return None
 
-        Reads retry_count from the Redis state hash, not from the event payload.
-        Calls registry.match(reason_code, details) when a registry is wired in.
-        Increments retry_count in Redis when the resulting action is ReEnqueue.
+    def dispatch(self, story_id: str, event: dict) -> TransitionResult:
+        """Run transition on the event; return TransitionResult.
+
+        Reads state from Redis hash; increments counters on ReEnqueue/RetriggerCI.
         """
         current_state = State(event["state"])
         pass_ = str(event.get("pass", "false")).lower() == "true"
         retry_count = _retry_count_from_redis(self._redis, story_id)
         ci_status = _ci_status_from_redis(self._redis, story_id)
         ci_build_retry_count = _ci_build_retry_count_from_redis(self._redis, story_id)
-        event_type = event.get("type", "")
-
-        rule_match: RuleAction | None = None
-        if self._registry is not None:
-            reason_code = str(event.get("reason_code", ""))
-            details = str(event.get("details", ""))
-            match = self._registry.match(reason_code, details)
-            if match is not None:
-                rule_match = _to_sm_rule_action(match.action)
-
         result = transition(
             current_state=current_state,
-            event_type=event_type,
+            event_type=event.get("type", ""),
             pass_=pass_,
             retry_count=retry_count,
-            rule_match=rule_match,
+            rule_match=self._resolve_rule_match(event),
             ci_status=ci_status,
             ci_build_retry_count=ci_build_retry_count,
         )
-
         if result.action == Action.ReEnqueue:
             _increment_retry_count(self._redis, story_id)
         if result.action == Action.RetriggerCI:
             _increment_ci_build_retry_count(self._redis, story_id)
-
         return result
 
     def run_once(
