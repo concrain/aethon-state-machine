@@ -685,9 +685,12 @@ packages:
   name: aethon-circuit-breaker
   requires_dist:
   - pydantic>=2
+  - redis>=5.0
   - pytest>=8 ; extra == 'dev'
+  - pytest-asyncio>=0.23 ; extra == 'dev'
   - pytest-cov>=5 ; extra == 'dev'
   - ruff>=0.4 ; extra == 'dev'
+  - fakeredis>=2.0 ; extra == 'dev'
   requires_python: '>=3.11'
 - pypi: ../rule-registry
   name: aethon-rule-registry
