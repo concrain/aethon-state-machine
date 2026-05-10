@@ -301,3 +301,49 @@ def test_imaged_unknown_event_is_noop() -> None:
     result = transition(State.Imaged, "UnknownEvent", pass_=False, retry_count=0)
     assert result.next_state == State.Imaged
     assert result.action == Action.NoOp
+
+
+# ---------------------------------------------------------------------------
+# ESCALATE_MANAGER + DLQ rule_match (DEV-175)
+# ---------------------------------------------------------------------------
+
+
+def test_escalate_manager_short_circuits_any_state() -> None:
+    """ESCALATE_MANAGER short-circuits to Manager_Triage from any state."""
+    for state in [State.In_Progress, State.Testing, State.Blocked, State.Imaged]:
+        result = transition(state, "AnyEvent", pass_=False, retry_count=0,
+                            rule_match=RuleAction.ESCALATE_MANAGER)
+        assert result.next_state == State.Manager_Triage, f"failed for state {state}"
+        assert result.action == Action.Triage
+
+
+def test_dlq_below_ceiling_re_enqueues() -> None:
+    """DLQ rule below RETRY_CEILING → ReEnqueue in current state."""
+    result = transition(State.In_Progress, "AnyEvent", pass_=False, retry_count=1,
+                        rule_match=RuleAction.DLQ)
+    assert result.next_state == State.In_Progress
+    assert result.action == Action.ReEnqueue
+
+
+def test_dlq_at_ceiling_escalates_to_manager_triage() -> None:
+    """DLQ rule at RETRY_CEILING → Manager_Triage + Triage."""
+    result = transition(State.In_Progress, "AnyEvent", pass_=False, retry_count=3,
+                        rule_match=RuleAction.DLQ)
+    assert result.next_state == State.Manager_Triage
+    assert result.action == Action.Triage
+
+
+def test_dlq_above_ceiling_also_escalates() -> None:
+    """DLQ rule above RETRY_CEILING also escalates (boundary + 1)."""
+    result = transition(State.Testing, "AnyEvent", pass_=False, retry_count=99,
+                        rule_match=RuleAction.DLQ)
+    assert result.next_state == State.Manager_Triage
+    assert result.action == Action.Triage
+
+
+def test_escalate_founder_still_takes_priority() -> None:
+    """ESCALATE_FOUNDER fires before ESCALATE_MANAGER (order preserved)."""
+    result = transition(State.In_Progress, "AnyEvent", pass_=False, retry_count=0,
+                        rule_match=RuleAction.ESCALATE_FOUNDER)
+    assert result.next_state == State.Founder_Escalated
+    assert result.action == Action.Escalate
