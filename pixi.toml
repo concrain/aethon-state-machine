@@ -21,6 +21,8 @@ pytest-mock = ">=3.0"
 hypothesis = ">=6.0"
 ruff = ">=0.4"
 pyright = ">=1.1"
+build = ">=1.0"
+twine = ">=5.0"
 
 [environments]
 default = { features = ["dev"], solve-group = "default" }
@@ -29,3 +31,4 @@ default = { features = ["dev"], solve-group = "default" }
 test = "pytest tests/unit -v --cov=aethon_state_machine.transition --cov-fail-under=100"
 lint = "ruff check src/"
 typecheck = "pyright src/"
+build = "python -m build"
