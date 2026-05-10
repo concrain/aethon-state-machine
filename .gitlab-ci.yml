@@ -28,7 +28,7 @@ stages:
     - export PATH="$HOME/.pixi/bin:$PATH"
     - printf "machine gitlab.com login oauth2 password %s\n" "${GITLAB_TOKEN}" > ~/.netrc.tmp && mv ~/.netrc.tmp ~/.netrc
     - chmod 600 ~/.netrc
-    - pixi install --environment dev
+    - pixi install
 
 build-job:
   stage: build
@@ -40,7 +40,7 @@ unit-test-job:
   stage: test
   <<: *pixi-setup
   script:
-    - pixi run --environment dev test
+    - pixi run test
   artifacts:
     reports:
       junit: reports/junit.xml
@@ -51,5 +51,5 @@ lint-python:
   extends: .rules-mr-and-main
   <<: *pixi-setup
   script:
-    - pixi run --environment dev lint
-    - pixi run --environment dev typecheck
+    - pixi run lint
+    - pixi run typecheck
