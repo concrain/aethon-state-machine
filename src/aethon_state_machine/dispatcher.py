@@ -43,6 +43,17 @@ def _increment_retry_count(redis_client: Any, story_id: str) -> None:
     redis_client.hincrby(f"{_STATE_HASH_PREFIX}{story_id}", "retry_count", 1)
 
 
+def _ci_build_retry_count_from_redis(redis_client: Any, story_id: str) -> int:
+    """Read ci_build_retry_count from the story state hash; default 0 if absent."""
+    raw = redis_client.hget(f"{_STATE_HASH_PREFIX}{story_id}", "ci_build_retry_count")
+    return int(raw) if raw is not None else 0
+
+
+def _increment_ci_build_retry_count(redis_client: Any, story_id: str) -> None:
+    """Atomically increment ci_build_retry_count in the story state hash."""
+    redis_client.hincrby(f"{_STATE_HASH_PREFIX}{story_id}", "ci_build_retry_count", 1)
+
+
 class CommandDispatcher:
     """Reads events from a Redis Stream and returns TransitionResults.
 
@@ -72,6 +83,7 @@ class CommandDispatcher:
         pass_ = str(event.get("pass", "false")).lower() == "true"
         retry_count = _retry_count_from_redis(self._redis, story_id)
         ci_status = _ci_status_from_redis(self._redis, story_id)
+        ci_build_retry_count = _ci_build_retry_count_from_redis(self._redis, story_id)
         event_type = event.get("type", "")
 
         rule_match: RuleAction | None = None
@@ -89,10 +101,13 @@ class CommandDispatcher:
             retry_count=retry_count,
             rule_match=rule_match,
             ci_status=ci_status,
+            ci_build_retry_count=ci_build_retry_count,
         )
 
         if result.action == Action.ReEnqueue:
             _increment_retry_count(self._redis, story_id)
+        if result.action == Action.RetriggerCI:
+            _increment_ci_build_retry_count(self._redis, story_id)
 
         return result
 
