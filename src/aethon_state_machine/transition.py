@@ -70,6 +70,12 @@ def transition(
     # Rule 1: global overrides — checked before any state-specific logic
     if rule_match == RuleAction.ESCALATE_FOUNDER:
         return TransitionResult(State.Founder_Escalated, Action.Escalate)
+    if rule_match == RuleAction.ESCALATE_MANAGER:
+        return TransitionResult(State.Manager_Triage, Action.Triage)
+    if rule_match == RuleAction.DLQ:
+        if retry_count >= RETRY_CEILING:
+            return TransitionResult(State.Manager_Triage, Action.Triage)
+        return TransitionResult(current_state, Action.ReEnqueue)
 
     # Rule 2: state-specific routing table
     _RULES: dict[State, list[tuple[bool, bool, TransitionResult]]] = {

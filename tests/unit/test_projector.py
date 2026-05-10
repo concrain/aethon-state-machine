@@ -121,3 +121,37 @@ def test_all_states_are_mapped() -> None:
     """No State enum value may be missing from the label map (AC-9)."""
     for state in State:
         _to_label(state.value)  # must not raise UnmappedStateError
+
+
+# ---------------------------------------------------------------------------
+# WorkerVerdictMalformed handling (DEV-175 AC-7)
+# ---------------------------------------------------------------------------
+
+
+def test_apply_worker_verdict_malformed_sets_pass_false_and_reason_code() -> None:
+    """WorkerVerdictMalformed → sets pass=false + last_reason_code=malformed_verdict."""
+    projector, redis = _make_projector()
+    event = {
+        "event_type": "WorkerVerdictMalformed",
+        "story_id": "DEV-175",
+        "dlq_entry_id": "1234-0",
+        "error_summary": "JSON parse error",
+    }
+    projector.apply("DEV-175", event)
+    redis.hset.assert_called_once_with(
+        "state:story:DEV-175",
+        mapping={"pass": "false", "last_reason_code": "malformed_verdict"},
+    )
+
+
+def test_apply_worker_verdict_malformed_returns_early_no_state_change() -> None:
+    """WorkerVerdictMalformed does not touch other fields or call syncer.sync."""
+    syncer = MagicMock()
+    projector, redis = _make_projector(syncer=syncer)
+    event = {"event_type": "WorkerVerdictMalformed", "state": "Testing"}
+    projector.apply("DEV-175", event)
+    # Only one hset call with the two malformed fields — state field ignored
+    redis.hset.assert_called_once()
+    args = redis.hset.call_args
+    assert args.kwargs["mapping"] == {"pass": "false", "last_reason_code": "malformed_verdict"}
+    syncer.sync.assert_not_called()

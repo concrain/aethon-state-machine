@@ -51,10 +51,17 @@ class Projector:
 
         Only known fields are written; unknown keys are ignored.
         After HSET, syncs the GitLab label when a syncer is wired in.
+        WorkerVerdictMalformed events set pass=false + last_reason_code=malformed_verdict (AC-7).
         """
         hash_key = f"state:story:{story_id}"
         old_state_raw = self._redis.hget(hash_key, "state")
         old_state = old_state_raw.decode() if isinstance(old_state_raw, bytes) else old_state_raw
+        if event.get("event_type") == "WorkerVerdictMalformed":
+            self._redis.hset(hash_key, mapping={
+                "pass": "false",
+                "last_reason_code": "malformed_verdict",
+            })
+            return
         update = {k: event[k] for k in _DIRECT_FIELDS if k in event}
         if update:
             validate_fields(update)  # AC-6: raises StoryHashFieldError on undeclared key
