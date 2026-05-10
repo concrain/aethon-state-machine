@@ -91,6 +91,30 @@ def validate_fields(mapping: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _default_fields() -> dict[str, str]:
+    """Non-identity story hash fields with their initial values (AC-6: all 26)."""
+    defaults: dict[str, str] = {
+        "state": "Open",
+        "version": "0",
+        "last_action_ts": "0",
+        "retry_count": "0",
+        "ci_build_retry_count": "0",
+        "pass": "false",
+        "mr_iid": "0",
+        "image_required": "false",
+        "deploy_required": "false",
+        "escalation_history": "[]",
+        "delegation_sent_ts": "0",
+    }
+    defaults.update(dict.fromkeys([
+        "last_reason_code", "work_completed", "problems_outstanding", "graphify_ref",
+        "branch_name", "merge_commit_sha", "mr_diff", "ci_status",
+        "image_sha", "image_status", "deploy_target_ip", "deploy_sha",
+        "last_triage_resolution", "merge_conflict_details", "merged_routing_error",
+    ], ""))
+    return defaults
+
+
 def initial_hash(
     story_id: str,
     story_type: str,
@@ -100,14 +124,13 @@ def initial_hash(
     description: str,
     acceptance_criteria: str,
 ) -> dict[str, str]:
-    """Return a flat str→str dict suitable for Redis HMSET at EnqueueStory.
+    """Return a flat str→str dict for Redis HMSET at EnqueueStory.
 
-    All 33 fields are present; non-identity fields default to empty string / 0.
+    All 33 fields present; non-identity fields default via _default_fields().
     description is truncated at DESCRIPTION_CAP bytes if over the cap.
     """
     desc = truncate_field(description, DESCRIPTION_CAP, gitlab_issue_iid)
     return {
-        # Identity
         "story_id": story_id,
         "type": story_type,
         "gitlab_issue_iid": str(gitlab_issue_iid),
@@ -115,39 +138,7 @@ def initial_hash(
         "title": title,
         "description": desc,
         "acceptance_criteria": acceptance_criteria,
-        # State machine
-        "state": "Open",
-        "version": "0",
-        "last_action_ts": "0",
-        # Retry / verdict
-        "retry_count": "0",
-        "ci_build_retry_count": "0",
-        "pass": "false",
-        "last_reason_code": "",
-        "work_completed": "",
-        "problems_outstanding": "",
-        "graphify_ref": "",
-        # Git / MR
-        "branch_name": "",
-        "mr_iid": "0",
-        "merge_commit_sha": "",
-        "mr_diff": "",
-        # CI / image
-        "ci_status": "",
-        "image_required": "false",
-        "image_sha": "",
-        "image_status": "",
-        # Deploy
-        "deploy_required": "false",
-        "deploy_target_ip": "",
-        "deploy_sha": "",
-        # Escalation
-        "escalation_history": "[]",
-        "delegation_sent_ts": "0",
-        "last_triage_resolution": "",
-        # Error
-        "merge_conflict_details": "",
-        "merged_routing_error": "",
+        **_default_fields(),
     }
 
 
