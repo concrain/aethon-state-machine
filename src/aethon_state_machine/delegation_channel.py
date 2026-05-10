@@ -118,7 +118,7 @@ class DelegationChannel:
         Also sets delegation_sent_ts in the story hash to the current Unix timestamp.
         """
         request = build_delegation_request(story_hash)
-        fields: dict[str, str] = dict(request)
+        fields = dict(request)
         redis_client.xadd(DELEGATION_STREAM, fields)
         ts = int(time.time())
         redis_client.hset(f"state:story:{story_id}", "delegation_sent_ts", str(ts))
