@@ -5,7 +5,8 @@ include:
       - ci/rules.yml
       - ci/version-check.yml
       - ci/lint-python.yml
-      - ci/pixi-lock-check.yml
+# Note: pixi-lock-check excluded — state-machine uses local path deps (../rule-registry,
+# ../circuit-breaker) which CI cannot resolve in an isolated checkout (ADR-043).
 
 # Suppress duplicate pipelines: run MR pipeline when an MR is open; branch pipeline otherwise.
 workflow:
