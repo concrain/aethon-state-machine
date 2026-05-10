@@ -27,11 +27,14 @@ _DIRECT_FIELDS = (
     "ci_status",  # AC-8: CIPipelineCompleted/Failed projection (DEV-169)
 )
 
-# event_type values that map to ci_status values (AC-8)
+# event_type values that map to ci_status values (AC-8, DEV-169)
 _CI_EVENT_STATUS: dict[str, str] = {
     "CIPipelineCompleted": "success",
     "CIPipelineFailed": "failed",
 }
+
+# Image build event handlers (AC-6/AC-7, DEV-174)
+_IMAGE_BUILD_EVENTS = frozenset({"ImageBuildCompleted", "ImageBuildFailed"})
 
 
 class Projector:
@@ -72,6 +75,17 @@ class Projector:
             return
         if event_type in _CI_EVENT_STATUS:
             self._redis.hset(hash_key, mapping={"ci_status": _CI_EVENT_STATUS[event_type]})
+            return
+        if event_type == "ImageBuildCompleted":
+            self._redis.hset(hash_key, mapping={
+                "image_sha": str(event.get("image_sha", "")),
+                "image_status": "success",
+                "last_action_ts": str(event.get("ts", "")),
+            })
+            return
+        if event_type == "ImageBuildFailed":
+            self._redis.hset(hash_key, mapping={"image_status": "failed"})
+            self._redis.hincrby(hash_key, "ci_build_retry_count", 1)
             return
         update = {k: event[k] for k in _DIRECT_FIELDS if k in event}
         if update:

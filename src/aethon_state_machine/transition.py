@@ -6,6 +6,7 @@ from enum import Enum
 from typing import Optional
 
 RETRY_CEILING: int = int(os.environ.get("RETRY_CEILING", "3"))
+CI_BUILD_RETRY_CEILING: int = int(os.environ.get("CI_BUILD_RETRY_CEILING", "2"))
 
 
 class State(str, Enum):
@@ -39,6 +40,7 @@ class Action(str, Enum):
     Close = "Close"
     ReEnqueue = "ReEnqueue"
     Abandon = "Abandon"
+    RetriggerCI = "RetriggerCI"
 
 
 class RuleAction(str, Enum):
@@ -60,6 +62,7 @@ def transition(
     retry_count: int,
     rule_match: Optional[RuleAction] = None,
     ci_status: str = "",
+    ci_build_retry_count: int = 0,
 ) -> TransitionResult:
     """Compute the next state and action from a given state and event.
 
@@ -125,6 +128,16 @@ def transition(
         if event_type == "FounderResolved":
             return TransitionResult(State.Blocked, Action.ReEnqueue)
         return TransitionResult(State.Founder_Escalated, Action.NoOp)
+
+    if current_state == State.Merged:
+        # AC-8/AC-10 (DEV-174): image-build event path.
+        if event_type == "ImageBuildCompleted":
+            return TransitionResult(State.Imaged, Action.NoOp)
+        if event_type == "ImageBuildFailed":
+            if ci_build_retry_count < CI_BUILD_RETRY_CEILING:
+                return TransitionResult(State.Merged, Action.RetriggerCI)
+            return TransitionResult(State.Blocked, Action.Escalate)
+        return TransitionResult(State.Merged, Action.NoOp)
 
     if current_state == State.Imaged:
         if event_type == "SkipDeploy":

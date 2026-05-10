@@ -184,9 +184,9 @@ class TestDispatcherCIStatusIntegration:
         from aethon_state_machine.dispatcher import CommandDispatcher
 
         redis = MagicMock()
-        # hget called for retry_count (returns 0) and ci_status (returns b"success")
+        # hget called for retry_count, ci_status, ci_build_retry_count
         redis.hget.side_effect = lambda key, field: (
-            0 if field == "retry_count" else b"success"
+            0 if field in ("retry_count", "ci_build_retry_count") else b"success"
         )
         store = MagicMock()
         dispatcher = CommandDispatcher(redis_client=redis, event_store=store)
@@ -200,7 +200,7 @@ class TestDispatcherCIStatusIntegration:
 
         redis = MagicMock()
         redis.hget.side_effect = lambda key, field: (
-            0 if field == "retry_count" else b"failed"
+            0 if field in ("retry_count", "ci_build_retry_count") else b"failed"
         )
         store = MagicMock()
         dispatcher = CommandDispatcher(redis_client=redis, event_store=store)
