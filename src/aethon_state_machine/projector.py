@@ -56,40 +56,36 @@ class Projector:
         self._syncer = syncer
         self._registry = registry
 
-    def apply(self, story_id: str, event: dict) -> None:
-        """Apply a single event to state:story:{story_id}.
+    def _apply_worker_verdict_malformed(self, hash_key: str) -> None:
+        """Mark story as malformed verdict — sets pass=false and last_reason_code."""
+        self._redis.hset(hash_key, mapping={
+            "pass": "false",
+            "last_reason_code": "malformed_verdict",
+        })
 
-        Only known fields are written; unknown keys are ignored.
-        After HSET, syncs the GitLab label when a syncer is wired in.
-        WorkerVerdictMalformed events set pass=false + last_reason_code=malformed_verdict (AC-7).
-        """
-        hash_key = f"state:story:{story_id}"
-        old_state_raw = self._redis.hget(hash_key, "state")
-        old_state = old_state_raw.decode() if isinstance(old_state_raw, bytes) else old_state_raw
-        event_type = event.get("event_type", "")
-        if event_type == "WorkerVerdictMalformed":
-            self._redis.hset(hash_key, mapping={
-                "pass": "false",
-                "last_reason_code": "malformed_verdict",
-            })
-            return
-        if event_type in _CI_EVENT_STATUS:
-            self._redis.hset(hash_key, mapping={"ci_status": _CI_EVENT_STATUS[event_type]})
-            return
+    def _apply_ci_event(self, hash_key: str, event_type: str) -> None:
+        """Project a CIPipeline* event to ci_status field (AC-8)."""
+        self._redis.hset(hash_key, mapping={"ci_status": _CI_EVENT_STATUS[event_type]})
+
+    def _apply_image_build(self, hash_key: str, event_type: str, event: dict) -> None:
+        """Project ImageBuild* events to image_sha / image_status fields (DEV-174)."""
         if event_type == "ImageBuildCompleted":
             self._redis.hset(hash_key, mapping={
                 "image_sha": str(event.get("image_sha", "")),
                 "image_status": "success",
                 "last_action_ts": str(event.get("ts", "")),
             })
-            return
-        if event_type == "ImageBuildFailed":
+        else:
             self._redis.hset(hash_key, mapping={"image_status": "failed"})
             self._redis.hincrby(hash_key, "ci_build_retry_count", 1)
-            return
+
+    def _apply_state_update(
+        self, hash_key: str, story_id: str, event: dict, old_state: str | None
+    ) -> None:
+        """Apply direct-field updates, Merged compute, and label sync."""
         update = {k: event[k] for k in _DIRECT_FIELDS if k in event}
         if update:
-            validate_fields(update)  # AC-6: raises StoryHashFieldError on undeclared key
+            validate_fields(update)
             self._redis.hset(hash_key, mapping=update)
         new_state = event.get("state")
         if new_state == "Merged":
@@ -99,6 +95,25 @@ class Projector:
                 self._redis.hset(hash_key, mapping=merged)
         if self._syncer is not None and new_state is not None:
             self._syncer.sync(story_id, old_state, str(new_state))
+
+    def apply(self, story_id: str, event: dict) -> None:
+        """Apply a single event to state:story:{story_id}.
+
+        Dispatches to per-event-type helpers. Only known fields are written.
+        WorkerVerdictMalformed sets pass=false + last_reason_code=malformed_verdict (AC-7).
+        """
+        hash_key = f"state:story:{story_id}"
+        old_state_raw = self._redis.hget(hash_key, "state")
+        old_state = old_state_raw.decode() if isinstance(old_state_raw, bytes) else old_state_raw
+        event_type = event.get("event_type", "")
+        if event_type == "WorkerVerdictMalformed":
+            self._apply_worker_verdict_malformed(hash_key)
+        elif event_type in _CI_EVENT_STATUS:
+            self._apply_ci_event(hash_key, event_type)
+        elif event_type in _IMAGE_BUILD_EVENTS:
+            self._apply_image_build(hash_key, event_type, event)
+        else:
+            self._apply_state_update(hash_key, story_id, event, old_state)
 
     def run_once(self, stream_key: str, story_id: str) -> int:
         """Process one batch of pending events from cg:projector.
