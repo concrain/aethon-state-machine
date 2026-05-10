@@ -1,10 +1,5 @@
 """aethon-state-machine: pure state machine + Redis Streams event infrastructure."""
 
-from aethon_state_machine.deploy_targets import (
-    DeployTargetsRegistry,
-    compute_image_required,
-    load_default_registry,
-)
 from aethon_state_machine.delegation_channel import (
     DelegationChannel,
     DelegationRequest,
@@ -12,6 +7,11 @@ from aethon_state_machine.delegation_channel import (
     build_delegation_request,
     check_delegation_timeouts,
     parse_delegation_response,
+)
+from aethon_state_machine.deploy_targets import (
+    DeployTargetsRegistry,
+    compute_image_required,
+    load_default_registry,
 )
 from aethon_state_machine.dispatcher import CommandDispatcher
 from aethon_state_machine.event_store import (

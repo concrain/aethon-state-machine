@@ -2,14 +2,13 @@
 
 import os
 from dataclasses import dataclass
-from enum import Enum
-from typing import Optional
+from enum import StrEnum
 
 RETRY_CEILING: int = int(os.environ.get("RETRY_CEILING", "3"))
 CI_BUILD_RETRY_CEILING: int = int(os.environ.get("CI_BUILD_RETRY_CEILING", "2"))
 
 
-class State(str, Enum):
+class State(StrEnum):
     Open = "Open"
     Backlog = "Backlog"
     In_Progress = "In_Progress"
@@ -27,7 +26,7 @@ class State(str, Enum):
     Abandoned = "Abandoned"
 
 
-class Action(str, Enum):
+class Action(StrEnum):
     NoOp = "NoOp"
     DispatchWorker1 = "DispatchWorker1"
     DispatchWorker2 = "DispatchWorker2"
@@ -44,7 +43,7 @@ class Action(str, Enum):
     RetriggerCI = "RetriggerCI"
 
 
-class RuleAction(str, Enum):
+class RuleAction(StrEnum):
     ESCALATE_FOUNDER = "ESCALATE_FOUNDER"
     ESCALATE_MANAGER = "ESCALATE_MANAGER"
     ESCALATE_MONITOR = "ESCALATE_MONITOR"  # DEV-164: unknown errors → MONITOR haiku pre-triage
@@ -62,7 +61,7 @@ def transition(
     event_type: str,
     pass_: bool,
     retry_count: int,
-    rule_match: Optional[RuleAction] = None,
+    rule_match: RuleAction | None = None,
     ci_status: str = "",
     ci_build_retry_count: int = 0,
 ) -> TransitionResult:

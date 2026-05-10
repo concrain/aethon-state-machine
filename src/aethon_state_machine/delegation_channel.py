@@ -118,10 +118,34 @@ class DelegationChannel:
         Also sets delegation_sent_ts in the story hash to the current Unix timestamp.
         """
         request = build_delegation_request(story_hash)
-        fields: dict[str, str] = dict(request)
+        fields = dict(request)
         redis_client.xadd(DELEGATION_STREAM, fields)
         ts = int(time.time())
         redis_client.hset(f"state:story:{story_id}", "delegation_sent_ts", str(ts))
+
+    def _ensure_response_group(self, redis_client: Any, consumer_group: str) -> None:
+        """Create consumer group at offset 0 if not already present (idempotent)."""
+        try:
+            redis_client.xgroup_create(
+                RESPONSE_STREAM, consumer_group, id="0", mkstream=True
+            )
+        except Exception as exc:
+            if "BUSYGROUP" not in str(exc):
+                raise
+
+    def _collect_responses(
+        self, redis_client: Any, consumer_group: str, raw: list
+    ) -> list[DelegationResponse]:
+        """Parse raw xreadgroup entries and ack them. Returns parsed DelegationResponse list."""
+        responses: list[DelegationResponse] = []
+        ack_ids: list[str] = []
+        for _stream, messages in raw:
+            for msg_id, fields in messages:
+                responses.append(parse_delegation_response(dict(fields)))
+                ack_ids.append(msg_id)
+        if ack_ids:
+            redis_client.xack(RESPONSE_STREAM, consumer_group, *ack_ids)
+        return responses
 
     def read_responses(
         self,
@@ -134,32 +158,13 @@ class DelegationChannel:
         Creates consumer group if absent (idempotent). Acknowledges messages after
         parsing so they leave the PEL.
         """
-        try:
-            redis_client.xgroup_create(
-                RESPONSE_STREAM, consumer_group, id="0", mkstream=True
-            )
-        except Exception as exc:
-            if "BUSYGROUP" not in str(exc):
-                raise
-
+        self._ensure_response_group(redis_client, consumer_group)
         raw = redis_client.xreadgroup(
             consumer_group, consumer, {RESPONSE_STREAM: ">"}, count=10
         )
         if not raw:
             return []
-
-        responses: list[DelegationResponse] = []
-        ack_ids: list[str] = []
-        for _stream, messages in raw:
-            for msg_id, fields in messages:
-                response = parse_delegation_response(dict(fields))
-                responses.append(response)
-                ack_ids.append(msg_id)
-
-        if ack_ids:
-            redis_client.xack(RESPONSE_STREAM, consumer_group, *ack_ids)
-
-        return responses
+        return self._collect_responses(redis_client, consumer_group, raw)
 
 
 # ---------------------------------------------------------------------------
