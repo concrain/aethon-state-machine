@@ -87,6 +87,21 @@ def _decode(value: bytes | str | None) -> str:
     return value.decode() if isinstance(value, bytes) else str(value)
 
 
+def _compute_deploy_fields(
+    redis: Any, hash_key: str, registry: DeployTargetsRegistry
+) -> dict[str, str]:
+    """Return deploy_required + deploy_target_ip from registry lookup."""
+    project_path = _decode(redis.hget(hash_key, "gitlab_project_path"))
+    service_name = project_path.split("/")[-1] if project_path else ""
+    entry = registry.lookup(service_name) if service_name else None
+    if entry is None:
+        return {}
+    return {
+        "deploy_required": "true" if entry["deploy_required"] else "false",
+        "deploy_target_ip": entry["ip"],
+    }
+
+
 def compute_merged_fields(
     redis: Any,
     hash_key: str,
@@ -100,20 +115,10 @@ def compute_merged_fields(
     - Returns an empty dict when there is nothing to write.
     """
     result: dict[str, str] = {}
-
-    # image_required — skip if already externally set to "true"
     current_ir = _decode(redis.hget(hash_key, "image_required"))
     if current_ir != "true":
         mr_diff = _decode(redis.hget(hash_key, "mr_diff"))
         result["image_required"] = "true" if compute_image_required(mr_diff) else "false"
-
-    # deploy fields — registry lookup by service name
     if registry is not None:
-        project_path = _decode(redis.hget(hash_key, "gitlab_project_path"))
-        service_name = project_path.split("/")[-1] if project_path else ""
-        entry = registry.lookup(service_name) if service_name else None
-        if entry is not None:
-            result["deploy_required"] = "true" if entry["deploy_required"] else "false"
-            result["deploy_target_ip"] = entry["ip"]
-
+        result.update(_compute_deploy_fields(redis, hash_key, registry))
     return result
