@@ -81,7 +81,7 @@ stateDiagram-v2
     Architect_Delegated --> Blocked : pass=true (ReEnqueue)
     Architect_Delegated --> Founder_Escalated : pass=false
 
-    Verified --> Merged : MR merged
+    Verified --> Merged : MergeCompleted event only (DEV-181)
     Merged --> Imaged : CI image job
     Imaged --> Closed : label-imaged-job
 
@@ -89,7 +89,29 @@ stateDiagram-v2
         ESCALATE_FOUNDER rule_match
         short-circuits ANY state
     end note
+    note right of Verified
+        Merged only via transition()
+        No direct add_labels bypass (DEV-181)
+    end note
 ```
+
+### Lifecycle label enforcement (DEV-181)
+
+**All lifecycle label mutations must go through `transition()`** — direct `add_labels` calls
+with lifecycle labels (`Testing`, `Verified`, `Merged`, `Blocked`, etc.) are a §22 SSOT violation.
+
+```python
+# Correct — route through transition() to get next label
+result = transition(State.In_Progress, "WorkerCompleted", pass_=True, retry_count=0)
+label = result.next_state.value  # → "Testing"
+
+# Wrong — bypass creates a second mutation path
+add_labels = "Testing"  # direct label write, never do this
+```
+
+Every invoker that applies a lifecycle label calls `transition()` first and uses
+`result.next_state.value` as the label to apply. The state machine is the single authority
+on what label comes next — not the invoker's internal logic.
 
 ### Internal component flow
 
