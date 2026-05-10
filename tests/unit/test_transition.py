@@ -98,14 +98,19 @@ def test_in_progress_pass_false_retry_5_goes_to_manager_triage():
 
 
 def test_testing_pass_true_goes_to_verified():
-    result = transition(State.Testing, "Worker2Completed", pass_=True, retry_count=0)
+    # DEV-169 AC-9: both pass=True AND ci_status=success required for Verified
+    result = transition(
+        State.Testing, "Worker2Completed", pass_=True, retry_count=0, ci_status="success"
+    )
     assert result.next_state == State.Verified
     assert result.action == Action.PushAndMerge
 
 
 def test_testing_pass_true_auto_advance():
-    """pass=true from Testing always goes to Verified regardless of retry_count."""
-    result = transition(State.Testing, "Worker2Completed", pass_=True, retry_count=10)
+    """pass=true from Testing always goes to Verified regardless of retry_count (when ci ok)."""
+    result = transition(
+        State.Testing, "Worker2Completed", pass_=True, retry_count=10, ci_status="success"
+    )
     assert result.next_state == State.Verified
     assert result.action == Action.PushAndMerge
 

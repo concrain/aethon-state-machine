@@ -24,7 +24,14 @@ _DIRECT_FIELDS = (
     "graphify_ref",         # AC-9: WorkerVerdict evidence block
     "branch_name",
     "mr_iid",
+    "ci_status",  # AC-8: CIPipelineCompleted/Failed projection (DEV-169)
 )
+
+# event_type values that map to ci_status values (AC-8)
+_CI_EVENT_STATUS: dict[str, str] = {
+    "CIPipelineCompleted": "success",
+    "CIPipelineFailed": "failed",
+}
 
 
 class Projector:
@@ -56,11 +63,15 @@ class Projector:
         hash_key = f"state:story:{story_id}"
         old_state_raw = self._redis.hget(hash_key, "state")
         old_state = old_state_raw.decode() if isinstance(old_state_raw, bytes) else old_state_raw
-        if event.get("event_type") == "WorkerVerdictMalformed":
+        event_type = event.get("event_type", "")
+        if event_type == "WorkerVerdictMalformed":
             self._redis.hset(hash_key, mapping={
                 "pass": "false",
                 "last_reason_code": "malformed_verdict",
             })
+            return
+        if event_type in _CI_EVENT_STATUS:
+            self._redis.hset(hash_key, mapping={"ci_status": _CI_EVENT_STATUS[event_type]})
             return
         update = {k: event[k] for k in _DIRECT_FIELDS if k in event}
         if update:

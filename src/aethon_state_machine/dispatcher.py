@@ -30,6 +30,14 @@ def _retry_count_from_redis(redis_client: Any, story_id: str) -> int:
     return int(raw) if raw is not None else 0
 
 
+def _ci_status_from_redis(redis_client: Any, story_id: str) -> str:
+    """Read ci_status from the story state hash; default empty string if absent."""
+    raw = redis_client.hget(f"{_STATE_HASH_PREFIX}{story_id}", "ci_status")
+    if raw is None:
+        return ""
+    return raw.decode() if isinstance(raw, bytes) else str(raw)
+
+
 def _increment_retry_count(redis_client: Any, story_id: str) -> None:
     """Atomically increment retry_count in the story state hash."""
     redis_client.hincrby(f"{_STATE_HASH_PREFIX}{story_id}", "retry_count", 1)
@@ -63,6 +71,7 @@ class CommandDispatcher:
         current_state = State(event["state"])
         pass_ = str(event.get("pass", "false")).lower() == "true"
         retry_count = _retry_count_from_redis(self._redis, story_id)
+        ci_status = _ci_status_from_redis(self._redis, story_id)
         event_type = event.get("type", "")
 
         rule_match: RuleAction | None = None
@@ -79,6 +88,7 @@ class CommandDispatcher:
             pass_=pass_,
             retry_count=retry_count,
             rule_match=rule_match,
+            ci_status=ci_status,
         )
 
         if result.action == Action.ReEnqueue:

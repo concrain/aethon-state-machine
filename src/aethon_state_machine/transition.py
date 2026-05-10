@@ -59,6 +59,7 @@ def transition(
     pass_: bool,
     retry_count: int,
     rule_match: Optional[RuleAction] = None,
+    ci_status: str = "",
 ) -> TransitionResult:
     """Compute the next state and action from a given state and event.
 
@@ -91,8 +92,15 @@ def transition(
         return TransitionResult(State.Manager_Triage, Action.Triage)
 
     if current_state == State.Testing:
-        if pass_:
+        # AC-9/AC-10 (DEV-169): both worker2 pass AND ci_status==success required for Verified.
+        # ci_status=="" means CI signal not yet received — keep waiting (NoOp).
+        if ci_status == "failed":
+            return TransitionResult(State.Changes_Needed, Action.NoOp)
+        if pass_ and ci_status == "success":
             return TransitionResult(State.Verified, Action.PushAndMerge)
+        if pass_ and ci_status == "":
+            # Worker2 approved but CI result not yet received — hold in Testing.
+            return TransitionResult(State.Testing, Action.NoOp)
         return TransitionResult(State.Changes_Needed, Action.NoOp)
 
     if current_state == State.Changes_Needed:

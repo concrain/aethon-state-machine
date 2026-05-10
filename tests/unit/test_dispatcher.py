@@ -64,7 +64,8 @@ def test_dispatch_reads_retry_count_from_redis() -> None:
     dispatcher, redis = _make_dispatcher(hget_return=0)
     event = {"state": "In_Progress", "pass": "true", "type": "Worker1Completed"}
     dispatcher.dispatch("DEV-155", event)
-    redis.hget.assert_called_once_with("state:story:DEV-155", "retry_count")
+    # dispatcher now reads both retry_count and ci_status from Redis (DEV-169 AC-9)
+    redis.hget.assert_any_call("state:story:DEV-155", "retry_count")
 
 
 def test_dispatch_re_enqueue_increments_redis_counter() -> None:
