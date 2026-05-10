@@ -16,7 +16,9 @@ aethon-circuit-breaker = { path = "../circuit-breaker", editable = true }
 
 [feature.dev.pypi-dependencies]
 pytest = ">=8.0"
+pytest-cov = ">=5.0"
 pytest-mock = ">=3.0"
+hypothesis = ">=6.0"
 ruff = ">=0.4"
 pyright = ">=1.1"
 
@@ -24,6 +26,6 @@ pyright = ">=1.1"
 default = { features = ["dev"], solve-group = "default" }
 
 [tasks]
-test = "pytest tests/unit -v"
+test = "pytest tests/unit -v --cov=aethon_state_machine.transition --cov-fail-under=100"
 lint = "ruff check src/"
 typecheck = "pyright src/"
