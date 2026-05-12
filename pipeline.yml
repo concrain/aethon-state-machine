@@ -18,3 +18,7 @@ repos:
   - repo: concrain-system/aethon/infra/api/ci-templates
     story_types: [DEV]
     steps: []
+
+  - repo: concrain-system/aethon/infra/api/migration-comparator
+    story_types: [DEV]
+    steps: [lint, test, typecheck]
