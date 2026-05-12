@@ -6,7 +6,7 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
 
 [dependencies]
-python = ">=3.13,<3.14"
+python = "3.13.*"
 
 [pypi-dependencies]
 redis = ">=5.0"

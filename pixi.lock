@@ -762,12 +762,12 @@ packages:
   - pytest-cov>=5 ; extra == 'dev'
   - ruff>=0.4 ; extra == 'dev'
   - fakeredis>=2.0 ; extra == 'dev'
-  requires_python: '>=3.11'
+  requires_python: ==3.13.*
 - pypi: ../rule-registry
   name: aethon-rule-registry
   requires_dist:
   - pyyaml>=6.0
-  requires_python: '>=3.11'
+  requires_python: ==3.13.*
 - pypi: https://files.pythonhosted.org/packages/02/10/5da547df7a391dcde17f59520a231527b8571e6f46fc8efb02ccb370ab12/docutils-0.22.4-py3-none-any.whl
   name: docutils
   version: 0.22.4
