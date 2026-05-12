@@ -1,4 +1,4 @@
-"""Pipeline registry: YAML-based lookup for repo pipeline steps and image-build flag."""
+"""Pipeline registry: YAML-based lookup for repo pipeline steps."""
 
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ class PipelineRegistry:
         repo: str
         story_types: list[str]
         steps: list[str]
-        produces_image: bool
     """
 
     def __init__(self, entries: dict[str, dict[str, Any]]) -> None:
@@ -31,7 +30,6 @@ class PipelineRegistry:
             entries[item["repo"]] = {
                 "story_types": list(item.get("story_types", [])),
                 "steps": list(item.get("steps", [])),
-                "produces_image": bool(item.get("produces_image", False)),
             }
         return cls(entries)
 
@@ -40,8 +38,8 @@ class PipelineRegistry:
         return self._entries.get(repo)
 
     def produces_image(self, repo: str) -> bool:
-        """Return True if the repo's pipeline includes an image-build step."""
+        """Return True if the repo's steps include 'image-build' (§12)."""
         entry = self._entries.get(repo)
         if entry is None:
             return False
-        return entry["produces_image"]
+        return "image-build" in entry["steps"]

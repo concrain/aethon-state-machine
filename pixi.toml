@@ -28,7 +28,7 @@ twine = ">=5.0"
 default = { features = ["dev"], solve-group = "default" }
 
 [tasks]
-test = "pytest tests/unit -v --cov=aethon_state_machine.transition --cov-fail-under=100"
+test = "pytest tests/unit -v --cov=aethon_state_machine.transition --cov=aethon_state_machine.pipeline_registry --cov-fail-under=100"
 lint = "ruff check src/"
 typecheck = "pyright src/"
 build = "python -m build"

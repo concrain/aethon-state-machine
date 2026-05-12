@@ -19,31 +19,26 @@ _PIPELINE_ENTRIES = [
         "repo": "concrain-system/aethon/infra/pipeline/manager",
         "story_types": ["DEV"],
         "steps": ["lint", "test", "typecheck", "image-build"],
-        "produces_image": True,
     },
     {
         "repo": "concrain-system/aethon/infra/pipeline/webhook-receiver",
         "story_types": ["DEV"],
         "steps": ["lint", "test", "typecheck", "image-build"],
-        "produces_image": True,
     },
     {
         "repo": "concrain-system/aethon/brain",
         "story_types": ["ARCH"],
         "steps": [],
-        "produces_image": False,
     },
     {
         "repo": "concrain-system/aethon/infra/api/state-machine",
         "story_types": ["DEV"],
         "steps": ["lint", "test", "typecheck"],
-        "produces_image": False,
     },
     {
         "repo": "concrain-system/aethon/infra/api/ci-templates",
         "story_types": ["DEV"],
         "steps": [],
-        "produces_image": False,
     },
 ]
 
