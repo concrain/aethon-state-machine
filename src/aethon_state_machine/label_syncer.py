@@ -14,7 +14,8 @@ from aethon_state_machine.transition import State
 _STATE_HASH_PREFIX = "state:story:"
 
 # Maps every pipeline state to its GitLab label (None = no label to apply).
-_LABEL_MAP: dict[State, str | None] = {
+# Public — canonical SSOT for state-to-label mapping (§22, DEV-301).
+LABEL_MAP: dict[State, str | None] = {
     State.Open: None,
     State.Backlog: "Backlog",
     State.In_Progress: "In Progress",
@@ -37,14 +38,15 @@ class UnmappedStateError(ValueError):
     """Raised when a state has no entry in the label map."""
 
 
-def _to_label(state: str) -> str | None:
-    """Return the GitLab label for a pipeline state string.
+def to_label(state: State | str) -> str | None:
+    """Return the GitLab label for a pipeline state (enum or string).
 
     Raises UnmappedStateError for unknown states.
     """
     try:
-        return _LABEL_MAP[State(state)]
-    except ValueError:
+        key = state if isinstance(state, State) else State(state)
+        return LABEL_MAP[key]
+    except (ValueError, KeyError):
         raise UnmappedStateError(f"No label mapping for state: {state!r}")
 
 
@@ -75,8 +77,8 @@ class GitLabLabelSyncer(ApiClient):
         No-op when both old and new labels resolve to None (e.g. Closed → Abandoned).
         Idempotent: replaying the same event leaves labels unchanged.
         """
-        new_label = _to_label(new_state)
-        old_label = _to_label(old_state) if old_state else None
+        new_label = to_label(new_state)
+        old_label = to_label(old_state) if old_state else None
         if new_label is None and old_label is None:
             return
 

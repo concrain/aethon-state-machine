@@ -19,7 +19,12 @@ from aethon_state_machine.event_store import (
     EventStore,
     VersionMismatchError,
 )
-from aethon_state_machine.label_syncer import GitLabLabelSyncer, UnmappedStateError
+from aethon_state_machine.label_syncer import (
+    LABEL_MAP,
+    GitLabLabelSyncer,
+    UnmappedStateError,
+    to_label,
+)
 from aethon_state_machine.projector import Projector
 from aethon_state_machine.queue_manager import (
     ACTIVE_THRESHOLD,
@@ -67,6 +72,7 @@ __all__ = [
     "EventStore",
     "GLOBAL_PIPELINE_STREAM",
     "GitLabLabelSyncer",
+    "LABEL_MAP",
     "MR_DIFF_CAP",
     "PRIORITY_MULTIPLIER",
     "Projector",
@@ -79,6 +85,7 @@ __all__ = [
     "StoryHashFieldError",
     "TransitionResult",
     "UnmappedStateError",
+    "to_label",
     "VersionMismatchError",
     "append_escalation_history",
     "close_story",
