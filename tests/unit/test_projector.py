@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock, call
 
-from aethon_state_machine.label_syncer import UnmappedStateError, _to_label
+from aethon_state_machine.label_syncer import UnmappedStateError, to_label
 from aethon_state_machine.projector import Projector
 from aethon_state_machine.transition import State
 
@@ -89,29 +89,29 @@ def test_changes_needed_to_in_progress_label_applied() -> None:
 
 
 # ---------------------------------------------------------------------------
-# _to_label() — state → label map (AC-9, AC-10)
+# to_label() — state → label map (AC-9, AC-10)
 # ---------------------------------------------------------------------------
 
 
-def test_to_label_in_progress() -> None:
-    assert _to_label("In_Progress") == "In Progress"
+def testto_label_in_progress() -> None:
+    assert to_label("In_Progress") == "In Progress"
 
 
-def test_to_label_changes_needed() -> None:
-    assert _to_label("Changes_Needed") == "Changes Needed"
+def testto_label_changes_needed() -> None:
+    assert to_label("Changes_Needed") == "Changes Needed"
 
 
-def test_to_label_closed_returns_none() -> None:
-    assert _to_label("Closed") is None
+def testto_label_closed_returns_none() -> None:
+    assert to_label("Closed") is None
 
 
-def test_to_label_abandoned_returns_none() -> None:
-    assert _to_label("Abandoned") is None
+def testto_label_abandoned_returns_none() -> None:
+    assert to_label("Abandoned") is None
 
 
-def test_to_label_unknown_raises_unmapped_state_error() -> None:
+def testto_label_unknown_raises_unmapped_state_error() -> None:
     try:
-        _to_label("UnknownXYZ")
+        to_label("UnknownXYZ")
         assert False, "Expected UnmappedStateError"
     except UnmappedStateError as exc:
         assert "UnknownXYZ" in str(exc)
@@ -120,7 +120,7 @@ def test_to_label_unknown_raises_unmapped_state_error() -> None:
 def test_all_states_are_mapped() -> None:
     """No State enum value may be missing from the label map (AC-9)."""
     for state in State:
-        _to_label(state.value)  # must not raise UnmappedStateError
+        to_label(state.value)  # must not raise UnmappedStateError
 
 
 # ---------------------------------------------------------------------------
