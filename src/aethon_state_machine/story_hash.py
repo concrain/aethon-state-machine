@@ -58,6 +58,12 @@ class StoryHash(TypedDict, total=False):
     escalation_history: str   # JSON list: [{ts, reason, delegated_to}, ...]
     delegation_sent_ts: int
     last_triage_resolution: str
+    # Pipeline-enriched fields (written at promote, read by workers — ADR-051)
+    issue_title: str
+    issue_description: str
+    service_repo: str
+    complexity: str
+    story_type: str
     # Error fields
     merge_conflict_details: str
     merged_routing_error: str
@@ -92,7 +98,7 @@ def validate_fields(mapping: dict[str, Any]) -> None:
 
 
 def _default_fields() -> dict[str, str]:
-    """Non-identity story hash fields with their initial values (AC-6: all 26)."""
+    """Non-identity story hash fields with their initial values."""
     defaults: dict[str, str] = {
         "state": "open",
         "version": "0",
@@ -111,6 +117,7 @@ def _default_fields() -> dict[str, str]:
         "branch_name", "merge_commit_sha", "mr_diff", "ci_status",
         "image_sha", "image_status", "deploy_target_ip", "deploy_sha",
         "last_triage_resolution", "merge_conflict_details", "merged_routing_error",
+        "issue_title", "issue_description", "service_repo", "complexity", "story_type",
     ], ""))
     return defaults
 
@@ -126,7 +133,7 @@ def initial_hash(
 ) -> dict[str, str]:
     """Return a flat str→str dict for Redis HMSET at EnqueueStory.
 
-    All 33 fields present; non-identity fields default via _default_fields().
+    All declared fields present; non-identity fields default via _default_fields().
     description is truncated at DESCRIPTION_CAP bytes if over the cap.
     """
     desc = truncate_field(description, DESCRIPTION_CAP, gitlab_issue_iid)

@@ -39,7 +39,7 @@ def _make_hash(**overrides: str) -> dict[str, str]:
     return initial_hash(**kwargs)  # type: ignore[arg-type]
 
 
-def test_initial_hash_has_all_33_fields():
+def test_initial_hash_has_all_declared_fields():
     h = _make_hash()
     # Resolve the TypedDict alias pass_ → pass
     declared = (DECLARED_FIELDS - {"pass_"}) | {"pass"}
@@ -78,6 +78,7 @@ def test_initial_hash_non_identity_fields_default_to_empty_or_zero():
         "branch_name", "merge_commit_sha", "mr_diff", "ci_status", "image_sha",
         "image_status", "deploy_target_ip", "deploy_sha", "last_triage_resolution",
         "merge_conflict_details", "merged_routing_error",
+        "issue_title", "issue_description", "service_repo", "complexity", "story_type",
     }
     for f in zero_fields:
         assert h[f] == "0", f"{f} should default to '0'"
