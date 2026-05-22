@@ -22,18 +22,18 @@ class TestEscalateMonitorAction:
     def test_escalate_monitor_transitions_to_manager_triage(self) -> None:
         """ESCALATE_MONITOR rule_match → Manager_Triage state (AC-1, AC-5)."""
         result = transition(
-            current_state=State.In_Progress,
+            current_state=State.in_progress,
             event_type="WorkerFailed",
             pass_=False,
             retry_count=0,
             rule_match=RuleAction.ESCALATE_MONITOR,
         )
-        assert result.next_state == State.Manager_Triage
+        assert result.next_state == State.manager_triage
 
     def test_escalate_monitor_returns_monitor_escalate_action(self) -> None:
         """ESCALATE_MONITOR rule_match → MonitorEscalate action (AC-1, AC-5)."""
         result = transition(
-            current_state=State.In_Progress,
+            current_state=State.in_progress,
             event_type="WorkerFailed",
             pass_=False,
             retry_count=0,
@@ -43,7 +43,7 @@ class TestEscalateMonitorAction:
 
     def test_escalate_monitor_fires_from_any_state(self) -> None:
         """ESCALATE_MONITOR overrides state-specific logic regardless of current state."""
-        for state in (State.Backlog, State.Testing, State.Merged, State.Blocked):
+        for state in (State.backlog, State.testing, State.merged, State.blocked):
             result = transition(
                 current_state=state,
                 event_type="Unknown",
@@ -56,11 +56,11 @@ class TestEscalateMonitorAction:
     def test_escalate_monitor_does_not_conflict_with_escalate_manager(self) -> None:
         """ESCALATE_MANAGER and ESCALATE_MONITOR produce distinct actions."""
         manager_result = transition(
-            State.In_Progress, "WorkerFailed", False, 0,
+            State.in_progress, "WorkerFailed", False, 0,
             rule_match=RuleAction.ESCALATE_MANAGER,
         )
         monitor_result = transition(
-            State.In_Progress, "WorkerFailed", False, 0,
+            State.in_progress, "WorkerFailed", False, 0,
             rule_match=RuleAction.ESCALATE_MONITOR,
         )
         assert manager_result.action == Action.Triage

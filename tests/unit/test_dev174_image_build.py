@@ -1,4 +1,4 @@
-"""DEV-174: ImageBuild event path — State.Merged → Imaged transition.
+"""DEV-174: ImageBuild event path — State.merged → Imaged transition.
 
 AC-8/AC-10 (DEV-174): ImageBuildCompleted moves Merged → Imaged.
 ImageBuildFailed below CI_BUILD_RETRY_CEILING retriggers; at ceiling escalates to Blocked.
@@ -32,36 +32,36 @@ class TestMergedTransition:
     def test_image_build_completed_goes_to_imaged(self) -> None:
         """ImageBuildCompleted from Merged → Imaged + NoOp."""
         result = transition(
-            State.Merged, "ImageBuildCompleted", pass_=False, retry_count=0
+            State.merged, "ImageBuildCompleted", pass_=False, retry_count=0
         )
-        assert result == TransitionResult(State.Imaged, Action.NoOp)
+        assert result == TransitionResult(State.imaged, Action.NoOp)
 
     def test_image_build_failed_below_ceiling_retriggers(self) -> None:
         """ImageBuildFailed below CI_BUILD_RETRY_CEILING → RetriggerCI, stay Merged."""
         result = transition(
-            State.Merged,
+            State.merged,
             "ImageBuildFailed",
             pass_=False,
             retry_count=0,
             ci_build_retry_count=CI_BUILD_RETRY_CEILING - 1,
         )
-        assert result == TransitionResult(State.Merged, Action.RetriggerCI)
+        assert result == TransitionResult(State.merged, Action.RetriggerCI)
 
     def test_image_build_failed_at_ceiling_escalates(self) -> None:
         """ImageBuildFailed at CI_BUILD_RETRY_CEILING → Blocked + Escalate."""
         result = transition(
-            State.Merged,
+            State.merged,
             "ImageBuildFailed",
             pass_=False,
             retry_count=0,
             ci_build_retry_count=CI_BUILD_RETRY_CEILING,
         )
-        assert result == TransitionResult(State.Blocked, Action.Escalate)
+        assert result == TransitionResult(State.blocked, Action.Escalate)
 
     def test_merged_unknown_event_is_noop(self) -> None:
         """Any other event from Merged → Merged + NoOp."""
-        result = transition(State.Merged, "UnknownEvent", pass_=False, retry_count=0)
-        assert result == TransitionResult(State.Merged, Action.NoOp)
+        result = transition(State.merged, "UnknownEvent", pass_=False, retry_count=0)
+        assert result == TransitionResult(State.merged, Action.NoOp)
 
 
 # ---------------------------------------------------------------------------
@@ -156,16 +156,16 @@ class TestDispatcherImageBuild:
     def test_dispatch_image_build_completed_routes_to_imaged(self) -> None:
         """Dispatcher routes ImageBuildCompleted from Merged to Imaged."""
         dispatcher, _ = _make_dispatcher()
-        event = {"state": "Merged", "type": "ImageBuildCompleted", "pass": "false"}
+        event = {"state": "merged", "type": "ImageBuildCompleted", "pass": "false"}
         result = dispatcher.dispatch("DEV-174", event)
-        assert result == TransitionResult(State.Imaged, Action.NoOp)
+        assert result == TransitionResult(State.imaged, Action.NoOp)
 
     def test_dispatch_image_build_failed_below_ceiling_retriggers(self) -> None:
         """Dispatcher routes ImageBuildFailed (below ceiling) to RetriggerCI."""
         dispatcher, redis = _make_dispatcher(ci_build_retry_count=0)
-        event = {"state": "Merged", "type": "ImageBuildFailed", "pass": "false"}
+        event = {"state": "merged", "type": "ImageBuildFailed", "pass": "false"}
         result = dispatcher.dispatch("DEV-174", event)
-        assert result == TransitionResult(State.Merged, Action.RetriggerCI)
+        assert result == TransitionResult(State.merged, Action.RetriggerCI)
         redis.hincrby.assert_called_once_with(
             "state:story:DEV-174", "ci_build_retry_count", 1
         )
@@ -173,14 +173,14 @@ class TestDispatcherImageBuild:
     def test_dispatch_image_build_failed_at_ceiling_escalates(self) -> None:
         """Dispatcher routes ImageBuildFailed (at ceiling) to Blocked + Escalate."""
         dispatcher, redis = _make_dispatcher(ci_build_retry_count=CI_BUILD_RETRY_CEILING)
-        event = {"state": "Merged", "type": "ImageBuildFailed", "pass": "false"}
+        event = {"state": "merged", "type": "ImageBuildFailed", "pass": "false"}
         result = dispatcher.dispatch("DEV-174", event)
-        assert result == TransitionResult(State.Blocked, Action.Escalate)
+        assert result == TransitionResult(State.blocked, Action.Escalate)
         redis.hincrby.assert_not_called()
 
     def test_dispatcher_reads_ci_build_retry_count_from_redis(self) -> None:
         """Dispatcher must call hget for ci_build_retry_count field."""
         dispatcher, redis = _make_dispatcher()
-        event = {"state": "Merged", "type": "ImageBuildCompleted", "pass": "false"}
+        event = {"state": "merged", "type": "ImageBuildCompleted", "pass": "false"}
         dispatcher.dispatch("DEV-174", event)
         redis.hget.assert_any_call("state:story:DEV-174", "ci_build_retry_count")

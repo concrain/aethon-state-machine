@@ -133,7 +133,7 @@ def test_projector_merged_event_sets_image_required_true() -> None:
         "mr_diff": diff,
         "gitlab_project_path": "aethon/services/worker-consumer",
     })
-    projector.apply("DEV-170", {"state": "Merged"})
+    projector.apply("DEV-170", {"state": "merged"})
     calls = [str(c) for c in redis.hset.call_args_list]
     # At least one hset call must include image_required=true
     merged_call = redis.hset.call_args_list[-1]
@@ -148,7 +148,7 @@ def test_projector_merged_event_sets_image_required_false() -> None:
         "mr_diff": "",
         "gitlab_project_path": "aethon/services/worker-consumer",
     })
-    projector.apply("DEV-170", {"state": "Merged"})
+    projector.apply("DEV-170", {"state": "merged"})
     merged_call = redis.hset.call_args_list[-1]
     mapping = merged_call.kwargs.get("mapping") or merged_call.args[1] if len(merged_call.args) > 1 else merged_call.kwargs["mapping"]
     assert mapping.get("image_required") == "false"
@@ -167,7 +167,7 @@ def test_projector_merged_event_sets_deploy_fields() -> None:
         },
         registry=registry,
     )
-    projector.apply("DEV-170", {"state": "Merged"})
+    projector.apply("DEV-170", {"state": "merged"})
     merged_call = redis.hset.call_args_list[-1]
     mapping = merged_call.kwargs.get("mapping") or merged_call.args[1] if len(merged_call.args) > 1 else merged_call.kwargs["mapping"]
     assert mapping.get("deploy_required") == "true"
@@ -184,7 +184,7 @@ def test_projector_merged_event_does_not_overwrite_image_required_when_already_t
         },
         registry=registry,
     )
-    projector.apply("DEV-170", {"state": "Merged"})
+    projector.apply("DEV-170", {"state": "merged"})
     # merged fields will only have deploy fields (registry empty → empty dict → no second hset)
     # The point is image_required must NOT appear in the merged mapping
     if redis.hset.call_count > 0:

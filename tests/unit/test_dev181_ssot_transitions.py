@@ -15,28 +15,28 @@ class TestNoBypassToMerged:
 
     def test_in_progress_pass_transitions_to_testing_not_merged(self) -> None:
         """In_Progress + pass=True → Testing (never Merged). DEV-181 AC regression guard."""
-        result = transition(State.In_Progress, "WorkerCompleted", pass_=True, retry_count=0)
-        assert result.next_state == State.Testing
-        assert result.next_state != State.Merged
+        result = transition(State.in_progress, "WorkerCompleted", pass_=True, retry_count=0)
+        assert result.next_state == State.testing
+        assert result.next_state != State.merged
 
     def test_in_progress_fail_never_reaches_merged(self) -> None:
         """In_Progress + pass=False → In_Progress or Manager_Triage (never Merged)."""
         for retry in range(5):
-            result = transition(State.In_Progress, "WorkerFailed", pass_=False, retry_count=retry)
-            assert result.next_state != State.Merged
+            result = transition(State.in_progress, "WorkerFailed", pass_=False, retry_count=retry)
+            assert result.next_state != State.merged
 
     def test_testing_pass_transitions_to_verified_not_merged(self) -> None:
         """Testing + Worker2 approved + CI success → Verified (never Merged). DEV-181 AC."""
         result = transition(
-            State.Testing, "WorkerApproved", pass_=True, retry_count=0, ci_status="success"
+            State.testing, "WorkerApproved", pass_=True, retry_count=0, ci_status="success"
         )
-        assert result.next_state == State.Verified
-        assert result.next_state != State.Merged
+        assert result.next_state == State.verified
+        assert result.next_state != State.merged
 
     def test_testing_fail_never_reaches_merged(self) -> None:
         """Testing + pass=False → Changes_Needed (never Merged)."""
-        result = transition(State.Testing, "WorkerRejected", pass_=False, retry_count=0)
-        assert result.next_state != State.Merged
+        result = transition(State.testing, "WorkerRejected", pass_=False, retry_count=0)
+        assert result.next_state != State.merged
 
 
 class TestVerifiedToMerged:
@@ -44,10 +44,10 @@ class TestVerifiedToMerged:
 
     def test_verified_merge_completed_transitions_to_merged(self) -> None:
         """Verified + MergeCompleted → Merged. This is the only valid Merged path."""
-        result = transition(State.Verified, "MergeCompleted", pass_=True, retry_count=0)
-        assert result.next_state == State.Merged
+        result = transition(State.verified, "MergeCompleted", pass_=True, retry_count=0)
+        assert result.next_state == State.merged
 
     def test_verified_other_event_stays_verified(self) -> None:
         """Verified + unknown event → Verified (NoOp). No unintended escapes."""
-        result = transition(State.Verified, "SomeOtherEvent", pass_=True, retry_count=0)
-        assert result.next_state == State.Verified
+        result = transition(State.verified, "SomeOtherEvent", pass_=True, retry_count=0)
+        assert result.next_state == State.verified

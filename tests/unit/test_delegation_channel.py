@@ -27,7 +27,7 @@ _FULL_HASH = {
     "title": "ARCHITECT delegation channel",
     "description": "Implement the channel per ADR-041.",
     "acceptance_criteria": "AC-1 through AC-8",
-    "state": "Architect_Delegated",
+    "state": "architect_delegated",
     "last_reason_code": "ac_not_satisfied",
     "retry_count": "3",
     "work_completed": "Scaffolded module.",
@@ -51,7 +51,7 @@ def test_build_delegation_request_from_hash() -> None:
     assert req["title"] == "ARCHITECT delegation channel"
     assert req["description"] == "Implement the channel per ADR-041."
     assert req["acceptance_criteria"] == "AC-1 through AC-8"
-    assert req["state"] == "Architect_Delegated"
+    assert req["state"] == "architect_delegated"
     assert req["escalation_reason"] == "ac_not_satisfied"
     assert req["retry_count"] == "3"
     assert req["last_reason_code"] == "ac_not_satisfied"
@@ -218,7 +218,7 @@ def _make_redis_for_timeout(state: str, sent_ts: int) -> MagicMock:
 def test_check_delegation_timeouts_fires_on_overdue() -> None:
     """Story delegated > DELEGATION_TIMEOUT_MIN minutes ago is returned."""
     overdue_ts = _NOW - (120 * 60 + 1)
-    redis = _make_redis_for_timeout("Architect_Delegated", overdue_ts)
+    redis = _make_redis_for_timeout("architect_delegated", overdue_ts)
     with patch("aethon_state_machine.delegation_channel.time.time", return_value=float(_NOW)):
         result = check_delegation_timeouts(redis, ["DEV-159"])
     assert result == ["DEV-159"]
@@ -227,7 +227,7 @@ def test_check_delegation_timeouts_fires_on_overdue() -> None:
 def test_check_delegation_timeouts_not_fired_if_recent() -> None:
     """Story delegated < DELEGATION_TIMEOUT_MIN minutes ago is not returned."""
     recent_ts = _NOW - (60 * 60)  # only 60 min ago, threshold is 120
-    redis = _make_redis_for_timeout("Architect_Delegated", recent_ts)
+    redis = _make_redis_for_timeout("architect_delegated", recent_ts)
     with patch("aethon_state_machine.delegation_channel.time.time", return_value=float(_NOW)):
         result = check_delegation_timeouts(redis, ["DEV-159"])
     assert result == []
@@ -235,7 +235,7 @@ def test_check_delegation_timeouts_not_fired_if_recent() -> None:
 
 def test_check_delegation_timeouts_skips_non_delegated_state() -> None:
     """Stories not in Architect_Delegated state are skipped entirely."""
-    redis = _make_redis_for_timeout("In_Progress", _NOW - (999 * 60))
+    redis = _make_redis_for_timeout("in_progress", _NOW - (999 * 60))
     with patch("aethon_state_machine.delegation_channel.time.time", return_value=float(_NOW)):
         result = check_delegation_timeouts(redis, ["DEV-159"])
     assert result == []

@@ -58,7 +58,7 @@ def test_initial_hash_identity_fields_populated():
 
 def test_initial_hash_state_defaults():
     h = _make_hash()
-    assert h["state"] == "Open"
+    assert h["state"] == "open"
     assert h["version"] == "0"
     assert h["retry_count"] == "0"
     assert h["pass"] == "false"
@@ -93,7 +93,7 @@ def test_initial_hash_non_identity_fields_default_to_empty_or_zero():
 
 
 def test_validate_fields_passes_for_declared_key():
-    validate_fields({"state": "Testing"})  # no raise
+    validate_fields({"state": "testing"})  # no raise
 
 
 def test_validate_fields_passes_for_pass_key():
@@ -119,7 +119,7 @@ def test_validate_fields_raises_for_last_pass_key():
 
 def test_validate_fields_raises_listing_all_bad_keys():
     try:
-        validate_fields({"state": "Open", "bad1": "x", "bad2": "y"})
+        validate_fields({"state": "open", "bad1": "x", "bad2": "y"})
         assert False, "Expected StoryHashFieldError"
     except StoryHashFieldError as exc:
         assert "bad1" in str(exc)

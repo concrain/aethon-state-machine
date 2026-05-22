@@ -88,7 +88,7 @@ class Projector:
             validate_fields(update)
             self._redis.hset(hash_key, mapping=update)
         new_state = event.get("state")
-        if new_state == "Merged":
+        if new_state == "merged":
             merged = compute_merged_fields(self._redis, hash_key, self._registry)
             if merged:
                 validate_fields(merged)

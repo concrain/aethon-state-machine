@@ -24,16 +24,16 @@ ACTIVE_THRESHOLD = 2 * PRIORITY_MULTIPLIER
 _MAX_ACTIVE = 1
 
 STATE_PRIORITY: dict[str, int] = {
-    "Blocked": 7,
-    "Manager_Triage": 6,
-    "Verified": 5,
-    "Testing": 4,
-    "Changes_Needed": 3,
-    "In_Progress": 2,
-    "Backlog": 1,
+    "blocked": 7,
+    "manager_triage": 6,
+    "verified": 5,
+    "testing": 4,
+    "changes_needed": 3,
+    "in_progress": 2,
+    "backlog": 1,
 }
 
-_TERMINAL_STATES = frozenset({"Closed", "Abandoned"})
+_TERMINAL_STATES = frozenset({"closed", "abandoned"})
 
 
 def _score(state: str, last_action_ts: int) -> int:

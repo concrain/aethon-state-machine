@@ -9,21 +9,21 @@ CI_BUILD_RETRY_CEILING: int = int(os.environ.get("CI_BUILD_RETRY_CEILING", "2"))
 
 
 class State(StrEnum):
-    Open = "Open"
-    Backlog = "Backlog"
-    In_Progress = "In_Progress"
-    Testing = "Testing"
-    Changes_Needed = "Changes_Needed"
-    Verified = "Verified"
-    Merged = "Merged"
-    Imaged = "Imaged"
-    Deployed = "Deployed"
-    Closed = "Closed"
-    Blocked = "Blocked"
-    Manager_Triage = "Manager_Triage"
-    Architect_Delegated = "Architect_Delegated"
-    Founder_Escalated = "Founder_Escalated"
-    Abandoned = "Abandoned"
+    open = "open"
+    backlog = "backlog"
+    in_progress = "in_progress"
+    testing = "testing"
+    changes_needed = "changes_needed"
+    verified = "verified"
+    merged = "merged"
+    imaged = "imaged"
+    deployed = "deployed"
+    closed = "closed"
+    blocked = "blocked"
+    manager_triage = "manager_triage"
+    architect_delegated = "architect_delegated"
+    founder_escalated = "founder_escalated"
+    abandoned = "abandoned"
 
 
 class Action(StrEnum):
@@ -74,14 +74,14 @@ def transition(
     """
     # Rule 1: global overrides — checked before any state-specific logic
     if rule_match == RuleAction.ESCALATE_FOUNDER:
-        return TransitionResult(State.Founder_Escalated, Action.Escalate)
+        return TransitionResult(State.founder_escalated, Action.Escalate)
     if rule_match == RuleAction.ESCALATE_MANAGER:
-        return TransitionResult(State.Manager_Triage, Action.Triage)
+        return TransitionResult(State.manager_triage, Action.Triage)
     if rule_match == RuleAction.ESCALATE_MONITOR:
-        return TransitionResult(State.Manager_Triage, Action.MonitorEscalate)
+        return TransitionResult(State.manager_triage, Action.MonitorEscalate)
     if rule_match == RuleAction.DLQ:
         if retry_count >= RETRY_CEILING:
-            return TransitionResult(State.Manager_Triage, Action.Triage)
+            return TransitionResult(State.manager_triage, Action.Triage)
         return TransitionResult(current_state, Action.ReEnqueue)
 
     # Rule 2: state-specific routing table
@@ -90,70 +90,70 @@ def transition(
         # entries are checked in order; first match wins
     }
 
-    if current_state == State.In_Progress:
+    if current_state == State.in_progress:
         if pass_:
-            return TransitionResult(State.Testing, Action.DispatchWorker2)
+            return TransitionResult(State.testing, Action.DispatchWorker2)
         if retry_count < RETRY_CEILING:
-            return TransitionResult(State.In_Progress, Action.DispatchWorker1)
-        return TransitionResult(State.Manager_Triage, Action.Triage)
+            return TransitionResult(State.in_progress, Action.DispatchWorker1)
+        return TransitionResult(State.manager_triage, Action.Triage)
 
-    if current_state == State.Testing:
+    if current_state == State.testing:
         # AC-9/AC-10 (DEV-169): both worker2 pass AND ci_status==success required for Verified.
         # ci_status=="" means CI signal not yet received — keep waiting (NoOp).
         if ci_status == "failed":
-            return TransitionResult(State.Changes_Needed, Action.NoOp)
+            return TransitionResult(State.changes_needed, Action.NoOp)
         if pass_ and ci_status == "success":
-            return TransitionResult(State.Verified, Action.PushAndMerge)
+            return TransitionResult(State.verified, Action.PushAndMerge)
         if pass_ and ci_status == "":
             # Worker2 approved but CI result not yet received — hold in Testing.
-            return TransitionResult(State.Testing, Action.NoOp)
-        return TransitionResult(State.Changes_Needed, Action.NoOp)
+            return TransitionResult(State.testing, Action.NoOp)
+        return TransitionResult(State.changes_needed, Action.NoOp)
 
-    if current_state == State.Changes_Needed:
-        return TransitionResult(State.In_Progress, Action.DispatchWorker1)
+    if current_state == State.changes_needed:
+        return TransitionResult(State.in_progress, Action.DispatchWorker1)
 
-    if current_state == State.Verified:
+    if current_state == State.verified:
         # DEV-181: Verified → Merged only via MergeCompleted event (no bypass path).
         if event_type == "MergeCompleted":
-            return TransitionResult(State.Merged, Action.NoOp)
-        return TransitionResult(State.Verified, Action.NoOp)
+            return TransitionResult(State.merged, Action.NoOp)
+        return TransitionResult(State.verified, Action.NoOp)
 
-    if current_state == State.Blocked:
-        return TransitionResult(State.Manager_Triage, Action.Triage)
+    if current_state == State.blocked:
+        return TransitionResult(State.manager_triage, Action.Triage)
 
-    if current_state == State.Manager_Triage:
+    if current_state == State.manager_triage:
         if pass_:
-            return TransitionResult(State.Blocked, Action.ReEnqueue)
-        return TransitionResult(State.Architect_Delegated, Action.Escalate)
+            return TransitionResult(State.blocked, Action.ReEnqueue)
+        return TransitionResult(State.architect_delegated, Action.Escalate)
 
-    if current_state == State.Architect_Delegated:
+    if current_state == State.architect_delegated:
         if pass_:
-            return TransitionResult(State.Blocked, Action.ReEnqueue)
-        return TransitionResult(State.Founder_Escalated, Action.Escalate)
+            return TransitionResult(State.blocked, Action.ReEnqueue)
+        return TransitionResult(State.founder_escalated, Action.Escalate)
 
-    if current_state == State.Founder_Escalated:
+    if current_state == State.founder_escalated:
         if event_type == "FounderClosed":
-            return TransitionResult(State.Abandoned, Action.Abandon)
+            return TransitionResult(State.abandoned, Action.Abandon)
         if event_type == "FounderResolved":
-            return TransitionResult(State.Blocked, Action.ReEnqueue)
-        return TransitionResult(State.Founder_Escalated, Action.NoOp)
+            return TransitionResult(State.blocked, Action.ReEnqueue)
+        return TransitionResult(State.founder_escalated, Action.NoOp)
 
-    if current_state == State.Merged:
+    if current_state == State.merged:
         # AC-8/AC-10 (DEV-174): image-build event path.
         if event_type == "ImageBuildCompleted":
-            return TransitionResult(State.Imaged, Action.NoOp)
+            return TransitionResult(State.imaged, Action.NoOp)
         if event_type == "ImageBuildFailed":
             if ci_build_retry_count < CI_BUILD_RETRY_CEILING:
-                return TransitionResult(State.Merged, Action.RetriggerCI)
-            return TransitionResult(State.Blocked, Action.Escalate)
-        return TransitionResult(State.Merged, Action.NoOp)
+                return TransitionResult(State.merged, Action.RetriggerCI)
+            return TransitionResult(State.blocked, Action.Escalate)
+        return TransitionResult(State.merged, Action.NoOp)
 
-    if current_state == State.Imaged:
+    if current_state == State.imaged:
         if event_type == "SkipDeploy":
-            return TransitionResult(State.Closed, Action.Close)
+            return TransitionResult(State.closed, Action.Close)
         if event_type == "StartDeploy":
-            return TransitionResult(State.Deployed, Action.Deploy)
-        return TransitionResult(State.Imaged, Action.NoOp)
+            return TransitionResult(State.deployed, Action.Deploy)
+        return TransitionResult(State.imaged, Action.NoOp)
 
     # Default fallthrough
     return TransitionResult(current_state, Action.NoOp)

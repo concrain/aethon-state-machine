@@ -55,7 +55,7 @@ class TestProjectorCIEvents:
         projector, redis = _make_projector(syncer=syncer)
         event = {
             "event_type": "CIPipelineCompleted",
-            "state": "Testing",  # should be ignored
+            "state": "testing",  # should be ignored
             "sha": "abc",
         }
         projector.apply("DEV-169", event)
@@ -93,71 +93,71 @@ class TestTestingGateDualSignal:
     def test_pass_true_ci_success_goes_to_verified(self):
         """Both signals present → Verified + PushAndMerge."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=True, retry_count=0, ci_status="success"
+            State.testing, "Worker2Completed", pass_=True, retry_count=0, ci_status="success"
         )
-        assert result.next_state == State.Verified
+        assert result.next_state == State.verified
         assert result.action == Action.PushAndMerge
 
     def test_pass_true_ci_failed_goes_to_changes_needed(self):
         """Worker2 approved but CI failed → Changes_Needed (AC-10)."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=True, retry_count=0, ci_status="failed"
+            State.testing, "Worker2Completed", pass_=True, retry_count=0, ci_status="failed"
         )
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed
         assert result.action == Action.NoOp
 
     def test_pass_true_ci_empty_holds_in_testing(self):
         """Worker2 approved but CI result not yet received → stay in Testing (hold)."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=True, retry_count=0, ci_status=""
+            State.testing, "Worker2Completed", pass_=True, retry_count=0, ci_status=""
         )
-        assert result.next_state == State.Testing
+        assert result.next_state == State.testing
         assert result.action == Action.NoOp
 
     def test_pass_false_ci_success_goes_to_changes_needed(self):
         """Worker2 rejected even with CI success → Changes_Needed."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=False, retry_count=0, ci_status="success"
+            State.testing, "Worker2Completed", pass_=False, retry_count=0, ci_status="success"
         )
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed
         assert result.action == Action.NoOp
 
     def test_pass_false_ci_failed_goes_to_changes_needed(self):
         """Both fail → Changes_Needed."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=False, retry_count=0, ci_status="failed"
+            State.testing, "Worker2Completed", pass_=False, retry_count=0, ci_status="failed"
         )
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed
         assert result.action == Action.NoOp
 
     def test_pass_false_ci_empty_goes_to_changes_needed(self):
         """Worker2 rejected, CI pending → Changes_Needed (don't wait for CI)."""
         result = transition(
-            State.Testing, "Worker2Completed", pass_=False, retry_count=0, ci_status=""
+            State.testing, "Worker2Completed", pass_=False, retry_count=0, ci_status=""
         )
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed
         assert result.action == Action.NoOp
 
     def test_ci_failed_overrides_pass_true(self):
         """CI failure takes priority over worker2 approval (AC-10)."""
         result = transition(
-            State.Testing, "CIPipelineFailed", pass_=True, retry_count=0, ci_status="failed"
+            State.testing, "CIPipelineFailed", pass_=True, retry_count=0, ci_status="failed"
         )
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed
 
     def test_no_ci_status_arg_defaults_to_empty(self):
         """Callers that don't pass ci_status default to hold behaviour (backward compat)."""
         # pass=True, ci_status defaults to "" → hold in Testing
-        result = transition(State.Testing, "Worker2Completed", pass_=True, retry_count=0)
-        assert result.next_state == State.Testing
+        result = transition(State.testing, "Worker2Completed", pass_=True, retry_count=0)
+        assert result.next_state == State.testing
         assert result.action == Action.NoOp
 
     def test_ci_status_does_not_affect_in_progress(self):
         """ci_status is only checked in Testing state."""
         result = transition(
-            State.In_Progress, "Worker1Completed", pass_=True, retry_count=0, ci_status="failed"
+            State.in_progress, "Worker1Completed", pass_=True, retry_count=0, ci_status="failed"
         )
-        assert result.next_state == State.Testing
+        assert result.next_state == State.testing
         assert result.action == Action.DispatchWorker2
 
 
@@ -175,7 +175,7 @@ class TestDispatcherCIStatusIntegration:
         redis.hget.return_value = None  # returns None for both fields
         store = MagicMock()
         dispatcher = CommandDispatcher(redis_client=redis, event_store=store)
-        event = {"state": "Testing", "pass": "true", "type": "Worker2Completed"}
+        event = {"state": "testing", "pass": "true", "type": "Worker2Completed"}
         dispatcher.dispatch("DEV-169", event)
         redis.hget.assert_any_call("state:story:DEV-169", "ci_status")
 
@@ -190,9 +190,9 @@ class TestDispatcherCIStatusIntegration:
         )
         store = MagicMock()
         dispatcher = CommandDispatcher(redis_client=redis, event_store=store)
-        event = {"state": "Testing", "pass": "true", "type": "Worker2Completed"}
+        event = {"state": "testing", "pass": "true", "type": "Worker2Completed"}
         result = dispatcher.dispatch("DEV-169", event)
-        assert result.next_state == State.Verified
+        assert result.next_state == State.verified
 
     def test_dispatcher_passes_ci_failed_to_transition(self):
         """When Redis has ci_status=failed, dispatcher routes to Changes_Needed."""
@@ -204,6 +204,6 @@ class TestDispatcherCIStatusIntegration:
         )
         store = MagicMock()
         dispatcher = CommandDispatcher(redis_client=redis, event_store=store)
-        event = {"state": "Testing", "pass": "true", "type": "Worker2Completed"}
+        event = {"state": "testing", "pass": "true", "type": "Worker2Completed"}
         result = dispatcher.dispatch("DEV-169", event)
-        assert result.next_state == State.Changes_Needed
+        assert result.next_state == State.changes_needed

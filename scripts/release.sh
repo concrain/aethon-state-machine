@@ -1,0 +1,1 @@
+/Users/concrain/aethon/infra/pipeline/ci-templates/scripts/release.sh

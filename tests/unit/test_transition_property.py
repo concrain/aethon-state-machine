@@ -85,18 +85,18 @@ def test_transition_is_deterministic(
 
 def test_retry_exhaustion_sequence_ends_at_manager_triage() -> None:
     """retry_count 0→3 with pass_=False from In_Progress terminates at Manager_Triage."""
-    state = State.In_Progress
+    state = State.in_progress
     for retry_count in range(3):
         result = transition(state, "Worker1Completed", pass_=False,
                             retry_count=retry_count)
-        assert result.next_state == State.In_Progress, (
+        assert result.next_state == State.in_progress, (
             f"Expected In_Progress at retry_count={retry_count}, "
             f"got {result.next_state}"
         )
         assert result.action == Action.DispatchWorker1
 
     result = transition(state, "Worker1Completed", pass_=False, retry_count=3)
-    assert result.next_state == State.Manager_Triage
+    assert result.next_state == State.manager_triage
     assert result.action == Action.Triage
 
 
@@ -113,7 +113,7 @@ def test_escalate_founder_from_any_state(
     """ESCALATE_FOUNDER must short-circuit to Founder_Escalated regardless of state."""
     result = transition(state, event_type, pass_=False, retry_count=retry_count,
                         rule_match=RuleAction.ESCALATE_FOUNDER)
-    assert result.next_state == State.Founder_Escalated
+    assert result.next_state == State.founder_escalated
     assert result.action == Action.Escalate
 
 

@@ -36,33 +36,33 @@ def _make_qm(
 
 
 def test_score_formula_backlog():
-    assert _score("Backlog", _TS) == STATE_PRIORITY["Backlog"] * PRIORITY_MULTIPLIER + _TS
+    assert _score("backlog", _TS) == STATE_PRIORITY["backlog"] * PRIORITY_MULTIPLIER + _TS
 
 
 def test_score_formula_in_progress():
-    assert _score("In_Progress", _TS) == STATE_PRIORITY["In_Progress"] * PRIORITY_MULTIPLIER + _TS
+    assert _score("in_progress", _TS) == STATE_PRIORITY["in_progress"] * PRIORITY_MULTIPLIER + _TS
 
 
 def test_backlog_score_below_active_threshold():
     """Core invariant: Backlog score must be < ACTIVE_THRESHOLD for any reasonable ts."""
     max_ts_year_2100 = 4_102_444_800  # ~year 2100 Unix timestamp
-    assert _score("Backlog", max_ts_year_2100) < ACTIVE_THRESHOLD
+    assert _score("backlog", max_ts_year_2100) < ACTIVE_THRESHOLD
 
 
 def test_in_progress_score_above_active_threshold_at_ts_zero():
-    assert _score("In_Progress", 0) >= ACTIVE_THRESHOLD
+    assert _score("in_progress", 0) >= ACTIVE_THRESHOLD
 
 
 def test_state_priorities_ordered():
     """Higher-priority states must produce higher scores at the same timestamp."""
-    ordered = ["Backlog", "In_Progress", "Changes_Needed", "Testing",
-               "Verified", "Manager_Triage", "Blocked"]
+    ordered = ["backlog", "in_progress", "changes_needed", "testing",
+               "verified", "manager_triage", "blocked"]
     scores = [_score(s, 0) for s in ordered]
     assert scores == sorted(scores)
 
 
 def test_active_threshold_equals_in_progress_base():
-    assert ACTIVE_THRESHOLD == STATE_PRIORITY["In_Progress"] * PRIORITY_MULTIPLIER
+    assert ACTIVE_THRESHOLD == STATE_PRIORITY["in_progress"] * PRIORITY_MULTIPLIER
 
 
 # ---------------------------------------------------------------------------
@@ -72,21 +72,21 @@ def test_active_threshold_equals_in_progress_base():
 
 def test_enqueue_non_terminal_calls_zadd():
     qm, redis = _make_qm()
-    qm.enqueue(_STORY, "In_Progress")
-    expected_score = _score("In_Progress", _TS)
+    qm.enqueue(_STORY, "in_progress")
+    expected_score = _score("in_progress", _TS)
     redis.zadd.assert_called_once_with("story:queue", {_STORY: expected_score})
 
 
 def test_enqueue_backlog_calls_zadd_with_backlog_score():
     qm, redis = _make_qm()
-    qm.enqueue(_STORY, "Backlog")
-    expected_score = _score("Backlog", _TS)
+    qm.enqueue(_STORY, "backlog")
+    expected_score = _score("backlog", _TS)
     redis.zadd.assert_called_once_with("story:queue", {_STORY: expected_score})
 
 
 def test_enqueue_all_non_terminal_states_call_zadd():
-    non_terminal = ["Backlog", "In_Progress", "Changes_Needed", "Testing",
-                    "Verified", "Blocked", "Manager_Triage"]
+    non_terminal = ["backlog", "in_progress", "changes_needed", "testing",
+                    "verified", "blocked", "manager_triage"]
     for state in non_terminal:
         qm, redis = _make_qm()
         qm.enqueue(_STORY, state)
@@ -100,14 +100,14 @@ def test_enqueue_all_non_terminal_states_call_zadd():
 
 def test_enqueue_closed_calls_zrem_not_zadd():
     qm, redis = _make_qm()
-    qm.enqueue(_STORY, "Closed")
+    qm.enqueue(_STORY, "closed")
     redis.zrem.assert_any_call("story:queue", _STORY)
     redis.zadd.assert_not_called()
 
 
 def test_enqueue_abandoned_calls_zrem_not_zadd():
     qm, redis = _make_qm()
-    qm.enqueue(_STORY, "Abandoned")
+    qm.enqueue(_STORY, "abandoned")
     redis.zrem.assert_any_call("story:queue", _STORY)
     redis.zadd.assert_not_called()
 
@@ -190,7 +190,7 @@ def test_promotion_fires_on_story_closed():
     callback = MagicMock()
     qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
     qm.on_capacity_freed(callback)
-    qm.enqueue(_STORY, "Closed")
+    qm.enqueue(_STORY, "closed")
     callback.assert_called_once_with(_STORY_B)
 
 
@@ -198,7 +198,7 @@ def test_promotion_fires_on_story_abandoned():
     callback = MagicMock()
     qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
     qm.on_capacity_freed(callback)
-    qm.enqueue(_STORY, "Abandoned")
+    qm.enqueue(_STORY, "abandoned")
     callback.assert_called_once_with(_STORY_B)
 
 
@@ -207,7 +207,7 @@ def test_promotion_does_not_fire_on_non_terminal_state():
     callback = MagicMock()
     qm, _ = _make_qm(zcount=0)
     qm.on_capacity_freed(callback)
-    qm.enqueue(_STORY, "In_Progress")
+    qm.enqueue(_STORY, "in_progress")
     callback.assert_not_called()
 
 
@@ -216,7 +216,7 @@ def test_promotion_does_not_fire_when_capacity_full():
     callback = MagicMock()
     qm, _ = _make_qm(zcount=1)
     qm.on_capacity_freed(callback)
-    qm.enqueue(_STORY, "Closed")
+    qm.enqueue(_STORY, "closed")
     callback.assert_not_called()
 
 
@@ -224,10 +224,10 @@ def test_promotion_does_not_fire_when_backlog_empty():
     callback = MagicMock()
     qm, _ = _make_qm(zcount=0)
     qm.on_capacity_freed(callback)
-    qm.enqueue(_STORY, "Closed")
+    qm.enqueue(_STORY, "closed")
     callback.assert_not_called()
 
 
 def test_promotion_does_not_error_without_registered_callback():
     qm, _ = _make_qm(zcount=0, backlog_member=_STORY_B)
-    qm.enqueue(_STORY, "Closed")  # must not raise
+    qm.enqueue(_STORY, "closed")  # must not raise

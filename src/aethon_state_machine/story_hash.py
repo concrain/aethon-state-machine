@@ -94,7 +94,7 @@ def validate_fields(mapping: dict[str, Any]) -> None:
 def _default_fields() -> dict[str, str]:
     """Non-identity story hash fields with their initial values (AC-6: all 26)."""
     defaults: dict[str, str] = {
-        "state": "Open",
+        "state": "open",
         "version": "0",
         "last_action_ts": "0",
         "retry_count": "0",

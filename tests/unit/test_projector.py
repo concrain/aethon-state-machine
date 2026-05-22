@@ -29,11 +29,11 @@ def _make_projector(
 
 def test_apply_writes_known_fields_to_hash() -> None:
     projector, redis = _make_projector()
-    event = {"state": "Testing", "retry_count": 1, "unknown_field": "ignored"}
+    event = {"state": "testing", "retry_count": 1, "unknown_field": "ignored"}
     projector.apply("DEV-157", event)
     redis.hset.assert_called_once_with(
         "state:story:DEV-157",
-        mapping={"state": "Testing", "retry_count": 1},
+        mapping={"state": "testing", "retry_count": 1},
     )
 
 
@@ -50,19 +50,19 @@ def test_apply_skips_hset_when_no_known_fields() -> None:
 
 def test_apply_calls_syncer_with_old_and_new_state() -> None:
     syncer = MagicMock()
-    projector, _ = _make_projector(old_state="In_Progress", syncer=syncer)
-    projector.apply("DEV-157", {"state": "Testing"})
-    syncer.sync.assert_called_once_with("DEV-157", "In_Progress", "Testing")
+    projector, _ = _make_projector(old_state="in_progress", syncer=syncer)
+    projector.apply("DEV-157", {"state": "testing"})
+    syncer.sync.assert_called_once_with("DEV-157", "in_progress", "testing")
 
 
 def test_apply_no_syncer_does_not_error() -> None:
     projector, _ = _make_projector(old_state=None, syncer=None)
-    projector.apply("DEV-157", {"state": "Testing"})  # no AttributeError
+    projector.apply("DEV-157", {"state": "testing"})  # no AttributeError
 
 
 def test_apply_skips_syncer_when_event_has_no_state() -> None:
     syncer = MagicMock()
-    projector, _ = _make_projector(old_state="Testing", syncer=syncer)
+    projector, _ = _make_projector(old_state="testing", syncer=syncer)
     projector.apply("DEV-157", {"retry_count": 2})
     syncer.sync.assert_not_called()
 
@@ -75,17 +75,17 @@ def test_apply_skips_syncer_when_event_has_no_state() -> None:
 def test_testing_to_changes_needed_label_applied() -> None:
     """When Testing → Changes_Needed, syncer receives 'Changes Needed' label."""
     syncer = MagicMock()
-    projector, _ = _make_projector(old_state="Testing", syncer=syncer)
-    projector.apply("DEV-157", {"state": "Changes_Needed"})
-    syncer.sync.assert_called_once_with("DEV-157", "Testing", "Changes_Needed")
+    projector, _ = _make_projector(old_state="testing", syncer=syncer)
+    projector.apply("DEV-157", {"state": "changes_needed"})
+    syncer.sync.assert_called_once_with("DEV-157", "testing", "changes_needed")
 
 
 def test_changes_needed_to_in_progress_label_applied() -> None:
     """When Changes_Needed → In_Progress (auto-advance), syncer sees both states."""
     syncer = MagicMock()
-    projector, _ = _make_projector(old_state="Changes_Needed", syncer=syncer)
-    projector.apply("DEV-157", {"state": "In_Progress"})
-    syncer.sync.assert_called_once_with("DEV-157", "Changes_Needed", "In_Progress")
+    projector, _ = _make_projector(old_state="changes_needed", syncer=syncer)
+    projector.apply("DEV-157", {"state": "in_progress"})
+    syncer.sync.assert_called_once_with("DEV-157", "changes_needed", "in_progress")
 
 
 # ---------------------------------------------------------------------------
@@ -94,19 +94,19 @@ def test_changes_needed_to_in_progress_label_applied() -> None:
 
 
 def testto_label_in_progress() -> None:
-    assert to_label("In_Progress") == "In Progress"
+    assert to_label("in_progress") == "In Progress"
 
 
 def testto_label_changes_needed() -> None:
-    assert to_label("Changes_Needed") == "Changes Needed"
+    assert to_label("changes_needed") == "Changes Needed"
 
 
 def testto_label_closed_returns_none() -> None:
-    assert to_label("Closed") is None
+    assert to_label("closed") is None
 
 
 def testto_label_abandoned_returns_none() -> None:
-    assert to_label("Abandoned") is None
+    assert to_label("abandoned") is None
 
 
 def testto_label_unknown_raises_unmapped_state_error() -> None:
@@ -148,7 +148,7 @@ def test_apply_worker_verdict_malformed_returns_early_no_state_change() -> None:
     """WorkerVerdictMalformed does not touch other fields or call syncer.sync."""
     syncer = MagicMock()
     projector, redis = _make_projector(syncer=syncer)
-    event = {"event_type": "WorkerVerdictMalformed", "state": "Testing"}
+    event = {"event_type": "WorkerVerdictMalformed", "state": "testing"}
     projector.apply("DEV-175", event)
     # Only one hset call with the two malformed fields — state field ignored
     redis.hset.assert_called_once()
