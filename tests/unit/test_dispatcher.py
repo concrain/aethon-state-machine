@@ -62,7 +62,7 @@ def test_increment_retry_count_calls_hincrby() -> None:
 def test_dispatch_reads_retry_count_from_redis() -> None:
     """retry_count comes from Redis state hash, not from the event payload."""
     dispatcher, redis = _make_dispatcher(hget_return=0)
-    event = {"state": "In_Progress", "pass": "true", "type": "Worker1Completed"}
+    event = {"state": "in_progress", "pass": "true", "type": "Worker1Completed"}
     dispatcher.dispatch("DEV-155", event)
     # dispatcher now reads both retry_count and ci_status from Redis (DEV-169 AC-9)
     redis.hget.assert_any_call("state:story:DEV-155", "retry_count")
@@ -72,7 +72,7 @@ def test_dispatch_re_enqueue_increments_redis_counter() -> None:
     """ReEnqueue action triggers hincrby on the retry_count field."""
     dispatcher, redis = _make_dispatcher(hget_return=0)
     # Manager_Triage + pass=True → ReEnqueue
-    event = {"state": "Manager_Triage", "pass": "true", "type": "TriageResolved"}
+    event = {"state": "manager_triage", "pass": "true", "type": "TriageResolved"}
     result = dispatcher.dispatch("DEV-155", event)
     assert result.action == Action.ReEnqueue
     redis.hincrby.assert_called_once_with("state:story:DEV-155", "retry_count", 1)
@@ -81,7 +81,7 @@ def test_dispatch_re_enqueue_increments_redis_counter() -> None:
 def test_dispatch_no_re_enqueue_does_not_increment() -> None:
     """Non-ReEnqueue actions must not call hincrby."""
     dispatcher, redis = _make_dispatcher(hget_return=0)
-    event = {"state": "In_Progress", "pass": "true", "type": "Worker1Completed"}
+    event = {"state": "in_progress", "pass": "true", "type": "Worker1Completed"}
     result = dispatcher.dispatch("DEV-155", event)
     assert result.action == Action.DispatchWorker2
     redis.hincrby.assert_not_called()
@@ -111,7 +111,7 @@ def test_registry_escalate_founder_short_circuits() -> None:
     )
     dispatcher, _ = _make_dispatcher_with_registry(registry)
     event = {
-        "state": "In_Progress",
+        "state": "in_progress",
         "pass": "false",
         "type": "Worker1Completed",
         "reason_code": "credit_balance_low",
@@ -119,7 +119,7 @@ def test_registry_escalate_founder_short_circuits() -> None:
     }
     result = dispatcher.dispatch("DEV-156", event)
     registry.match.assert_called_once_with("credit_balance_low", "API quota exhausted")
-    assert result.next_state == State.Founder_Escalated
+    assert result.next_state == State.founder_escalated
     assert result.action == Action.Escalate
 
 
@@ -133,7 +133,7 @@ def test_registry_escalate_manager_passed_to_transition() -> None:
     )
     dispatcher, _ = _make_dispatcher_with_registry(registry)
     event = {
-        "state": "In_Progress",
+        "state": "in_progress",
         "pass": "false",
         "type": "Worker1Completed",
         "reason_code": "merge_conflict",
@@ -149,7 +149,7 @@ def test_registry_no_match_passes_none_to_transition() -> None:
     registry.match.return_value = None
     dispatcher, _ = _make_dispatcher_with_registry(registry)
     event = {
-        "state": "In_Progress",
+        "state": "in_progress",
         "pass": "true",
         "type": "Worker1Completed",
         "reason_code": "unknown",

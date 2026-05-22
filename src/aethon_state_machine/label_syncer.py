@@ -16,21 +16,21 @@ _STATE_HASH_PREFIX = "state:story:"
 # Maps every pipeline state to its GitLab label (None = no label to apply).
 # Public — canonical SSOT for state-to-label mapping (§22, DEV-301).
 LABEL_MAP: dict[State, str | None] = {
-    State.Open: None,
-    State.Backlog: "Backlog",
-    State.In_Progress: "In Progress",
-    State.Testing: "Testing",
-    State.Changes_Needed: "Changes Needed",
-    State.Verified: "Verified",
-    State.Merged: "Merged",
-    State.Imaged: "Imaged",
-    State.Deployed: "Deployed",
-    State.Blocked: "Blocked",
-    State.Manager_Triage: "Manager Triage",
-    State.Architect_Delegated: "Architect Delegated",
-    State.Founder_Escalated: "Founder Escalated",
-    State.Closed: None,
-    State.Abandoned: None,
+    State.open: None,
+    State.backlog: "Backlog",
+    State.in_progress: "In Progress",
+    State.testing: "Testing",
+    State.changes_needed: "Changes Needed",
+    State.verified: "Verified",
+    State.merged: "Merged",
+    State.imaged: "Imaged",
+    State.deployed: "Deployed",
+    State.blocked: "Blocked",
+    State.manager_triage: "Manager Triage",
+    State.architect_delegated: "Architect Delegated",
+    State.founder_escalated: "Founder Escalated",
+    State.closed: None,
+    State.abandoned: None,
 }
 
 

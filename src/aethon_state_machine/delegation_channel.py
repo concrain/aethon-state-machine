@@ -179,7 +179,7 @@ def check_delegation_timeouts(
     """Return story IDs where delegation has timed out.
 
     For each story: reads delegation_sent_ts and state from the Redis hash.
-    Returns story_id if state == "Architect_Delegated" AND
+    Returns story_id if state == "architect_delegated" AND
     now() - delegation_sent_ts > DELEGATION_TIMEOUT_MIN * 60 seconds.
 
     Pure query — does NOT emit events. Caller handles the timeout action.
@@ -191,7 +191,7 @@ def check_delegation_timeouts(
     for story_id in story_ids:
         hash_key = f"state:story:{story_id}"
         state = redis_client.hget(hash_key, "state")
-        if state != "Architect_Delegated":
+        if state != "architect_delegated":
             continue
         raw_ts = redis_client.hget(hash_key, "delegation_sent_ts")
         sent_ts = int(raw_ts) if raw_ts else 0
