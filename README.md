@@ -95,6 +95,79 @@ stateDiagram-v2
     end note
 ```
 
+### Story hash schema — `state:story:{story_id}` (ADR-051)
+
+Every story's state lives in a single Redis hash. All pipeline functions read from
+this hash — no story fields are passed as function arguments (ADR-051).
+
+#### Fields by lifecycle stage
+
+**At enqueue (→ backlog):**
+
+| Field | Example | Source |
+|-------|---------|--------|
+| `story_id` | `DEV-349` | Event |
+| `story_type` | `DEV` | Derived from story_id prefix |
+| `gitlab_issue_iid` | `4046` | Event |
+| `gitlab_project_path` | `concrain-system/aethon/board` | Event / cfg |
+| `state` | `backlog` | CAS transition |
+| `updated_at` | `2026-05-22T16:00:00+00:00` | CAS transition |
+| `ts` | `1716400000` | Enqueue handler |
+
+**At promote (→ in_progress) — `write_promote_fields()` writes:**
+
+| Field | Example | Source |
+|-------|---------|--------|
+| `service_repo` | `concrain-system/aethon/infra/pipeline/manager` | Parsed from issue description |
+| `branch_name` | `feature/dev-349-reconcile-version` | Derived from title |
+| `complexity` | `standard` | Parsed from description |
+| `issue_title` | `[DEV-349] fix(release): reconcile VERSION` | GitLab issue |
+| `issue_description` | Full description text | GitLab issue (truncated at 50KB) |
+| `acceptance_criteria` | Parsed AC list | GitLab issue description |
+| `gitlab_project_path` | `concrain-system/aethon/infra/pipeline/manager` | Overwritten: board → service repo |
+
+**At MR opened (→ testing):**
+
+| Field | Source |
+|-------|--------|
+| `mr_iid` | MROpened event |
+
+**At W2 verdict (→ verified or changes_needed):**
+
+| Field | Source |
+|-------|--------|
+| `pass` | Worker-2 verdict |
+| `last_reason_code` | Worker-2 verdict |
+| `worker2_rejections` | Incremented counter |
+
+**At merge (→ merged):**
+
+| Field | Source |
+|-------|--------|
+| `merge_commit_sha` | MergeCompleted event |
+
+**At image build (→ imaged):**
+
+| Field | Source |
+|-------|--------|
+| `image_sha` | ImageBuildCompleted event |
+| `image_status` | ImageBuildCompleted event |
+
+#### Full field list (38 fields)
+
+All fields are stored as strings in Redis. See `StoryHash` TypedDict in
+`src/aethon_state_machine/story_hash.py` for the complete schema with defaults.
+
+```python
+from aethon_state_machine import initial_hash
+h = initial_hash(
+    story_id="DEV-1", story_type="DEV", gitlab_issue_iid=42,
+    gitlab_project_path="org/board", title="[DEV-1] feat: x",
+    description="...", acceptance_criteria="AC-1: ...",
+)
+# Returns all 38 fields with sensible defaults
+```
+
 ### Lifecycle label enforcement (DEV-181)
 
 **All lifecycle label mutations must go through `transition()`** — direct `add_labels` calls
@@ -160,7 +233,9 @@ graph LR
 ## Schema references
 
 - Event schema: `infra/api/schemas/worker-verdict/v1/schema.json`
-- ADR: `brain/architecture/decisions/ADR-034-redis-state-machine.md`
-- Story: DEV-153
+- Story hash schema: `src/aethon_state_machine/story_hash.py` (`StoryHash` TypedDict)
+- ADR-034: `brain/architecture/decisions/ADR-034-redis-state-machine.md` (state machine)
+- ADR-051: `brain/architecture/decisions/ADR-051-redis-ssot-for-story-state.md` (hash as single read source)
+- Stories: DEV-153 (original), ARCH-53 / DEV-360–363 (ADR-051 refactor)
 
 <!-- graphify-out/GRAPH_REPORT.md: not yet generated — run /graphify after first structural change -->
