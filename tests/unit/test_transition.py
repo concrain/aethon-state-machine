@@ -97,6 +97,13 @@ def test_in_progress_pass_false_retry_5_goes_to_manager_triage():
 # ---------------------------------------------------------------------------
 
 
+def test_testing_worker_timed_out_goes_to_blocked():
+    """ADR-051 Amendment 001: WorkerTimedOut from testing → blocked."""
+    result = transition(State.testing, "WorkerTimedOut", pass_=False, retry_count=0)
+    assert result.next_state == State.blocked
+    assert result.action == Action.Escalate
+
+
 def test_testing_pass_true_goes_to_verified():
     # DEV-169 AC-9: both pass=True AND ci_status=success required for Verified
     result = transition(

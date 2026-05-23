@@ -98,6 +98,9 @@ def transition(
         return TransitionResult(State.manager_triage, Action.Triage)
 
     if current_state == State.testing:
+        # ADR-051 Amendment 001: timeout goes to Blocked for investigation.
+        if event_type == "WorkerTimedOut":
+            return TransitionResult(State.blocked, Action.Escalate)
         # AC-9/AC-10 (DEV-169): both worker2 pass AND ci_status==success required for Verified.
         # ci_status=="" means CI signal not yet received — keep waiting (NoOp).
         if ci_status == "failed":
