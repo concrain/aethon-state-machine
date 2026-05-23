@@ -54,6 +54,8 @@ class StoryHash(TypedDict, total=False):
     deploy_required: bool
     deploy_target_ip: str
     deploy_sha: str
+    # Block fields
+    block_reason: str   # dependency | runtime | timeout | escalation
     # Escalation fields
     escalation_history: str   # JSON list: [{ts, reason, delegated_to}, ...]
     delegation_sent_ts: int
@@ -116,7 +118,7 @@ def _default_fields() -> dict[str, str]:
         "last_reason_code", "work_completed", "problems_outstanding", "graphify_ref",
         "branch_name", "merge_commit_sha", "mr_diff", "ci_status",
         "image_sha", "image_status", "deploy_target_ip", "deploy_sha",
-        "last_triage_resolution", "merge_conflict_details", "merged_routing_error",
+        "block_reason", "last_triage_resolution", "merge_conflict_details", "merged_routing_error",
         "issue_title", "issue_description", "service_repo", "complexity", "story_type",
     ], ""))
     return defaults

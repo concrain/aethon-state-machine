@@ -84,11 +84,21 @@ def transition(
             return TransitionResult(State.manager_triage, Action.Triage)
         return TransitionResult(current_state, Action.ReEnqueue)
 
+    # Rule 1b: global event-type overrides (ADR-051 Amendment 001)
+    _TERMINAL = (State.closed, State.abandoned)
+    if event_type == "StoryBlocked" and current_state not in _TERMINAL:
+        return TransitionResult(State.blocked, Action.NoOp)
+
     # Rule 2: state-specific routing table
     _RULES: dict[State, list[tuple[bool, bool, TransitionResult]]] = {
         # (pass_condition_required, retry_condition, result)
         # entries are checked in order; first match wins
     }
+
+    if current_state == State.backlog:
+        if event_type == "StoryPromoted":
+            return TransitionResult(State.in_progress, Action.DispatchWorker1)
+        return TransitionResult(State.backlog, Action.NoOp)
 
     if current_state == State.in_progress:
         if pass_:
@@ -122,6 +132,8 @@ def transition(
         return TransitionResult(State.verified, Action.NoOp)
 
     if current_state == State.blocked:
+        if event_type == "StoryUnblocked":
+            return TransitionResult(State.backlog, Action.ReEnqueue)
         return TransitionResult(State.manager_triage, Action.Triage)
 
     if current_state == State.manager_triage:

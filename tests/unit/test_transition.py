@@ -56,6 +56,63 @@ def test_escalate_founder_short_circuits_open():
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# Backlog rules (ADR-051 Amendment 001)
+# ---------------------------------------------------------------------------
+
+
+def test_backlog_story_promoted_goes_to_in_progress():
+    result = transition(State.backlog, "StoryPromoted", pass_=False, retry_count=0)
+    assert result.next_state == State.in_progress
+    assert result.action == Action.DispatchWorker1
+
+
+def test_backlog_unknown_event_is_noop():
+    result = transition(State.backlog, "SomeEvent", pass_=False, retry_count=0)
+    assert result.next_state == State.backlog
+    assert result.action == Action.NoOp
+
+
+# ---------------------------------------------------------------------------
+# Global override: StoryBlocked (ADR-051 Amendment 001)
+# ---------------------------------------------------------------------------
+
+
+def test_story_blocked_from_in_progress():
+    result = transition(State.in_progress, "StoryBlocked", pass_=False, retry_count=0)
+    assert result.next_state == State.blocked
+    assert result.action == Action.NoOp
+
+
+def test_story_blocked_from_testing():
+    result = transition(State.testing, "StoryBlocked", pass_=False, retry_count=0)
+    assert result.next_state == State.blocked
+    assert result.action == Action.NoOp
+
+
+def test_story_blocked_not_from_closed():
+    """Terminal states cannot be blocked."""
+    result = transition(State.closed, "StoryBlocked", pass_=False, retry_count=0)
+    assert result.next_state == State.closed
+    assert result.action == Action.NoOp
+
+
+# ---------------------------------------------------------------------------
+# Blocked: StoryUnblocked (ADR-051 Amendment 001)
+# ---------------------------------------------------------------------------
+
+
+def test_blocked_story_unblocked_goes_to_backlog():
+    result = transition(State.blocked, "StoryUnblocked", pass_=False, retry_count=0)
+    assert result.next_state == State.backlog
+    assert result.action == Action.ReEnqueue
+
+
+# ---------------------------------------------------------------------------
+# In Progress rules
+# ---------------------------------------------------------------------------
+
+
 def test_in_progress_pass_true_goes_to_testing():
     result = transition(State.in_progress, "Worker1Completed", pass_=True, retry_count=0)
     assert result.next_state == State.testing
