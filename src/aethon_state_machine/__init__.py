@@ -19,6 +19,7 @@ from aethon_state_machine.event_store import (
     EventStore,
     VersionMismatchError,
 )
+from aethon_state_machine.executor import execute_transition
 from aethon_state_machine.label_syncer import (
     LABEL_MAP,
     GitLabLabelSyncer,
@@ -70,6 +71,7 @@ __all__ = [
     "DECLARED_FIELDS",
     "DESCRIPTION_CAP",
     "EventStore",
+    "execute_transition",
     "GLOBAL_PIPELINE_STREAM",
     "GitLabLabelSyncer",
     "LABEL_MAP",
