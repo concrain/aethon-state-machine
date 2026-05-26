@@ -416,3 +416,39 @@ def test_escalate_founder_still_takes_priority() -> None:
                         rule_match=RuleAction.ESCALATE_FOUNDER)
     assert result.next_state == State.founder_escalated
     assert result.action == Action.Escalate
+
+
+# ── ADR-057: Failure event overrides ────────────────────────────────────────
+
+
+@pytest.mark.parametrize("event_type", [
+    "DispatchFailed",
+    "MergeFailed",
+    "NackTimeout",
+    "AlertDispatchFailed",
+])
+@pytest.mark.parametrize("state", [
+    State.in_progress,
+    State.testing,
+    State.verified,
+    State.merged,
+    State.blocked,
+])
+def test_failure_events_route_to_manager_triage(event_type, state) -> None:
+    """ADR-057: all failure events → manager_triage from any non-terminal state."""
+    result = transition(state, event_type, pass_=False, retry_count=0)
+    assert result.next_state == State.manager_triage
+    assert result.action == Action.Triage
+
+
+@pytest.mark.parametrize("event_type", [
+    "DispatchFailed",
+    "MergeFailed",
+    "NackTimeout",
+    "AlertDispatchFailed",
+])
+@pytest.mark.parametrize("terminal", [State.closed, State.abandoned])
+def test_failure_events_noop_in_terminal_states(event_type, terminal) -> None:
+    """ADR-057: failure events are no-ops in terminal states."""
+    result = transition(terminal, event_type, pass_=False, retry_count=0)
+    assert result.next_state == terminal

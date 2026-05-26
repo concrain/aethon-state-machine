@@ -89,6 +89,16 @@ def transition(
     if event_type == "StoryBlocked" and current_state not in _TERMINAL:
         return TransitionResult(State.blocked, Action.NoOp)
 
+    # Rule 1c: failure event overrides (ADR-057 — fire-and-forget → triage)
+    _FAILURE_EVENTS = (
+        "DispatchFailed",
+        "MergeFailed",
+        "NackTimeout",
+        "AlertDispatchFailed",
+    )
+    if event_type in _FAILURE_EVENTS and current_state not in _TERMINAL:
+        return TransitionResult(State.manager_triage, Action.Triage)
+
     # Rule 2: state-specific routing table
     _RULES: dict[State, list[tuple[bool, bool, TransitionResult]]] = {
         # (pass_condition_required, retry_condition, result)
