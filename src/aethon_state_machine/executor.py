@@ -1,30 +1,22 @@
-"""Executor: the single SSOT function for all pipeline state transitions.
+"""Executor: atomic state transition via Redis CAS.
 
-ADR-051 Amendment 001. Every state change in the pipeline flows through
-execute_transition(). No other code writes to the 'state' field of a
-story hash.
+Every state change flows through execute_transition(). No other code
+writes to the 'state' field of an entity hash.
+
+The executor accepts a StateMachineEngine instance and delegates transition
+evaluation to it. The engine loads its rules from a schema — the executor
+does not know which states or actions exist.
 """
 
 import logging
 import time
-from dataclasses import dataclass
 from typing import Any
 
+from aethon_state_machine.engine import StateMachineEngine, TransitionResult
 from aethon_state_machine.event_store import EventStore
-from aethon_state_machine.label_syncer import GitLabLabelSyncer
-from aethon_state_machine.story_hash import validate_fields
-from aethon_state_machine.transition import (
-    Action,
-    RuleAction,
-    State,
-    TransitionResult,
-    transition,
-)
+from aethon_state_machine.label_syncer import LabelSyncer
 
 logger = logging.getLogger(__name__)
-
-_STATE_HASH_PREFIX = "state:story:"
-_STREAM_PREFIX = "stream:story:"
 
 # Lua CAS: swap state only if current value matches expected.
 # Returns 1 on success, 0 on mismatch (state already moved).
@@ -38,82 +30,82 @@ return 0
 """
 
 
-@dataclass(frozen=True, slots=True)
-class _Context:
-    """Snapshot of story state read from Redis before transition."""
-
-    state: State
-    state_str: str
-    retry_count: int
-    ci_status: str
-    ci_build_retry_count: int
-
-
 def execute_transition(
     redis_client: Any,
     event_store: EventStore,
-    story_id: str,
+    entity_id: str,
     event_type: str,
     *,
-    pass_: bool = False,
+    engine: StateMachineEngine,
+    hash_prefix: str,
+    stream_prefix: str,
+    context_fields: tuple[str, ...] = (),
+    counter_fields: dict[str, str] | None = None,
+    extra_context: dict[str, Any] | None = None,
     extra_fields: dict[str, str] | None = None,
-    label_syncer: GitLabLabelSyncer | None = None,
-    rule_match: RuleAction | None = None,
+    label_syncer: LabelSyncer | None = None,
 ) -> TransitionResult | None:
     """Execute a state transition: CAS -> hash write -> stream -> label sync.
 
     Returns TransitionResult on success, None if CAS failed (state moved).
-    Callers use result.action to decide dispatch (DispatchWorker1, etc.).
+
+    hash_prefix / stream_prefix: Redis key prefixes for hashes and streams.
+    context_fields: field names to read from the hash and pass to the engine
+      as transition context (e.g. ("retry_count", "ci_status")).
+    extra_context: additional context key/values merged after hash reads.
+    counter_fields: maps action names to hash field names for HINCRBY.
     """
-    hash_key = f"{_STATE_HASH_PREFIX}{story_id}"
-    ctx = _read_context(redis_client, hash_key)
-    if ctx is None:
+    hash_key = f"{hash_prefix}{entity_id}"
+
+    state, ctx = _read_state_and_context(redis_client, hash_key, context_fields)
+    if state is None:
         return None
 
-    result = transition(
-        current_state=ctx.state,
-        event_type=event_type,
-        pass_=pass_,
-        retry_count=ctx.retry_count,
-        rule_match=rule_match,
-        ci_status=ctx.ci_status,
-        ci_build_retry_count=ctx.ci_build_retry_count,
-    )
+    if extra_context:
+        ctx.update(extra_context)
 
-    if result.next_state == ctx.state and result.action == Action.NoOp:
+    result = engine.transition(state, event_type, ctx)
+
+    if result.next_state == state and result.action == "NoOp":
         return result
 
-    if not _cas_state(redis_client, hash_key, ctx.state_str, result.next_state.value):
+    if not _cas_state(redis_client, hash_key, state, result.next_state):
         return None
 
-    stream_key = f"{_STREAM_PREFIX}{story_id}"
+    stream_key = f"{stream_prefix}{entity_id}"
     _commit(
         redis_client, event_store, hash_key, stream_key,
-        story_id, result, event_type, pass_, extra_fields,
+        entity_id, result, event_type, extra_fields, counter_fields or {},
     )
-    _sync_labels(label_syncer, story_id, ctx.state_str, result.next_state.value)
+    _sync_labels(label_syncer, entity_id, state, result.next_state)
 
     logger.info(
         "execute_transition %s: %s -> %s (action=%s)",
-        story_id, ctx.state_str, result.next_state.value, result.action.value,
+        entity_id, state, result.next_state, result.action,
     )
     return result
 
 
-def _read_context(redis_client: Any, hash_key: str) -> _Context | None:
-    """Read state + counters from Redis hash. Returns None if no hash."""
-    raw = redis_client.hget(hash_key, "state")
-    if raw is None:
+def _read_state_and_context(
+    redis_client: Any, hash_key: str, context_fields: tuple[str, ...],
+) -> tuple[str | None, dict[str, Any]]:
+    """Read state + context fields from Redis hash via single HMGET."""
+    all_fields = ("state", *context_fields)
+    values = redis_client.hmget(hash_key, *all_fields)
+    raw_state = values[0]
+    if raw_state is None:
         logger.error("execute_transition: no state hash for %s", hash_key)
-        return None
-    state_str = raw.decode() if isinstance(raw, bytes) else str(raw)
-    return _Context(
-        state=State(state_str),
-        state_str=state_str,
-        retry_count=_read_int(redis_client, hash_key, "retry_count"),
-        ci_status=_read_str(redis_client, hash_key, "ci_status"),
-        ci_build_retry_count=_read_int(redis_client, hash_key, "ci_build_retry_count"),
-    )
+        return None, {}
+    state = raw_state.decode() if isinstance(raw_state, bytes) else str(raw_state)
+    ctx: dict[str, Any] = {}
+    for i, field in enumerate(context_fields):
+        raw = values[i + 1]
+        if raw is not None:
+            val = raw.decode() if isinstance(raw, bytes) else str(raw)
+            ctx[field] = int(val) if val.isdigit() else val
+        else:
+            ctx[field] = 0 if field.endswith("_count") else ""
+    return state, ctx
 
 
 def _cas_state(
@@ -131,16 +123,23 @@ def _commit(
     event_store: EventStore,
     hash_key: str,
     stream_key: str,
-    story_id: str,
+    entity_id: str,
     result: TransitionResult,
     event_type: str,
-    pass_: bool,
     extra_fields: dict[str, str] | None,
+    counter_fields: dict[str, str],
 ) -> None:
     """Write extra fields, increment counters, append event to stream."""
     ts = str(int(time.time()))
-    _write_hash_fields(redis_client, hash_key, result.action, ts, extra_fields)
-    event = _build_event(story_id, event_type, result.next_state.value, pass_, ts, extra_fields)
+    _write_hash_fields(redis_client, hash_key, result.action, ts, extra_fields, counter_fields)
+    event: dict[str, str] = {
+        "event_type": event_type,
+        "state": result.next_state,
+        "entity_id": entity_id,
+        "ts": ts,
+    }
+    if extra_fields:
+        event.update(extra_fields)
     version = redis_client.xlen(stream_key)
     event_store.append(stream_key, event, expected_version=version)
 
@@ -148,46 +147,24 @@ def _commit(
 def _write_hash_fields(
     redis_client: Any,
     hash_key: str,
-    action: Action,
+    action: str,
     ts: str,
     extra_fields: dict[str, str] | None,
+    counter_fields: dict[str, str],
 ) -> None:
-    """Write timestamp + extra fields; increment counters for retries."""
+    """Write timestamp + extra fields; increment counters for matching actions."""
     update: dict[str, str] = {"last_action_ts": ts}
     if extra_fields:
         update.update(extra_fields)
-    validate_fields(update)
     redis_client.hset(hash_key, mapping=update)
-    if action == Action.ReEnqueue:
-        redis_client.hincrby(hash_key, "retry_count", 1)
-    if action == Action.RetriggerCI:
-        redis_client.hincrby(hash_key, "ci_build_retry_count", 1)
-
-
-def _build_event(
-    story_id: str,
-    event_type: str,
-    new_state: str,
-    pass_: bool,
-    ts: str,
-    extra_fields: dict[str, str] | None,
-) -> dict[str, str]:
-    """Build event dict for stream append."""
-    event: dict[str, str] = {
-        "event_type": event_type,
-        "state": new_state,
-        "story_id": story_id,
-        "pass": str(pass_).lower(),
-        "ts": ts,
-    }
-    if extra_fields:
-        event.update(extra_fields)
-    return event
+    counter_field = counter_fields.get(action)
+    if counter_field:
+        redis_client.hincrby(hash_key, counter_field, 1)
 
 
 def _sync_labels(
-    syncer: GitLabLabelSyncer | None,
-    story_id: str,
+    syncer: LabelSyncer | None,
+    entity_id: str,
     old_state: str,
     new_state: str,
 ) -> None:
@@ -195,23 +172,9 @@ def _sync_labels(
     if syncer is None:
         return
     try:
-        syncer.sync(story_id, old_state, new_state)
+        syncer.sync(entity_id, old_state, new_state)
     except Exception:
         logger.exception(
             "Label sync failed for %s (%s -> %s); transition committed",
-            story_id, old_state, new_state,
+            entity_id, old_state, new_state,
         )
-
-
-def _read_int(redis_client: Any, hash_key: str, field: str) -> int:
-    """Read integer field from hash, default 0."""
-    raw = redis_client.hget(hash_key, field)
-    return int(raw) if raw is not None else 0
-
-
-def _read_str(redis_client: Any, hash_key: str, field: str) -> str:
-    """Read string field from hash, default empty."""
-    raw = redis_client.hget(hash_key, field)
-    if raw is None:
-        return ""
-    return raw.decode() if isinstance(raw, bytes) else str(raw)

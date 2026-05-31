@@ -2,10 +2,10 @@
 
 from dataclasses import dataclass
 
-from aethon_state_machine.transition import Action, RuleAction, State, transition
+from aethon_state_machine.engine import StateMachineEngine
 
 _DISPATCH_ACTIONS = frozenset(
-    {Action.DispatchWorker1, Action.DispatchWorker2, Action.ReEnqueue}
+    {"DispatchWorker1", "DispatchWorker2", "ReEnqueue"}
 )
 
 
@@ -18,30 +18,29 @@ class Command:
 
 
 class RetryPolicy:
-    """Maps (state, pass_, retry_count, rule_match) → Command | None.
+    """Maps (state, pass_, retry_count, rule_match) -> Command | None.
 
     Returns None when the transition yields an escalation or terminal action
     (Triage, Escalate, PushAndMerge, NoOp). Returns a Command for actions
-    that require dispatching a worker (DispatchWorker1, DispatchWorker2,
-    ReEnqueue).
+    that require dispatching a worker.
     """
 
-    @staticmethod
+    def __init__(self, engine: StateMachineEngine) -> None:
+        self._engine = engine
+
     def next(
-        state: State,
+        self,
+        state: str,
         pass_: bool,
         retry_count: int,
-        rule_match: RuleAction | None = None,
+        rule_match: str | None = None,
         expected_version: int = 0,
     ) -> "Command | None":
         """Compute the next dispatch command, or None if escalation is required."""
-        result = transition(
-            current_state=state,
-            event_type="",
-            pass_=pass_,
-            retry_count=retry_count,
-            rule_match=rule_match,
-        )
+        context: dict = {"pass": pass_, "retry_count": retry_count}
+        if rule_match is not None:
+            context["rule_match"] = rule_match
+        result = self._engine.transition(state, "", context)
         if result.action not in _DISPATCH_ACTIONS:
             return None
-        return Command(command_type=result.action.value, expected_version=expected_version)
+        return Command(command_type=result.action, expected_version=expected_version)

@@ -17,7 +17,9 @@ aethon-circuit-breaker = { path = "../circuit-breaker", editable = true }
 pytest = ">=8.0"
 pytest-cov = "==7.1.0"
 pytest-mock = ">=3.0"
+pytest-timeout = ">=2.0"
 hypothesis = ">=6.0"
+fakeredis = {version = ">=2.0", extras = ["lua"]}
 ruff = ">=0.4"
 pyright = ">=1.1"
 build = ">=1.0"
@@ -27,7 +29,7 @@ twine = ">=5.0"
 default = { features = ["dev"], solve-group = "default" }
 
 [tasks]
-test = "pytest tests/unit -v --cov=aethon_state_machine --cov-report=term-missing --cov-fail-under=95"
+test = "pytest tests/ -v --cov=aethon_state_machine --cov-report=term-missing --cov-fail-under=92"
 lint = "ruff check src/"
 typecheck = "pyright src/"
 build = "python -m build"

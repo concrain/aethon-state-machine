@@ -1,241 +1,319 @@
 # aethon-state-machine
 
-## What breaks without this?
+Generic schema-driven state machine engine backed by Redis. Provides atomic state
+mutations via CAS (Compare-And-Swap) Lua scripts, event sourcing via Redis Streams,
+and configurable label sync, priority queuing, and event projection.
 
-Without a single authoritative state machine, MANAGER must hard-code routing logic inline
-across every invoker, event handler, and recovery path. The logic drifts. Two invokers
-disagree on retry thresholds. A new escalation path gets added in one place and missed in
-another. The board label becomes stale because the transition was defined differently in the
-webhook consumer than in the heartbeat poll. `aethon-state-machine` gives the entire system
-one pure function (`transition`) and one event log (Redis Streams) that every consumer reads
-from — so routing is defined once and drift is structurally impossible.
+The engine is application-agnostic. States, actions, transition rules, and all
+configuration are defined in a YAML or JSON schema. The consuming service owns
+the schema; the engine interprets it.
 
 ## How do I use it?
 
+### 1. Define a schema
+
+```yaml
+# my-transitions.yaml
+
+states:
+  - pending
+  - active
+  - review
+  - done
+  - failed
+
+terminal_states:
+  - done
+  - failed
+
+actions:
+  - Activate
+  - RequestReview
+  - Approve
+  - Reject
+  - Retry
+  - Fail
+
+config:
+  max_retries: 3
+
+# Global overrides — evaluated before state-specific rules.
+# First match wins. "unless" skips terminal states.
+global_overrides:
+  - event: ForceClose
+    dest: done
+    action: Approve
+    unless: [done, failed]
+
+  - events: [Timeout, SystemError]
+    dest: failed
+    action: Fail
+    unless: [done, failed]
+
+# State-specific transition rules — flat table, first match wins.
+# "conditions" are evaluated against a context dict passed at runtime.
+transitions:
+  # pending
+  - source: pending
+    trigger: Start
+    dest: active
+    action: Activate
+
+  - source: pending
+    trigger: "*"
+    dest: pending
+    action: NoOp
+
+  # active — success or retry
+  - source: active
+    trigger: "*"
+    dest: review
+    action: RequestReview
+    conditions:
+      - {field: pass, op: eq, value: true}
+
+  - source: active
+    trigger: "*"
+    dest: active
+    action: Retry
+    conditions:
+      - {field: retry_count, op: lt, value: 3}
+
+  - source: active
+    trigger: "*"
+    dest: failed
+    action: Fail
+
+  # review
+  - source: review
+    trigger: "*"
+    dest: done
+    action: Approve
+    conditions:
+      - {field: approved, op: eq, value: true}
+
+  - source: review
+    trigger: "*"
+    dest: active
+    action: Reject
+```
+
+### 2. Load the engine and evaluate transitions
+
 ```python
-from aethon_state_machine import transition, State, RuleAction
+from aethon_state_machine import StateMachineEngine
 
-# Basic usage — Worker1 succeeded on first try
-result = transition(
-    current_state=State.In_Progress,
-    event_type="Worker1Completed",
-    pass_=True,
-    retry_count=0,
-)
-print(result.next_state)  # State.Testing
-print(result.action)      # Action.DispatchWorker2
+# Load schema — format detected by file extension (.yaml, .yml, .json)
+engine = StateMachineEngine.from_file("my-transitions.yaml")
+# or: engine = StateMachineEngine.from_dict(config_dict)
 
-# Global override — escalate to founder regardless of state
-result = transition(
-    current_state=State.In_Progress,
-    event_type="Worker1Completed",
-    pass_=True,
-    retry_count=0,
-    rule_match=RuleAction.ESCALATE_FOUNDER,
-)
-print(result.next_state)  # State.Founder_Escalated
+# Evaluate a transition
+result = engine.transition("pending", "Start")
+print(result.next_state)  # "active"
+print(result.action)      # "Activate"
 
-# Event store — append with optimistic concurrency
+# With context (conditions evaluated against this dict)
+result = engine.transition("active", "WorkDone", context={
+    "pass": True,
+    "retry_count": 0,
+})
+print(result.next_state)  # "review"
+print(result.action)      # "RequestReview"
+
+# No matching rule → NoOp (stay in current state)
+result = engine.transition("done", "AnythingElse")
+print(result.next_state)  # "done"
+print(result.action)      # "NoOp"
+```
+
+### 3. Wire the executor for Redis-backed atomic transitions
+
+```python
 import redis
-from aethon_state_machine import EventStore
+from aethon_state_machine import (
+    StateMachineEngine,
+    EventStore,
+    execute_transition,
+)
 
 r = redis.Redis()
-store = EventStore(r)
-store.create_group("stream:story:DEV-153", "cg:projector")
-version = store.append("stream:story:DEV-153", {"type": "Worker1Completed", "pass": "true"}, expected_version=0)
+engine = StateMachineEngine.from_file("my-transitions.yaml")
+store = EventStore(r, global_stream="stream:all:events")
 
-# Projector — apply events to state hash
-from aethon_state_machine import Projector
-projector = Projector(r, store)
-projector.run_once("stream:story:DEV-153", "DEV-153")
-
-# Dispatcher — compute transition results from stream events
-from aethon_state_machine import CommandDispatcher
-dispatcher = CommandDispatcher(r, store)
-results = dispatcher.run_once("stream:story:DEV-153", "DEV-153")
-for r in results:
-    print(r.next_state, r.action)
-```
-
-## How does it work?
-
-```mermaid
-stateDiagram-v2
-    [*] --> Open
-    Open --> Backlog : triaged
-    Backlog --> In_Progress : sprint assigned
-
-    In_Progress --> Testing : Worker1 pass=true
-    In_Progress --> In_Progress : Worker1 pass=false, retry < 3
-    In_Progress --> Manager_Triage : Worker1 pass=false, retry >= 3
-
-    Testing --> Verified : Worker2 pass=true (auto PushAndMerge)
-    Testing --> In_Progress : Worker2 pass=false, retry < 3
-    Testing --> Manager_Triage : Worker2 pass=false, retry >= 3
-
-    Blocked --> Manager_Triage : any event
-
-    Manager_Triage --> Blocked : pass=true (ReEnqueue)
-    Manager_Triage --> Architect_Delegated : pass=false
-
-    Architect_Delegated --> Blocked : pass=true (ReEnqueue)
-    Architect_Delegated --> Founder_Escalated : pass=false
-
-    Verified --> Merged : MergeCompleted event only (DEV-181)
-    Merged --> Imaged : CI image job
-    Imaged --> Closed : label-imaged-job
-
-    note right of Founder_Escalated
-        ESCALATE_FOUNDER rule_match
-        short-circuits ANY state
-    end note
-    note right of Verified
-        Merged only via transition()
-        No direct add_labels bypass (DEV-181)
-    end note
-```
-
-### Story hash schema — `state:story:{story_id}` (ADR-051)
-
-Every story's state lives in a single Redis hash. All pipeline functions read from
-this hash — no story fields are passed as function arguments (ADR-051).
-
-#### Fields by lifecycle stage
-
-**At enqueue (→ backlog):**
-
-| Field | Example | Source |
-|-------|---------|--------|
-| `story_id` | `DEV-349` | Event |
-| `story_type` | `DEV` | Derived from story_id prefix |
-| `gitlab_issue_iid` | `4046` | Event |
-| `gitlab_project_path` | `concrain-system/aethon/board` | Event / cfg |
-| `state` | `backlog` | CAS transition |
-| `updated_at` | `2026-05-22T16:00:00+00:00` | CAS transition |
-| `ts` | `1716400000` | Enqueue handler |
-
-**At promote (→ in_progress) — `write_promote_fields()` writes:**
-
-| Field | Example | Source |
-|-------|---------|--------|
-| `service_repo` | `concrain-system/aethon/infra/pipeline/manager` | Parsed from issue description |
-| `branch_name` | `feature/dev-349-reconcile-version` | Derived from title |
-| `complexity` | `standard` | Parsed from description |
-| `issue_title` | `[DEV-349] fix(release): reconcile VERSION` | GitLab issue |
-| `issue_description` | Full description text | GitLab issue (truncated at 50KB) |
-| `acceptance_criteria` | Parsed AC list | GitLab issue description |
-| `gitlab_project_path` | `concrain-system/aethon/infra/pipeline/manager` | Overwritten: board → service repo |
-
-**At MR opened (→ testing):**
-
-| Field | Source |
-|-------|--------|
-| `mr_iid` | MROpened event |
-
-**At W2 verdict (→ verified or changes_needed):**
-
-| Field | Source |
-|-------|--------|
-| `pass` | Worker-2 verdict |
-| `last_reason_code` | Worker-2 verdict |
-| `worker2_rejections` | Incremented counter |
-
-**At merge (→ merged):**
-
-| Field | Source |
-|-------|--------|
-| `merge_commit_sha` | MergeCompleted event |
-
-**At image build (→ imaged):**
-
-| Field | Source |
-|-------|--------|
-| `image_sha` | ImageBuildCompleted event |
-| `image_status` | ImageBuildCompleted event |
-
-#### Full field list (38 fields)
-
-All fields are stored as strings in Redis. See `StoryHash` TypedDict in
-`src/aethon_state_machine/story_hash.py` for the complete schema with defaults.
-
-```python
-from aethon_state_machine import initial_hash
-h = initial_hash(
-    story_id="DEV-1", story_type="DEV", gitlab_issue_iid=42,
-    gitlab_project_path="org/board", title="[DEV-1] feat: x",
-    description="...", acceptance_criteria="AC-1: ...",
+result = execute_transition(
+    r, store, "entity-42", "Start",
+    engine=engine,
+    hash_prefix="state:entity:",     # Redis hash key: state:entity:entity-42
+    stream_prefix="stream:entity:",  # Stream key: stream:entity:entity-42
+    context_fields=("retry_count",), # Fields to read from hash as context
+    counter_fields={"Retry": "retry_count"},  # HINCRBY on Retry action
 )
-# Returns all 38 fields with sensible defaults
+if result is not None:
+    print(f"{result.next_state} / {result.action}")
+else:
+    print("CAS failed — another writer already moved the state")
 ```
 
-### Lifecycle label enforcement (DEV-181)
+The executor performs these steps atomically:
 
-**All lifecycle label mutations must go through `transition()`** — direct `add_labels` calls
-with lifecycle labels (`Testing`, `Verified`, `Merged`, `Blocked`, etc.) are a §22 SSOT violation.
+1. **HMGET** — read current state + context fields from the Redis hash
+2. **Engine** — evaluate `engine.transition(state, event, context)`
+3. **CAS** — Lua script: compare current state, swap if match
+4. **HSET** — write timestamp + extra fields to hash
+5. **HINCRBY** — increment counter if action matches `counter_fields`
+6. **XADD** — append event to per-entity stream (+ optional global stream)
+7. **Label sync** — fire-and-forget via `LabelSyncer` (optional)
+
+If CAS fails (another writer moved the state), returns `None` — no side effects.
+
+### 4. Full wiring example (all components)
 
 ```python
-# Correct — route through transition() to get next label
-result = transition(State.In_Progress, "WorkerCompleted", pass_=True, retry_count=0)
-label = result.next_state.value  # → "Testing"
+import redis
+from aethon_state_machine import (
+    StateMachineEngine,
+    EventStore,
+    Projector,
+    CommandDispatcher,
+    QueueManager,
+    LabelSyncer,
+    execute_transition,
+)
 
-# Wrong — bypass creates a second mutation path
-add_labels = "Testing"  # direct label write, never do this
+r = redis.Redis()
+engine = StateMachineEngine.from_file("my-transitions.yaml")
+
+# Event store — atomic append with optional global stream
+store = EventStore(r, global_stream="stream:all:events")
+
+# Projector — copies event fields to state hash
+projector = Projector(
+    r, store,
+    direct_fields=("version", "last_action_ts", "retry_count"),
+    hash_prefix="state:entity:",
+)
+
+# Dispatcher — reads events from a consumer group, evaluates transitions
+dispatcher = CommandDispatcher(
+    r, store, engine,
+    hash_prefix="state:entity:",
+    consumer_group="cg:dispatcher",
+    consumer_name="worker-1",
+)
+
+# Queue manager — sorted set priority queue with capacity gate
+queue = QueueManager(
+    r,
+    priority_ordering={"failed": 3, "review": 2, "active": 1, "pending": 0},
+    queue_key="entity:queue",
+    terminal_states=frozenset({"done", "failed"}),
+)
+
+# Label syncer — maps states to labels via caller-provided callback
+def sync_labels(entity_id, old_label, new_label):
+    # Your API call here (GitLab, Jira, Linear, etc.)
+    ...
+
+syncer = LabelSyncer(
+    label_map={"pending": None, "active": "In Progress", "review": "Review",
+               "done": None, "failed": "Blocked"},
+    sync_fn=sync_labels,
+)
+
+# Execute a transition
+result = execute_transition(
+    r, store, "entity-42", "WorkDone",
+    engine=engine,
+    hash_prefix="state:entity:",
+    stream_prefix="stream:entity:",
+    context_fields=("retry_count",),
+    counter_fields={"Retry": "retry_count"},
+    extra_context={"pass": True},
+    label_syncer=syncer,
+)
 ```
 
-Every invoker that applies a lifecycle label calls `transition()` first and uses
-`result.next_state.value` as the label to apply. The state machine is the single authority
-on what label comes next — not the invoker's internal logic.
+## Schema reference
 
-### Internal component flow
+### Top-level fields
 
-```mermaid
-graph LR
-    subgraph "MANAGER invoker"
-        INV[Invoker]
-    end
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `states` | `list[str]` | yes | All valid state names |
+| `terminal_states` | `list[str]` | no | States with no outbound transitions |
+| `actions` | `list[str]` | yes | All valid action names (`NoOp` is always valid) |
+| `config` | `dict` | no | Arbitrary config (accessible via `engine.schema.config`) |
+| `global_overrides` | `list[GlobalOverride]` | no | Overrides evaluated before state rules |
+| `transitions` | `list[TransitionRule]` | no | State-specific rules (flat table) |
 
-    subgraph "aethon-state-machine"
-        TF[transition.py\npure function]
-        ES[event_store.py\nRedis Streams]
-        PR[projector.py\ncg:projector]
-        DI[dispatcher.py\ncg:dispatcher]
-    end
+### GlobalOverride
 
-    subgraph "Redis"
-        RS[(Streams)]
-        RH[(State Hash)]
-    end
+| Field | Type | Description |
+|-------|------|-------------|
+| `dest` | `str` | Target state (`_current` = stay in current state) |
+| `action` | `str` | Action to return |
+| `rule_match` | `str` | Match against `context["rule_match"]` |
+| `event` | `str` | Match against event_type (single event) |
+| `events` | `list[str]` | Match against event_type (any of these) |
+| `conditions` | `list[Condition]` | All must be true |
+| `unless` | `list[str]` | Skip if current state is in this list |
 
-    INV -->|append event| ES
-    ES -->|XADD| RS
-    PR -->|XREADGROUP cg:projector| RS
-    PR -->|HSET state:story:*| RH
-    DI -->|XREADGROUP cg:dispatcher| RS
-    DI -->|calls| TF
-    DI -->|TransitionResult| INV
-    INV -->|execute action| INV
-```
+At least one of `rule_match`, `event`, or `events` must be present.
+
+### TransitionRule
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `source` | `str` | required | Current state to match |
+| `trigger` | `str` | `*` | Event type to match (`*` = any) |
+| `dest` | `str` | required | Target state |
+| `action` | `str` | required | Action to return |
+| `conditions` | `list[Condition]` | `[]` | All must be true |
+| `unless` | `list[str]` | `[]` | Skip if current state is in this list |
+
+### Condition
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `field` | `str` | Key in the context dict |
+| `op` | `str` | Operator: `eq`, `ne`, `lt`, `gt`, `le`, `ge`, `in` |
+| `value` | `any` | Value to compare against |
+
+### Evaluation order
+
+1. Global overrides — top to bottom, first match wins
+2. Transition rules — top to bottom, first match wins
+3. No match — returns `TransitionResult(current_state, "NoOp")`
+
+## Module reference
+
+| Module | Class/Function | Purpose |
+|--------|---------------|---------|
+| `engine.py` | `StateMachineEngine` | Schema loader + flat-table transition evaluator |
+| `engine.py` | `TransitionResult` | Frozen dataclass: `next_state: str`, `action: str` |
+| `engine.py` | `SchemaValidationError` | Raised on malformed schemas |
+| `executor.py` | `execute_transition()` | Atomic CAS + event append + label sync |
+| `event_store.py` | `EventStore` | Atomic Lua append with version check |
+| `projector.py` | `Projector` | Event replay to state hash (direct fields + hooks) |
+| `dispatcher.py` | `CommandDispatcher` | Event consumer group to transition results |
+| `queue_manager.py` | `QueueManager` | Sorted set priority queue with capacity gate |
+| `label_syncer.py` | `LabelSyncer` | State-to-label sync via caller-provided callback |
+| `retry_policy.py` | `RetryPolicy` | Maps state + context to dispatch commands |
 
 ## Error handling
 
 | Exception | Trigger | Caller action |
 |-----------|---------|---------------|
-| `VersionMismatchError` | `append()` called with wrong `expected_version` | Reload current version from `XLEN`, retry append |
-| `ConnectionError` (redis-py) | Redis unavailable | Catch at invoker boundary, alert + log |
+| `SchemaValidationError` | `from_file()` or `from_dict()` with invalid schema | Fix schema (unknown states, actions, bad references) |
+| `VersionMismatchError` | `EventStore.append()` with wrong `expected_version` | Reload version from `XLEN`, retry |
+| `UnmappedStateError` | `to_label()` with state not in label map | Add state to label map |
+| `ConnectionError` | Redis unavailable | Catch at caller boundary, alert + retry |
 
-## Configuration
+## Validation at load
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `redis_client` | (injected) | Standard `redis.Redis` instance — callers inject it |
-| `count` (read_group) | `10` | Events per `XREADGROUP` batch |
+`StateMachineEngine.from_file()` / `.from_dict()` validates the schema at construction:
 
-## Schema references
-
-- Event schema: `infra/api/schemas/worker-verdict/v1/schema.json`
-- Story hash schema: `src/aethon_state_machine/story_hash.py` (`StoryHash` TypedDict)
-- ADR-034: `brain/architecture/decisions/ADR-034-redis-state-machine.md` (state machine)
-- ADR-051: `brain/architecture/decisions/ADR-051-redis-ssot-for-story-state.md` (hash as single read source)
-- Stories: DEV-153 (original), ARCH-53 / DEV-360–363 (ADR-051 refactor)
-
-<!-- graphify-out/GRAPH_REPORT.md: not yet generated — run /graphify after first structural change -->
+- All `dest` states in transitions and overrides must exist in `states`
+- All `action` values must exist in `actions` (except `NoOp`, always valid)
+- All `source` states in transitions must exist in `states`
+- `SchemaValidationError` lists every violation (not just the first)

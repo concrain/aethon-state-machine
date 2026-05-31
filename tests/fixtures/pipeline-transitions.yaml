@@ -1,0 +1,258 @@
+# Pipeline transition schema — test fixture encoding current transition.py logic.
+# This is NOT shipped with the engine package. It lives in the consuming service's repo.
+# Here it serves as the integration test proving the engine matches transition().
+
+states:
+  - open
+  - backlog
+  - in_progress
+  - testing
+  - changes_needed
+  - verified
+  - merged
+  - imaged
+  - deployed
+  - closed
+  - blocked
+  - manager_triage
+  - architect_delegated
+  - founder_escalated
+  - abandoned
+
+terminal_states:
+  - closed
+  - abandoned
+
+actions:
+  - DispatchWorker1
+  - DispatchWorker2
+  - OpenMR
+  - PushAndMerge
+  - VerifyCI
+  - Deploy
+  - Escalate
+  - Triage
+  - MonitorEscalate
+  - Close
+  - ReEnqueue
+  - Abandon
+  - RetriggerCI
+
+config:
+  retry_ceiling: 3
+  ci_build_retry_ceiling: 2
+
+# --- Global overrides (evaluated before state-specific rules) ---
+
+global_overrides:
+  # Rule 1: rule_match overrides
+  - rule_match: ESCALATE_FOUNDER
+    dest: founder_escalated
+    action: Escalate
+
+  - rule_match: ESCALATE_MANAGER
+    dest: manager_triage
+    action: Triage
+
+  - rule_match: ESCALATE_MONITOR
+    dest: manager_triage
+    action: MonitorEscalate
+
+  - rule_match: DLQ
+    dest: manager_triage
+    action: Triage
+    conditions:
+      - {field: retry_count, op: ge, value: 3}
+
+  - rule_match: DLQ
+    dest: _current
+    action: ReEnqueue
+
+  # Rule 1b: StoryBlocked (unless terminal)
+  - event: StoryBlocked
+    dest: blocked
+    action: NoOp
+    unless: [closed, abandoned]
+
+  # Rule 1c: failure events (unless terminal)
+  - events: [DispatchFailed, MergeFailed, NackTimeout, AlertDispatchFailed]
+    dest: manager_triage
+    action: Triage
+    unless: [closed, abandoned]
+
+# --- State-specific transition rules (flat table, first match wins) ---
+
+transitions:
+  # backlog
+  - source: backlog
+    trigger: StoryPromoted
+    dest: in_progress
+    action: DispatchWorker1
+
+  - source: backlog
+    trigger: "*"
+    dest: backlog
+    action: NoOp
+
+  # in_progress
+  - source: in_progress
+    trigger: "*"
+    dest: testing
+    action: DispatchWorker2
+    conditions:
+      - {field: pass, op: eq, value: true}
+
+  - source: in_progress
+    trigger: "*"
+    dest: in_progress
+    action: DispatchWorker1
+    conditions:
+      - {field: retry_count, op: lt, value: 3}
+
+  - source: in_progress
+    trigger: "*"
+    dest: manager_triage
+    action: Triage
+
+  # testing
+  - source: testing
+    trigger: WorkerTimedOut
+    dest: blocked
+    action: Escalate
+
+  - source: testing
+    trigger: "*"
+    dest: changes_needed
+    action: NoOp
+    conditions:
+      - {field: ci_status, op: eq, value: failed}
+
+  - source: testing
+    trigger: "*"
+    dest: verified
+    action: PushAndMerge
+    conditions:
+      - {field: pass, op: eq, value: true}
+      - {field: ci_status, op: eq, value: success}
+
+  - source: testing
+    trigger: "*"
+    dest: testing
+    action: NoOp
+    conditions:
+      - {field: pass, op: eq, value: true}
+      - {field: ci_status, op: eq, value: ""}
+
+  - source: testing
+    trigger: "*"
+    dest: changes_needed
+    action: NoOp
+
+  # changes_needed
+  - source: changes_needed
+    trigger: "*"
+    dest: in_progress
+    action: DispatchWorker1
+
+  # verified
+  - source: verified
+    trigger: MergeCompleted
+    dest: merged
+    action: NoOp
+
+  - source: verified
+    trigger: "*"
+    dest: verified
+    action: NoOp
+
+  # blocked
+  - source: blocked
+    trigger: StoryUnblocked
+    dest: backlog
+    action: ReEnqueue
+
+  - source: blocked
+    trigger: "*"
+    dest: manager_triage
+    action: Triage
+
+  # manager_triage
+  - source: manager_triage
+    trigger: "*"
+    dest: blocked
+    action: ReEnqueue
+    conditions:
+      - {field: pass, op: eq, value: true}
+
+  - source: manager_triage
+    trigger: "*"
+    dest: architect_delegated
+    action: Escalate
+
+  # architect_delegated
+  - source: architect_delegated
+    trigger: "*"
+    dest: blocked
+    action: ReEnqueue
+    conditions:
+      - {field: pass, op: eq, value: true}
+
+  - source: architect_delegated
+    trigger: "*"
+    dest: founder_escalated
+    action: Escalate
+
+  # founder_escalated
+  - source: founder_escalated
+    trigger: FounderClosed
+    dest: abandoned
+    action: Abandon
+
+  - source: founder_escalated
+    trigger: FounderResolved
+    dest: blocked
+    action: ReEnqueue
+
+  - source: founder_escalated
+    trigger: "*"
+    dest: founder_escalated
+    action: NoOp
+
+  # merged
+  - source: merged
+    trigger: ImageBuildCompleted
+    dest: imaged
+    action: NoOp
+
+  - source: merged
+    trigger: ImageBuildFailed
+    dest: merged
+    action: RetriggerCI
+    conditions:
+      - {field: ci_build_retry_count, op: lt, value: 2}
+
+  - source: merged
+    trigger: ImageBuildFailed
+    dest: blocked
+    action: Escalate
+
+  - source: merged
+    trigger: "*"
+    dest: merged
+    action: NoOp
+
+  # imaged
+  - source: imaged
+    trigger: SkipDeploy
+    dest: closed
+    action: Close
+
+  - source: imaged
+    trigger: StartDeploy
+    dest: deployed
+    action: Deploy
+
+  - source: imaged
+    trigger: "*"
+    dest: imaged
+    action: NoOp

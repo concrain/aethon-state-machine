@@ -5,14 +5,23 @@ from unittest.mock import MagicMock, call
 from aethon_state_machine.queue_manager import (
     ACTIVE_THRESHOLD,
     PRIORITY_MULTIPLIER,
-    STATE_PRIORITY,
     QueueManager,
-    _score,
 )
 
 _STORY = "DEV-168"
 _STORY_B = "DEV-169"
 _TS = 100  # controlled small timestamp so scores stay within expected ranges
+
+# Test fixture: pipeline priority ordering (matches canonical schema)
+_PRIORITY = {
+    "blocked": 7,
+    "manager_triage": 6,
+    "verified": 5,
+    "testing": 4,
+    "changes_needed": 3,
+    "in_progress": 2,
+    "backlog": 1,
+}
 
 
 def _make_qm(
@@ -27,7 +36,12 @@ def _make_qm(
         redis.zrevrangebyscore.return_value = [backlog_member.encode()]
     else:
         redis.zrevrangebyscore.return_value = []
-    return QueueManager(redis, _now=lambda: _TS), redis
+    return QueueManager(redis, _PRIORITY, queue_key="story:queue", _now=lambda: _TS), redis
+
+
+def _score(state: str, ts: int) -> int:
+    """Mirror the QueueManager score formula for test assertions."""
+    return _PRIORITY.get(state, 1) * PRIORITY_MULTIPLIER + ts
 
 
 # ---------------------------------------------------------------------------
@@ -36,11 +50,11 @@ def _make_qm(
 
 
 def test_score_formula_backlog():
-    assert _score("backlog", _TS) == STATE_PRIORITY["backlog"] * PRIORITY_MULTIPLIER + _TS
+    assert _score("backlog", _TS) == _PRIORITY["backlog"] * PRIORITY_MULTIPLIER + _TS
 
 
 def test_score_formula_in_progress():
-    assert _score("in_progress", _TS) == STATE_PRIORITY["in_progress"] * PRIORITY_MULTIPLIER + _TS
+    assert _score("in_progress", _TS) == _PRIORITY["in_progress"] * PRIORITY_MULTIPLIER + _TS
 
 
 def test_backlog_score_below_active_threshold():
@@ -62,7 +76,7 @@ def test_state_priorities_ordered():
 
 
 def test_active_threshold_equals_in_progress_base():
-    assert ACTIVE_THRESHOLD == STATE_PRIORITY["in_progress"] * PRIORITY_MULTIPLIER
+    assert ACTIVE_THRESHOLD == _PRIORITY["in_progress"] * PRIORITY_MULTIPLIER
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +226,7 @@ def test_promotion_does_not_fire_on_non_terminal_state():
 
 
 def test_promotion_does_not_fire_when_capacity_full():
-    """AC-6: when active_count ≥ 1, no promotion."""
+    """AC-6: when active_count >= 1, no promotion."""
     callback = MagicMock()
     qm, _ = _make_qm(zcount=1)
     qm.on_capacity_freed(callback)

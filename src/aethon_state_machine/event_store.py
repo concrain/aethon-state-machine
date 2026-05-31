@@ -2,7 +2,23 @@
 
 from typing import Any
 
-GLOBAL_PIPELINE_STREAM = "stream:pipeline:events"
+# Lua script: atomic version check + XADD (Gap 6 fix, Decision B).
+# KEYS[1] = primary stream, KEYS[2] = optional global stream
+# ARGV[1] = expected version (stream length)
+# Remaining ARGV = flattened key/value pairs for the event
+_APPEND_SCRIPT = """\
+local current = redis.call("XLEN", KEYS[1])
+if current ~= tonumber(ARGV[1]) then
+    return redis.error_reply(
+        "VERSION_MISMATCH:" .. tostring(current) .. ":" .. ARGV[1] .. ":" .. KEYS[1]
+    )
+end
+redis.call("XADD", KEYS[1], "*", unpack(ARGV, 2))
+if #KEYS > 1 then
+    redis.call("XADD", KEYS[2], "*", unpack(ARGV, 2))
+end
+return current + 1
+"""
 
 
 class VersionMismatchError(Exception):
@@ -12,33 +28,47 @@ class VersionMismatchError(Exception):
 class EventStore:
     """Append-only event store backed by Redis Streams.
 
-    Optimistic concurrency is enforced via XLEN before every XADD.
-    Every append dual-writes atomically to the per-story stream and the
-    global pipeline stream (GLOBAL_PIPELINE_STREAM) via a Redis pipeline.
+    Optimistic concurrency is enforced atomically via a Lua script that
+    checks XLEN and appends in a single Redis evaluation. If a global
+    stream is configured, every append dual-writes to both streams.
     """
 
-    def __init__(self, redis_client: Any) -> None:
+    def __init__(self, redis_client: Any, global_stream: str | None = None) -> None:
         self._redis = redis_client
+        self._global_stream = global_stream
 
     def append(
         self, stream_key: str, event: dict, expected_version: int
     ) -> int:
-        """Append event to stream with optimistic concurrency check.
+        """Append event to stream with atomic version check (Lua script).
 
-        Dual-writes atomically to stream_key AND GLOBAL_PIPELINE_STREAM via
-        a Redis pipeline (MULTI/EXEC equivalent). Raises VersionMismatchError
-        if current stream length != expected_version. Returns new version.
+        If global_stream is configured, dual-writes atomically to both streams.
+        Raises VersionMismatchError if current stream length != expected_version.
+        Returns new version.
         """
-        current = self._redis.xlen(stream_key)
-        if current != expected_version:
-            raise VersionMismatchError(
-                f"Expected version {expected_version}, got {current} for {stream_key}"
+        flat_args: list[str] = [str(expected_version)]
+        for k, v in event.items():
+            flat_args.append(str(k))
+            flat_args.append(str(v))
+        try:
+            num_keys = 2 if self._global_stream else 1
+            keys = [stream_key, self._global_stream] if self._global_stream else [stream_key]
+            result = self._redis.eval(
+                _APPEND_SCRIPT, num_keys, *keys, *flat_args,
             )
-        pipe = self._redis.pipeline()
-        pipe.xadd(stream_key, event)
-        pipe.xadd(GLOBAL_PIPELINE_STREAM, event)
-        pipe.execute()
-        return current + 1
+        except Exception as exc:
+            msg = str(exc)
+            if "VERSION_MISMATCH" in msg:
+                # Format: VERSION_MISMATCH:got:expected:stream:key:name
+                parts = msg.split(":", 3)
+                got = parts[1] if len(parts) > 1 else "?"
+                expected = parts[2] if len(parts) > 2 else "?"
+                key = parts[3] if len(parts) > 3 else stream_key
+                raise VersionMismatchError(
+                    f"Expected version {expected}, got {got} for {key}"
+                ) from exc
+            raise
+        return int(result)
 
     def read_group(
         self,
