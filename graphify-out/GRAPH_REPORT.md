@@ -1,11 +1,11 @@
-# Graph Report - /Users/concrain/aethon/infra/api/state-machine  (2026-05-30)
+# Graph Report - /Users/concrain/aethon/infra/api/state-machine  (2026-05-31)
 
 ## Corpus Check
-- 25 files · ~0 words
+- 1 files · ~0 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 796 nodes · 1398 edges · 67 communities (37 shown, 30 thin omitted)
+- 796 nodes · 1398 edges · 67 communities (35 shown, 32 thin omitted)
 - Extraction: 76% EXTRACTED · 24% INFERRED · 0% AMBIGUOUS · INFERRED: 333 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
@@ -102,7 +102,7 @@
 - `test_truncate_field_truncates_at_cap_with_marker()` --calls--> `truncate_field()`  [INFERRED]
   tests/unit/test_story_hash.py → src/aethon_state_machine/story_hash.py
 
-## Communities (67 total, 30 thin omitted)
+## Communities (67 total, 32 thin omitted)
 
 ### Community 0 - "Executor + CAS Tests"
 Cohesion: 0.05
@@ -121,8 +121,8 @@ Cohesion: 0.07
 Nodes (43): append_escalation_history(), close_story(), _default_fields(), initial_hash(), StoryHash — 33-field Redis hash schema for pipeline story state.  Every componen, Non-identity story hash fields with their initial values., Return a flat str→str dict for Redis HMSET at EnqueueStory.      All declared fi, Truncate value to cap bytes (UTF-8) with a GitLab reference marker. (+35 more)
 
 ### Community 4 - "Transition Compat"
-Cohesion: 0.09
-Nodes (37): Evaluate transition rules. First match wins., Pure state machine transition function — no I/O, no side effects., Compute the next state and action from a given state and event.      Routing rul, Unit tests for the pure transition function — no Redis, no mocks., Auto-advance fires regardless of pass value., Below RETRY_CEILING the transition re-dispatches Worker1., Default RETRY_CEILING is 3 (no env override)., ESCALATE_FOUNDER fires before ESCALATE_MANAGER (order preserved). (+29 more)
+Cohesion: 0.08
+Nodes (37): Evaluate transition rules. First match wins., Pure state machine transition function — no I/O, no side effects., Compute the next state and action from a given state and event.      Routing rul, ESCALATE_MONITOR rule_match → Manager_Triage state (AC-1, AC-5)., ESCALATE_MONITOR rule_match → MonitorEscalate action (AC-1, AC-5)., Worker2 approved but CI failed → Changes_Needed (AC-10)., CI failure takes priority over worker2 approval (AC-10)., Unit tests for the pure transition function — no Redis, no mocks. (+29 more)
 
 ### Community 5 - "Dispatcher Internals"
 Cohesion: 0.07
@@ -153,20 +153,20 @@ Cohesion: 0.16
 Nodes (20): _all_conditions(), Condition, _eval_condition(), from_dict(), from_file(), GlobalOverride, _parse_conditions(), _parse_schema() (+12 more)
 
 ### Community 12 - "Projector Internals (legacy)"
+Cohesion: 0.17
+Nodes (16): Redis Streams event store with optimistic concurrency control., Append-only event store backed by Redis Streams.      Optimistic concurrency is, Create consumer group, idempotent (ignores BUSYGROUP error)., _make_store_version_mismatch(), Unit tests for EventStore using a mock Redis client., Return (store, mock_redis) where eval raises VERSION_MISMATCH., test_ack_calls_xack_with_message_ids(), test_ack_with_no_ids_does_not_call_xack() (+8 more)
+
+### Community 13 - "Event Store"
 Cohesion: 0.14
 Nodes (12): Process one batch from cg:dispatcher.          Creates the consumer group on fir, Process one batch from the consumer group., Projector: applies events from cg:projector to the Redis state hash., Apply a single event to state:story:{story_id}.          Dispatches to per-event, Process one batch of pending events from cg:projector.          Creates the cons, Reads events from a Redis Stream and writes them to a state hash.      Idempoten, Reads events from a Redis Stream and writes them to the story state hash.      I, Apply a single event to the state hash. (+4 more)
 
-### Community 13 - "Event Store"
-Cohesion: 0.2
-Nodes (15): Redis Streams event store with optimistic concurrency control., Append-only event store backed by Redis Streams.      Optimistic concurrency is, _make_store_version_mismatch(), Unit tests for EventStore using a mock Redis client., Return (store, mock_redis) where eval raises VERSION_MISMATCH., test_ack_calls_xack_with_message_ids(), test_ack_with_no_ids_does_not_call_xack(), test_append_raises_on_version_mismatch() (+7 more)
-
 ### Community 14 - "Dispatcher + CI Gate"
-Cohesion: 0.19
-Nodes (11): CommandDispatcher, Reads events from a Redis Stream and returns TransitionResults.      The dispatc, Action, Unit tests for DEV-169: CI pipeline integration in state machine.  AC-8: Project, CommandDispatcher reads ci_status from the story state hash., When Redis has ci_status=success and pass=true, dispatcher routes to Verified., When Redis has ci_status=failed, dispatcher routes to Changes_Needed., ci_status is declared in _DIRECT_FIELDS so it can be written via normal event fl (+3 more)
+Cohesion: 0.22
+Nodes (14): _Context, Read state + counters from Redis hash. Returns None if no hash., Snapshot of story state read from Redis before transition., _read_context(), Command, next(), RetryPolicy — pure function mapping state+pass+retry to a dispatch Command., A dispatchable command produced by RetryPolicy.next(). (+6 more)
 
 ### Community 15 - "Engine Tests"
-Cohesion: 0.14
-Nodes (7): Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, transition.py re-exports TransitionResult for backward compat., TestBacklog, TestBackwardCompat, TestBlocked, TestChangesNeeded, TestVerified
+Cohesion: 0.15
+Nodes (6): ImageBuildCompleted writes image_sha, image_status=success, last_action_ts., Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, TestChangesNeeded, TestFounderEscalated, TestImaged, TestMerged
 
 ### Community 16 - "Property-Based Tests (legacy)"
 Cohesion: 0.14
@@ -178,93 +178,85 @@ Nodes (8): Write minimal hash fields so execute_transition can read state + coun
 
 ### Community 18 - "Engine Founder Escalation"
 Cohesion: 0.15
-Nodes (5): ImageBuildFailed below CI_BUILD_RETRY_CEILING → RetriggerCI, stay Merged., ImageBuildCompleted writes image_sha, image_status=success, last_action_ts., TestFounderEscalated, TestImaged, TestMerged
+Nodes (8): Unit tests for DEV-169: CI pipeline integration in state machine.  AC-8: Project, Worker2 approved but CI result not yet received → stay in Testing (hold)., Worker2 rejected even with CI success → Changes_Needed., Worker2 rejected, CI pending → Changes_Needed (don't wait for CI)., ci_status is declared in _DIRECT_FIELDS so it can be written via normal event fl, Both signals present → Verified + PushAndMerge., TestProjectorCIEvents, TestTestingGateDualSignal
 
 ### Community 19 - "Label Syncer API"
 Cohesion: 0.24
 Nodes (9): GitLabLabelSyncer, GitLabLabelSyncer — projects state transitions to GitLab issue labels.  Uses the, Applies label changes via a caller-provided sync function.      label_map maps s, Raised when a state has no entry in the label map., Applies GitLab label changes as a handshake-verified mutation.      The gitlab_c, Apply new_state label and remove old_state label; read-back verify.          No-, UnmappedStateError, ApiClient (+1 more)
 
 ### Community 20 - "Community 20"
+Cohesion: 0.24
+Nodes (8): CommandDispatcher, Reads events from a Redis Stream and returns TransitionResults.      The dispatc, Generic state machine engine — loads schema, evaluates transitions., StateMachineEngine, CommandDispatcher reads ci_status from the story state hash., When Redis has ci_status=success and pass=true, dispatcher routes to Verified., When Redis has ci_status=failed, dispatcher routes to Changes_Needed., TestDispatcherCIStatusIntegration
+
+### Community 21 - "Community 21"
+Cohesion: 0.18
+Nodes (7): DEV-174: ImageBuild event path — State.merged → Imaged transition.  AC-8/AC-10 (, ImageBuildCompleted exits before label sync even when syncer is wired., ImageBuildCompleted from Merged → Imaged + NoOp., Any other event from Merged → Merged + NoOp., TestDispatcherImageBuild, TestMergedTransition, TestProjectorImageBuild
+
+### Community 22 - "Community 22"
+Cohesion: 0.24
+Nodes (5): Outcome of a transition evaluation., TransitionResult, ImageBuildFailed below CI_BUILD_RETRY_CEILING → RetriggerCI, stay Merged., TestDefaultFallthrough, TestLoader
+
+### Community 23 - "Community 23"
 Cohesion: 0.2
 Nodes (6): In_Progress and Testing may never jump directly to Merged., In_Progress + pass=True → Testing (never Merged). DEV-181 AC regression guard., In_Progress + pass=False → In_Progress or Manager_Triage (never Merged)., Testing + Worker2 approved + CI success → Verified (never Merged). DEV-181 AC., Testing + pass=False → Changes_Needed (never Merged)., TestNoBypassToMerged
 
-### Community 21 - "Community 21"
+### Community 24 - "Community 24"
 Cohesion: 0.22
 Nodes (7): Factory for creating per-thread Redis clients (concurrency tests)., redis_factory(), Two threads race to transition the same story — exactly one wins., Two threads both try backlog -> in_progress. One succeeds, one gets None., Two threads transition different stories — both succeed., TestConcurrentTransitions, Two concurrent appends with same expected_version.          DOCUMENTS GAP 6: At
 
-### Community 22 - "Community 22"
-Cohesion: 0.2
-Nodes (6): DEV-174: ImageBuild event path — State.merged → Imaged transition.  AC-8/AC-10 (, ImageBuildCompleted exits before label sync even when syncer is wired., ImageBuildCompleted from Merged → Imaged + NoOp., Any other event from Merged → Merged + NoOp., TestMergedTransition, TestProjectorImageBuild
-
-### Community 23 - "Community 23"
-Cohesion: 0.27
-Nodes (8): Generic state machine engine — loads schema, evaluates transitions., StateMachineEngine, Command, next(), RetryPolicy — pure function mapping state+pass+retry to a dispatch Command., A dispatchable command produced by RetryPolicy.next()., Maps (state, pass_, retry_count, rule_match) → Command | None.      Returns None, Compute the next dispatch command, or None if escalation is required.
-
-### Community 24 - "Community 24"
+### Community 25 - "Community 25"
 Cohesion: 0.22
 Nodes (5): Integration test: EventStore TOCTOU race condition (Gap 6, Story 4).  EventStore, Append writes to both per-story and global pipeline stream., Concurrent append() calls expose the TOCTOU window (Gap 6)., Sequential appends increment version correctly., Wrong expected_version raises VersionMismatchError.
 
-### Community 25 - "Community 25"
+### Community 26 - "Community 26"
 Cohesion: 0.28
 Nodes (9): _make_store(), _make_store_with_pipeline(), Return (store, mock_redis, mock_pipe)., AC-1: every append fans out to GLOBAL_PIPELINE_STREAM., AC-1: Lua script receives both per-story and global stream as KEYS., test_append_at_version_zero_succeeds_on_empty_stream(), test_append_dual_write_includes_global_stream(), test_append_dual_write_uses_both_keys() (+1 more)
 
-### Community 26 - "Community 26"
-Cohesion: 0.31
-Nodes (4): Outcome of a transition evaluation., TransitionResult, TestDefaultFallthrough, TestLoader
-
 ### Community 27 - "Community 27"
-Cohesion: 0.14
-Nodes (4): ESCALATE_MONITOR rule_match → Manager_Triage state (AC-1, AC-5)., ESCALATE_MANAGER and ESCALATE_MONITOR produce distinct actions., Both fail → Changes_Needed., CI failure takes priority over worker2 approval (AC-10).
-
-### Community 28 - "Community 28"
 Cohesion: 0.25
 Nodes (5): DEV-181: State machine enforced as SSOT — no bypass paths to lifecycle labels., Verified → Merged only via MergeCompleted event (DEV-181)., Verified + MergeCompleted → Merged. This is the only valid Merged path., Verified + unknown event → Verified (NoOp). No unintended escapes., TestVerifiedToMerged
 
-### Community 29 - "Community 29"
+### Community 28 - "Community 28"
 Cohesion: 0.43
 Nodes (7): Unit tests for PipelineRegistry., test_get_repo_unknown_returns_none(), test_load_returns_registry_with_all_repos(), test_produces_image_false_for_state_machine(), test_produces_image_true_for_manager(), test_produces_image_unknown_repo_returns_false(), _write_pipeline_yaml()
 
-### Community 30 - "Community 30"
-Cohesion: 0.25
-Nodes (5): Worker2 approved but CI result not yet received → stay in Testing (hold)., Worker2 rejected even with CI success → Changes_Needed., Worker2 rejected, CI pending → Changes_Needed (don't wait for CI)., Both signals present → Verified + PushAndMerge., TestTestingGateDualSignal
-
-### Community 31 - "Community 31"
+### Community 29 - "Community 29"
 Cohesion: 0.25
 Nodes (4): Pipeline registry: YAML-based lookup for repo pipeline steps., In-memory registry loaded from pipeline.yml.      Schema per entry:         repo, Return the entry for repo, or None if not found., Return True if the repo's steps include 'image-build' (§12).
 
-### Community 32 - "Community 32"
-Cohesion: 0.29
-Nodes (6): fake_redis_server(), Shared fixtures for integration tests — TcpFakeServer with Lua support., Session-scoped TcpFakeServer bound to an auto-assigned port., Per-test Redis client. Flushes DB after each test for isolation., redis_client(), Extend the aethon namespace package to include aethon-circuit-breaker.  On this
-
-### Community 33 - "Community 33"
+### Community 30 - "Community 30"
 Cohesion: 0.29
 Nodes (5): Append event to stream with optimistic concurrency check.          Dual-writes a, Append event to stream with atomic version check (Lua script).          If globa, Read pending events from consumer group.          Returns list of parsed event d, Raised when XADD expected_version does not match actual stream length., VersionMismatchError
 
-### Community 34 - "Community 34"
-Cohesion: 0.38
-Nodes (7): _Context, Read state + counters from Redis hash. Returns None if no hash., Snapshot of story state read from Redis before transition., _read_context(), RuleAction, State, StrEnum
+### Community 31 - "Community 31"
+Cohesion: 0.29
+Nodes (6): fake_redis_server(), Shared fixtures for integration tests — TcpFakeServer with Lua support., Session-scoped TcpFakeServer bound to an auto-assigned port., Per-test Redis client. Flushes DB after each test for isolation., redis_client(), Extend the aethon namespace package to include aethon-circuit-breaker.  On this
 
-### Community 35 - "Community 35"
+### Community 32 - "Community 32"
 Cohesion: 0.33
 Nodes (3): TestArchitectDelegated, TestInProgress, TestManagerTriage
 
-### Community 37 - "Community 37"
+### Community 34 - "Community 34"
 Cohesion: 0.33
 Nodes (5): Branch coverage tests for transition.py — fills AC-6 gaps.  Covers the two Found, FounderClosed event from Founder_Escalated → Abandoned + Abandon., FounderResolved event from Founder_Escalated → Blocked + ReEnqueue., test_founder_escalated_founder_closed_goes_to_abandoned(), test_founder_escalated_founder_resolved_goes_to_blocked()
+
+### Community 36 - "Community 36"
+Cohesion: 0.33
+Nodes (4): SkipDeploy event from Imaged → Closed + Close., Unknown event from Imaged → Imaged + NoOp (fail-open)., test_imaged_skip_deploy_goes_to_closed(), test_imaged_unknown_event_is_noop()
 
 ## Knowledge Gaps
 - **298 isolated node(s):** `Extend the aethon namespace package to include aethon-circuit-breaker.  On this`, `Unit tests for StoryHash schema helpers (AC-11, DEV-172).`, `last_pass' is NOT in the schema — must raise.`, `The Redis key 'pass' must be declared (TypedDict uses pass_ alias).`, `Every TypedDict annotation must be derivable from the declared set.` (+293 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `execute_transition()` connect `Executor + CAS Tests` to `Integration Test Fixtures`, `Community 34`, `Transition Compat`, `Dispatcher Internals`?**
+- **Why does `execute_transition()` connect `Executor + CAS Tests` to `Integration Test Fixtures`, `Transition Compat`, `Dispatcher Internals`, `Dispatcher + CI Gate`?**
   _High betweenness centrality (0.171) - this node is a cross-community bridge._
-- **Why does `StateMachineEngine` connect `Community 23` to `Executor + CAS Tests`, `Community 35`, `Transition Compat`, `Community 36`, `Monitor Escalation Tests (legacy)`, `Engine Schema Model`, `Dispatcher + CI Gate`, `Engine Tests`, `Integration Test Fixtures`, `Engine Founder Escalation`, `Community 21`, `Community 26`?**
+- **Why does `StateMachineEngine` connect `Community 20` to `Community 32`, `Community 33`, `Executor + CAS Tests`, `Community 35`, `Transition Compat`, `Community 37`, `Community 38`, `Monitor Escalation Tests (legacy)`, `Engine Schema Model`, `Dispatcher + CI Gate`, `Engine Tests`, `Integration Test Fixtures`, `Community 22`, `Community 24`?**
   _High betweenness centrality (0.121) - this node is a cross-community bridge._
-- **Why does `State` connect `Community 34` to `Transition Compat`, `Dispatcher Internals`, `Label Syncer + Projector Tests`, `Dispatcher + CI Gate`, `Label Syncer API`, `Community 22`, `Community 23`, `Community 30`?**
+- **Why does `State` connect `Dispatcher + CI Gate` to `Transition Compat`, `Dispatcher Internals`, `Label Syncer + Projector Tests`, `Engine Founder Escalation`, `Label Syncer API`, `Community 20`, `Community 21`?**
   _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Are the 41 inferred relationships involving `execute_transition()` (e.g. with `test_w1_success_state_is_testing_for_w2_guard()` and `test_w2_success_state_is_verified_for_merge_guard()`) actually correct?**
   _`execute_transition()` has 41 INFERRED edges - model-reasoned connections that need verification._
