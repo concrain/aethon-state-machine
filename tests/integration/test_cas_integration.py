@@ -190,7 +190,7 @@ class TestConcurrentTransitions:
             results[idx] = execute_transition(
                 client, store, "DEV-200", "StoryPromoted",
                 engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
-                counter_fields=_COUNTER_FIELDS,
+                context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
             )
 
         t1 = threading.Thread(target=try_transition, args=(0,))
@@ -228,7 +228,7 @@ class TestConcurrentTransitions:
             results[idx] = execute_transition(
                 client, store, sid, "StoryPromoted",
                 engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
-                counter_fields=_COUNTER_FIELDS,
+                context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
             )
 
         t1 = threading.Thread(target=try_transition, args=(0, "DEV-201"))
