@@ -8,7 +8,6 @@ provides mutate/read/verify callbacks via the sync_fn constructor parameter.
 """
 
 from collections.abc import Callable
-from typing import Any
 
 from aethon.circuit_breaker import ApiClient
 from aethon.circuit_breaker.circuit_breaker import CircuitBreaker

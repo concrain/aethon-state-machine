@@ -3,7 +3,6 @@
 from typing import Any
 
 from aethon_rule_registry import RuleRegistry
-from aethon_rule_registry.models import RuleAction as RegistryRuleAction
 
 from aethon_state_machine.engine import StateMachineEngine, TransitionResult
 from aethon_state_machine.event_store import EventStore

@@ -268,5 +268,5 @@ def _validate_references(
             errors.append(f"global_overrides[{i}]: unknown action {ov.action!r}")
     if errors:
         raise SchemaValidationError(
-            f"Schema validation failed:\n" + "\n".join(f"  - {e}" for e in errors)
+            "Schema validation failed:\n" + "\n".join(f"  - {e}" for e in errors)
         )
