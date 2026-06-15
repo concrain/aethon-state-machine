@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 966 nodes · 1872 edges · 62 communities (31 shown, 31 thin omitted)
+- 966 nodes · 1872 edges · 59 communities (32 shown, 27 thin omitted)
 - Extraction: 80% EXTRACTED · 20% INFERRED · 0% AMBIGUOUS · INFERRED: 373 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd7893f9`
+- Built from commit: `34d527e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,15 +63,12 @@
 - [[_COMMUNITY_Community 45|Community 45]]
 - [[_COMMUNITY_Community 46|Community 46]]
 - [[_COMMUNITY_Community 47|Community 47]]
-- [[_COMMUNITY_Community 48|Community 48]]
-- [[_COMMUNITY_Community 49|Community 49]]
-- [[_COMMUNITY_Community 50|Community 50]]
-- [[_COMMUNITY_Community 54|Community 54]]
+- [[_COMMUNITY_Community 51|Community 51]]
+- [[_COMMUNITY_Community 52|Community 52]]
 - [[_COMMUNITY_Community 55|Community 55]]
+- [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 57|Community 57]]
 - [[_COMMUNITY_Community 58|Community 58]]
-- [[_COMMUNITY_Community 59|Community 59]]
-- [[_COMMUNITY_Community 60|Community 60]]
-- [[_COMMUNITY_Community 61|Community 61]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `execute_transition()` - 52 edges
@@ -97,7 +94,7 @@
 - `_write_hash_fields()` --calls--> `validate_fields()`  [INFERRED]
   /Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py → src/aethon_state_machine/story_hash.py
 
-## Communities (62 total, 31 thin omitted)
+## Communities (59 total, 27 thin omitted)
 
 ### Community 0 - "Executor + CAS Tests"
 Cohesion: 0.06
@@ -136,8 +133,8 @@ Cohesion: 0.09
 Nodes (31): Return the label for a state using the provided label map.      Raises UnmappedS, Return the label for a state using the provided label map.      Raises UnmappedS, Return the GitLab label for a pipeline state (enum or string).      Raises Unmap, to_label(), CIPipelineCompleted only writes ci_status — does not write other fields., ImageBuildCompleted must not increment ci_build_retry_count., ImageBuildFailed writes image_status=failed and increments ci_build_retry_count., _make_projector() (+23 more)
 
 ### Community 9 - "Retry Policy Tests"
-Cohesion: 0.11
-Nodes (32): Evaluate transition rules. First match wins., Compute the next state and action from a given state and event.      Routing rul, Unit tests for the pure transition function — no Redis, no mocks., DLQ rule below RETRY_CEILING → ReEnqueue in current state., ESCALATE_FOUNDER fires before ESCALATE_MANAGER (order preserved)., test_architect_delegated_pass_false_escalates_to_founder(), test_architect_delegated_pass_true_re_enqueues(), test_backlog_state_returns_noop() (+24 more)
+Cohesion: 0.1
+Nodes (32): Evaluate transition rules. First match wins., Compute the next state and action from a given state and event.      Routing rul, Unit tests for the pure transition function — no Redis, no mocks., pass=true from Testing always goes to Verified regardless of retry_count (when c, Default RETRY_CEILING is 3 (no env override)., test_architect_delegated_pass_false_escalates_to_founder(), test_architect_delegated_pass_true_re_enqueues(), test_backlog_state_returns_noop() (+24 more)
 
 ### Community 10 - "Monitor Escalation Tests (legacy)"
 Cohesion: 0.09
@@ -152,12 +149,12 @@ Cohesion: 0.11
 Nodes (28): policy(), Unit tests for RetryPolicy — pure Command-or-None dispatch logic (AC-5)., Changes_Needed always auto-advances to In_Progress+DispatchWorker1., Changes_Needed always auto-advances to In_Progress+DispatchWorker1., Testing path: In_Progress + pass=True → Testing → DispatchWorker2., Testing path: In_Progress + pass=True → Testing → DispatchWorker2., retry_count == RETRY_CEILING (3) → Manager_Triage → None., rule_match=ESCALATE_FOUNDER short-circuits to Founder_Escalated → None. (+20 more)
 
 ### Community 13 - "Event Store"
-Cohesion: 0.13
-Nodes (12): Outcome of a transition evaluation., TransitionResult, engine(), Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, transition.py re-exports TransitionResult for backward compat., TestBacklog, TestBackwardCompat, TestBlocked (+4 more)
-
-### Community 14 - "Dispatcher + CI Gate"
 Cohesion: 0.11
 Nodes (8): DEV-164: MONITOR-as-diagnostic-layer — ESCALATE_MONITOR rule + MonitorEscalate a, ESCALATE_MONITOR is a valid RuleAction enum value (AC-1)., MonitorEscalate is a valid Action enum value (AC-1)., _engine_result(), Call engine.transition with a context dict matching transition() args., TestFounderEscalated, TestGlobalOverrides, TestTesting
+
+### Community 14 - "Dispatcher + CI Gate"
+Cohesion: 0.13
+Nodes (12): Outcome of a transition evaluation., TransitionResult, engine(), Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, transition.py re-exports TransitionResult for backward compat., TestBacklog, TestBackwardCompat, TestBlocked (+4 more)
 
 ### Community 15 - "Engine Tests"
 Cohesion: 0.2
@@ -196,24 +193,28 @@ Cohesion: 0.25
 Nodes (5): DEV-181: State machine enforced as SSOT — no bypass paths to lifecycle labels., Verified → Merged only via MergeCompleted event (DEV-181)., Verified + MergeCompleted → Merged. This is the only valid Merged path., Verified + unknown event → Verified (NoOp). No unintended escapes., TestVerifiedToMerged
 
 ### Community 24 - "Community 24"
+Cohesion: 0.14
+Nodes (4): ESCALATE_MONITOR rule_match → Manager_Triage state (AC-1, AC-5)., ESCALATE_MONITOR rule_match → MonitorEscalate action (AC-1, AC-5)., ESCALATE_MONITOR overrides state-specific logic regardless of current state., ESCALATE_MANAGER and ESCALATE_MONITOR produce distinct actions.
+
+### Community 25 - "Community 25"
 Cohesion: 0.43
 Nodes (7): Unit tests for PipelineRegistry., test_get_repo_unknown_returns_none(), test_load_returns_registry_with_all_repos(), test_produces_image_false_for_state_machine(), test_produces_image_true_for_manager(), test_produces_image_unknown_repo_returns_false(), _write_pipeline_yaml()
 
-### Community 26 - "Community 26"
+### Community 27 - "Community 27"
 Cohesion: 0.33
 Nodes (5): Branch coverage tests for transition.py — fills AC-6 gaps.  Covers the two Found, FounderClosed event from Founder_Escalated → Abandoned + Abandon., FounderResolved event from Founder_Escalated → Blocked + ReEnqueue., test_founder_escalated_founder_closed_goes_to_abandoned(), test_founder_escalated_founder_resolved_goes_to_blocked()
 
 ## Knowledge Gaps
 - **353 isolated node(s):** `transition.py re-exports TransitionResult for backward compat.`, `NoOp is always implicitly valid — not required in actions list.`, `Call engine.transition with a context dict matching transition() args.`, `When Testing → Changes_Needed, syncer receives 'Changes Needed' label.`, `When Changes_Needed → In_Progress (auto-advance), syncer sees both states.` (+348 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `execute_transition()` connect `Executor + CAS Tests` to `Queue Manager`, `Story Hash (legacy)`, `Dispatcher Internals`, `Retry Policy Tests`?**
   _High betweenness centrality (0.178) - this node is a cross-community bridge._
-- **Why does `StateMachineEngine` connect `Engine Founder Escalation` to `Queue Manager`, `Story Hash (legacy)`, `Transition Compat`, `Retry Policy Tests`, `Event Store`, `Dispatcher + CI Gate`, `Engine Tests`, `Property-Based Tests (legacy)`, `Community 21`, `Community 25`?**
+- **Why does `StateMachineEngine` connect `Engine Founder Escalation` to `Queue Manager`, `Story Hash (legacy)`, `Transition Compat`, `Retry Policy Tests`, `Event Store`, `Dispatcher + CI Gate`, `Engine Tests`, `Property-Based Tests (legacy)`, `Community 21`, `Community 26`?**
   _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Why does `State` connect `Transition Compat` to `Story Hash (legacy)`, `Dispatcher Internals`, `Label Syncer + Projector Tests`, `Dispatcher Tests`, `Retry Policy Tests`?**
   _High betweenness centrality (0.095) - this node is a cross-community bridge._

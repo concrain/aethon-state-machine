@@ -27,7 +27,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_init_py",
-      "community": 51,
+      "community": 48,
       "norm_label": "__init__.py"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "community": 13,
+      "community": 14,
       "norm_label": "test_engine.py"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L25",
       "id": "unit_test_engine_engine",
-      "community": 13,
+      "community": 14,
       "norm_label": "engine()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L34",
       "id": "unit_test_engine_testloader",
-      "community": 13,
+      "community": 14,
       "norm_label": "testloader"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L35",
       "id": "unit_test_engine_testloader_test_from_file_yaml",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_from_file_yaml()"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L41",
       "id": "unit_test_engine_testloader_test_from_dict",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_from_dict()"
     },
     {
@@ -81,7 +81,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L53",
       "id": "unit_test_engine_testloader_test_from_file_unsupported_extension",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_from_file_unsupported_extension()"
     },
     {
@@ -90,7 +90,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L65",
       "id": "unit_test_engine_testbackwardcompat",
-      "community": 13,
+      "community": 14,
       "norm_label": "testbackwardcompat"
     },
     {
@@ -99,7 +99,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L66",
       "id": "unit_test_engine_testbackwardcompat_test_transition_module_reexports_transition_result",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_transition_module_reexports_transition_result()"
     },
     {
@@ -108,7 +108,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L71",
       "id": "unit_test_engine_testvalidation",
-      "community": 25,
+      "community": 26,
       "norm_label": "testvalidation"
     },
     {
@@ -117,7 +117,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L72",
       "id": "unit_test_engine_testvalidation_test_missing_states_raises",
-      "community": 25,
+      "community": 26,
       "norm_label": ".test_missing_states_raises()"
     },
     {
@@ -126,7 +126,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L76",
       "id": "unit_test_engine_testvalidation_test_missing_actions_raises",
-      "community": 25,
+      "community": 26,
       "norm_label": ".test_missing_actions_raises()"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L80",
       "id": "unit_test_engine_testvalidation_test_unknown_dest_state_raises",
-      "community": 25,
+      "community": 26,
       "norm_label": ".test_unknown_dest_state_raises()"
     },
     {
@@ -144,7 +144,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L90",
       "id": "unit_test_engine_testvalidation_test_unknown_action_raises",
-      "community": 25,
+      "community": 26,
       "norm_label": ".test_unknown_action_raises()"
     },
     {
@@ -153,7 +153,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L100",
       "id": "unit_test_engine_testvalidation_test_noop_always_valid",
-      "community": 25,
+      "community": 26,
       "norm_label": ".test_noop_always_valid()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L118",
       "id": "unit_test_engine_engine_result",
-      "community": 14,
+      "community": 13,
       "norm_label": "_engine_result()"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L131",
       "id": "unit_test_engine_testglobaloverrides",
-      "community": 14,
+      "community": 13,
       "norm_label": "testglobaloverrides"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L132",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_founder",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_escalate_founder()"
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L137",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_manager",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_escalate_manager()"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L142",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_monitor",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_escalate_monitor()"
     },
     {
@@ -207,7 +207,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L147",
       "id": "unit_test_engine_testglobaloverrides_test_dlq_below_ceiling",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_dlq_below_ceiling()"
     },
     {
@@ -216,7 +216,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L151",
       "id": "unit_test_engine_testglobaloverrides_test_dlq_at_ceiling",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_dlq_at_ceiling()"
     },
     {
@@ -225,7 +225,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L157",
       "id": "unit_test_engine_testglobaloverrides_test_story_blocked",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_story_blocked()"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L161",
       "id": "unit_test_engine_testglobaloverrides_test_story_blocked_from_terminal_is_noop",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_story_blocked_from_terminal_is_noop()"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L166",
       "id": "unit_test_engine_testglobaloverrides_test_failure_events",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_failure_events()"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L172",
       "id": "unit_test_engine_testglobaloverrides_test_failure_events_terminal_noop",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_failure_events_terminal_noop()"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L178",
       "id": "unit_test_engine_testbacklog",
-      "community": 13,
+      "community": 14,
       "norm_label": "testbacklog"
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L179",
       "id": "unit_test_engine_testbacklog_test_promoted",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_promoted()"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L184",
       "id": "unit_test_engine_testbacklog_test_unknown_event_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_unknown_event_noop()"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L208",
       "id": "unit_test_engine_testtesting",
-      "community": 14,
+      "community": 13,
       "norm_label": "testtesting"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L209",
       "id": "unit_test_engine_testtesting_test_worker_timed_out",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_worker_timed_out()"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L213",
       "id": "unit_test_engine_testtesting_test_ci_failed",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_ci_failed()"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L218",
       "id": "unit_test_engine_testtesting_test_pass_and_ci_success",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_pass_and_ci_success()"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L223",
       "id": "unit_test_engine_testtesting_test_pass_and_ci_pending",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_pass_and_ci_pending()"
     },
     {
@@ -378,7 +378,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L234",
       "id": "unit_test_engine_testchangesneeded",
-      "community": 13,
+      "community": 14,
       "norm_label": "testchangesneeded"
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L235",
       "id": "unit_test_engine_testchangesneeded_test_auto_advance",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_auto_advance()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L241",
       "id": "unit_test_engine_testverified",
-      "community": 13,
+      "community": 14,
       "norm_label": "testverified"
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L242",
       "id": "unit_test_engine_testverified_test_merge_completed",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_merge_completed()"
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L246",
       "id": "unit_test_engine_testverified_test_other_event_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_other_event_noop()"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L252",
       "id": "unit_test_engine_testblocked",
-      "community": 13,
+      "community": 14,
       "norm_label": "testblocked"
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L253",
       "id": "unit_test_engine_testblocked_test_unblocked",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_unblocked()"
     },
     {
@@ -441,7 +441,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L258",
       "id": "unit_test_engine_testblocked_test_other_event",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_other_event()"
     },
     {
@@ -504,7 +504,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L287",
       "id": "unit_test_engine_testfounderescalated",
-      "community": 14,
+      "community": 13,
       "norm_label": "testfounderescalated"
     },
     {
@@ -513,7 +513,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L288",
       "id": "unit_test_engine_testfounderescalated_test_founder_closed",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_founder_closed()"
     },
     {
@@ -522,7 +522,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L292",
       "id": "unit_test_engine_testfounderescalated_test_founder_resolved",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_founder_resolved()"
     },
     {
@@ -531,7 +531,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L297",
       "id": "unit_test_engine_testfounderescalated_test_other_noop",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_other_noop()"
     },
     {
@@ -621,7 +621,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L340",
       "id": "unit_test_engine_testdefaultfallthrough",
-      "community": 13,
+      "community": 14,
       "norm_label": "testdefaultfallthrough"
     },
     {
@@ -630,7 +630,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L341",
       "id": "unit_test_engine_testdefaultfallthrough_test_open_is_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_open_is_noop()"
     },
     {
@@ -639,7 +639,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L345",
       "id": "unit_test_engine_testdefaultfallthrough_test_deployed_is_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_deployed_is_noop()"
     },
     {
@@ -648,7 +648,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L1",
       "id": "unit_test_engine_rationale_1",
-      "community": 13,
+      "community": 14,
       "norm_label": "tests for the schema-driven statemachineengine (phase 4, story 9).  proves the e"
     },
     {
@@ -657,7 +657,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L67",
       "id": "unit_test_engine_rationale_67",
-      "community": 13,
+      "community": 14,
       "norm_label": "transition.py re-exports transitionresult for backward compat."
     },
     {
@@ -666,7 +666,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L101",
       "id": "unit_test_engine_rationale_101",
-      "community": 25,
+      "community": 26,
       "norm_label": "noop is always implicitly valid \u2014 not required in actions list."
     },
     {
@@ -675,7 +675,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L119",
       "id": "unit_test_engine_rationale_119",
-      "community": 14,
+      "community": 13,
       "norm_label": "call engine.transition with a context dict matching transition() args."
     },
     {
@@ -855,7 +855,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_unit_init_py",
-      "community": 52,
+      "community": 49,
       "norm_label": "__init__.py"
     },
     {
@@ -2574,7 +2574,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_integration_init_py",
-      "community": 53,
+      "community": 50,
       "norm_label": "__init__.py"
     },
     {
@@ -3186,7 +3186,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/transition.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_transition_py",
-      "community": 33,
+      "community": 38,
       "norm_label": "transition.py"
     },
     {
@@ -3195,7 +3195,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/transition.py",
       "source_location": "L1",
       "id": "aethon_state_machine_transition_rationale_1",
-      "community": 33,
+      "community": 38,
       "norm_label": "backward compatibility \u2014 transitionresult re-exported from engine.  the transiti"
     },
     {
@@ -3204,7 +3204,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_init_py",
-      "community": 27,
+      "community": 28,
       "norm_label": "__init__.py"
     },
     {
@@ -3213,7 +3213,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/__init__.py",
       "source_location": "L1",
       "id": "aethon_state_machine_init_rationale_1",
-      "community": 27,
+      "community": 28,
       "norm_label": "aethon-state-machine: generic schema-driven state machine engine."
     },
     {
@@ -3411,7 +3411,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L61",
       "id": "aethon_state_machine_engine_transitionresult",
-      "community": 13,
+      "community": 14,
       "norm_label": "transitionresult"
     },
     {
@@ -3564,7 +3564,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L62",
       "id": "aethon_state_machine_engine_rationale_62",
-      "community": 13,
+      "community": 14,
       "norm_label": "outcome of a transition evaluation."
     },
     {
@@ -3591,7 +3591,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L124",
       "id": "aethon_state_machine_engine_rationale_124",
-      "community": 54,
+      "community": 51,
       "norm_label": "build engine from a config dict. validates at construction."
     },
     {
@@ -3600,7 +3600,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L130",
       "id": "aethon_state_machine_engine_rationale_130",
-      "community": 55,
+      "community": 52,
       "norm_label": "load schema from json or yaml file (extension-detected)."
     },
     {
@@ -4391,7 +4391,7 @@
       "file_type": "code",
       "source_file": "tests/__init__.py",
       "source_location": "L1",
-      "community": 27,
+      "community": 28,
       "norm_label": "__init__.py",
       "id": "tests_init_py"
     },
@@ -4400,7 +4400,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_engine.py",
       "source_location": "L1",
-      "community": 13,
+      "community": 14,
       "norm_label": "test_engine.py",
       "id": "tests_unit_test_engine_py"
     },
@@ -4418,7 +4418,7 @@
       "file_type": "code",
       "source_file": "tests/unit/__init__.py",
       "source_location": "L1",
-      "community": 56,
+      "community": 53,
       "norm_label": "__init__.py",
       "id": "tests_unit_init_py"
     },
@@ -4499,7 +4499,7 @@
       "file_type": "code",
       "source_file": "tests/integration/__init__.py",
       "source_location": "L1",
-      "community": 57,
+      "community": 54,
       "norm_label": "__init__.py",
       "id": "tests_integration_init_py"
     },
@@ -4544,7 +4544,7 @@
       "file_type": "code",
       "source_file": "src/aethon_state_machine/__init__.py",
       "source_location": "L1",
-      "community": 27,
+      "community": 28,
       "norm_label": "__init__.py",
       "id": "src_aethon_state_machine_init_py"
     },
@@ -5939,7 +5939,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L157",
-      "community": 29,
+      "community": 45,
       "norm_label": "test_testing_worker_timed_out_goes_to_blocked()",
       "id": "unit_test_transition_test_testing_worker_timed_out_goes_to_blocked"
     },
@@ -5957,7 +5957,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L173",
-      "community": 38,
+      "community": 9,
       "norm_label": "test_testing_pass_true_auto_advance()",
       "id": "unit_test_transition_test_testing_pass_true_auto_advance"
     },
@@ -5966,7 +5966,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L182",
-      "community": 46,
+      "community": 35,
       "norm_label": "test_testing_pass_false_goes_to_changes_needed()",
       "id": "unit_test_transition_test_testing_pass_false_goes_to_changes_needed"
     },
@@ -5984,7 +5984,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L200",
-      "community": 32,
+      "community": 30,
       "norm_label": "test_changes_needed_auto_advances_to_in_progress()",
       "id": "unit_test_transition_test_changes_needed_auto_advances_to_in_progress"
     },
@@ -5993,7 +5993,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L207",
-      "community": 28,
+      "community": 47,
       "norm_label": "test_changes_needed_auto_advance_pass_true()",
       "id": "unit_test_transition_test_changes_needed_auto_advance_pass_true"
     },
@@ -6110,7 +6110,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L308",
-      "community": 41,
+      "community": 29,
       "norm_label": "test_no_rule_match_does_not_override()",
       "id": "unit_test_transition_test_no_rule_match_does_not_override"
     },
@@ -6119,7 +6119,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L323",
-      "community": 36,
+      "community": 46,
       "norm_label": "test_retry_ceiling_enforced_at_boundary()",
       "id": "unit_test_transition_test_retry_ceiling_enforced_at_boundary"
     },
@@ -6128,7 +6128,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L333",
-      "community": 49,
+      "community": 43,
       "norm_label": "test_retry_ceiling_not_enforced_below_boundary()",
       "id": "unit_test_transition_test_retry_ceiling_not_enforced_below_boundary"
     },
@@ -6137,7 +6137,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L343",
-      "community": 34,
+      "community": 9,
       "norm_label": "test_retry_ceiling_env_default_is_three()",
       "id": "unit_test_transition_test_retry_ceiling_env_default_is_three"
     },
@@ -6146,7 +6146,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L354",
-      "community": 43,
+      "community": 44,
       "norm_label": "test_imaged_skip_deploy_goes_to_closed()",
       "id": "unit_test_transition_test_imaged_skip_deploy_goes_to_closed"
     },
@@ -6155,7 +6155,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L361",
-      "community": 35,
+      "community": 34,
       "norm_label": "test_imaged_start_deploy_goes_to_deployed()",
       "id": "unit_test_transition_test_imaged_start_deploy_goes_to_deployed"
     },
@@ -6164,7 +6164,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L368",
-      "community": 40,
+      "community": 36,
       "norm_label": "test_imaged_unknown_event_is_noop()",
       "id": "unit_test_transition_test_imaged_unknown_event_is_noop"
     },
@@ -6173,7 +6173,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L380",
-      "community": 48,
+      "community": 40,
       "norm_label": "test_escalate_manager_short_circuits_any_state()",
       "id": "unit_test_transition_test_escalate_manager_short_circuits_any_state"
     },
@@ -6182,7 +6182,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L389",
-      "community": 9,
+      "community": 42,
       "norm_label": "test_dlq_below_ceiling_re_enqueues()",
       "id": "unit_test_transition_test_dlq_below_ceiling_re_enqueues"
     },
@@ -6191,7 +6191,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L397",
-      "community": 44,
+      "community": 32,
       "norm_label": "test_dlq_at_ceiling_escalates_to_manager_triage()",
       "id": "unit_test_transition_test_dlq_at_ceiling_escalates_to_manager_triage"
     },
@@ -6200,7 +6200,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L405",
-      "community": 47,
+      "community": 33,
       "norm_label": "test_dlq_above_ceiling_also_escalates()",
       "id": "unit_test_transition_test_dlq_above_ceiling_also_escalates"
     },
@@ -6209,7 +6209,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L413",
-      "community": 9,
+      "community": 41,
       "norm_label": "test_escalate_founder_still_takes_priority()",
       "id": "unit_test_transition_test_escalate_founder_still_takes_priority"
     },
@@ -6218,7 +6218,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L437",
-      "community": 45,
+      "community": 31,
       "norm_label": "test_failure_events_route_to_manager_triage()",
       "id": "unit_test_transition_test_failure_events_route_to_manager_triage"
     },
@@ -6227,7 +6227,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L451",
-      "community": 30,
+      "community": 37,
       "norm_label": "test_failure_events_noop_in_terminal_states()",
       "id": "unit_test_transition_test_failure_events_noop_in_terminal_states"
     },
@@ -6254,7 +6254,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L158",
-      "community": 29,
+      "community": 45,
       "norm_label": "adr-051 amendment 001: workertimedout from testing \u2192 blocked.",
       "id": "unit_test_transition_rationale_158"
     },
@@ -6263,7 +6263,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L174",
-      "community": 38,
+      "community": 9,
       "norm_label": "pass=true from testing always goes to verified regardless of retry_count (when c",
       "id": "unit_test_transition_rationale_174"
     },
@@ -6272,7 +6272,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L183",
-      "community": 46,
+      "community": 35,
       "norm_label": "testing + pass=false always routes to changes_needed regardless of retry_count.",
       "id": "unit_test_transition_rationale_183"
     },
@@ -6281,7 +6281,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L201",
-      "community": 32,
+      "community": 30,
       "norm_label": "changes_needed auto-advances to in_progress + dispatchworker1 on any event.",
       "id": "unit_test_transition_rationale_201"
     },
@@ -6290,7 +6290,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L208",
-      "community": 28,
+      "community": 47,
       "norm_label": "auto-advance fires regardless of pass value.",
       "id": "unit_test_transition_rationale_208"
     },
@@ -6299,7 +6299,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L309",
-      "community": 41,
+      "community": 29,
       "norm_label": "passing rule_match=none should not trigger the escalate_founder path.",
       "id": "unit_test_transition_rationale_309"
     },
@@ -6308,7 +6308,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L324",
-      "community": 36,
+      "community": 46,
       "norm_label": "at retry_count == retry_ceiling the transition escalates to manager_triage.",
       "id": "unit_test_transition_rationale_324"
     },
@@ -6317,7 +6317,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L334",
-      "community": 49,
+      "community": 43,
       "norm_label": "below retry_ceiling the transition re-dispatches worker1.",
       "id": "unit_test_transition_rationale_334"
     },
@@ -6326,7 +6326,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L344",
-      "community": 34,
+      "community": 9,
       "norm_label": "default retry_ceiling is 3 (no env override).",
       "id": "unit_test_transition_rationale_344"
     },
@@ -6335,7 +6335,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L355",
-      "community": 43,
+      "community": 44,
       "norm_label": "skipdeploy event from imaged \u2192 closed + close.",
       "id": "unit_test_transition_rationale_355"
     },
@@ -6344,7 +6344,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L362",
-      "community": 35,
+      "community": 34,
       "norm_label": "startdeploy event from imaged \u2192 deployed + deploy.",
       "id": "unit_test_transition_rationale_362"
     },
@@ -6353,7 +6353,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L369",
-      "community": 40,
+      "community": 36,
       "norm_label": "unknown event from imaged \u2192 imaged + noop (fail-open).",
       "id": "unit_test_transition_rationale_369"
     },
@@ -6362,7 +6362,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L381",
-      "community": 48,
+      "community": 40,
       "norm_label": "escalate_manager short-circuits to manager_triage from any state.",
       "id": "unit_test_transition_rationale_381"
     },
@@ -6371,7 +6371,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L390",
-      "community": 9,
+      "community": 42,
       "norm_label": "dlq rule below retry_ceiling \u2192 reenqueue in current state.",
       "id": "unit_test_transition_rationale_390"
     },
@@ -6380,7 +6380,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L398",
-      "community": 44,
+      "community": 32,
       "norm_label": "dlq rule at retry_ceiling \u2192 manager_triage + triage.",
       "id": "unit_test_transition_rationale_398"
     },
@@ -6389,7 +6389,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L406",
-      "community": 47,
+      "community": 33,
       "norm_label": "dlq rule above retry_ceiling also escalates (boundary + 1).",
       "id": "unit_test_transition_rationale_406"
     },
@@ -6398,7 +6398,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L414",
-      "community": 9,
+      "community": 41,
       "norm_label": "escalate_founder fires before escalate_manager (order preserved).",
       "id": "unit_test_transition_rationale_414"
     },
@@ -6407,7 +6407,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L438",
-      "community": 45,
+      "community": 31,
       "norm_label": "adr-057: all failure events \u2192 manager_triage from any non-terminal state.",
       "id": "unit_test_transition_rationale_438"
     },
@@ -6416,7 +6416,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L452",
-      "community": 30,
+      "community": 37,
       "norm_label": "adr-057: failure events are no-ops in terminal states.",
       "id": "unit_test_transition_rationale_452"
     },
@@ -6677,7 +6677,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L1",
-      "community": 26,
+      "community": 27,
       "norm_label": "test_transition_coverage.py",
       "id": "tests_unit_test_transition_coverage_py"
     },
@@ -6686,7 +6686,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L11",
-      "community": 26,
+      "community": 27,
       "norm_label": "test_founder_escalated_founder_closed_goes_to_abandoned()",
       "id": "unit_test_transition_coverage_test_founder_escalated_founder_closed_goes_to_abandoned"
     },
@@ -6695,7 +6695,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L19",
-      "community": 26,
+      "community": 27,
       "norm_label": "test_founder_escalated_founder_resolved_goes_to_blocked()",
       "id": "unit_test_transition_coverage_test_founder_escalated_founder_resolved_goes_to_blocked"
     },
@@ -6704,7 +6704,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L1",
-      "community": 26,
+      "community": 27,
       "norm_label": "branch coverage tests for transition.py \u2014 fills ac-6 gaps.  covers the two found",
       "id": "unit_test_transition_coverage_rationale_1"
     },
@@ -6713,7 +6713,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L12",
-      "community": 26,
+      "community": 27,
       "norm_label": "founderclosed event from founder_escalated \u2192 abandoned + abandon.",
       "id": "unit_test_transition_coverage_rationale_12"
     },
@@ -6722,7 +6722,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L20",
-      "community": 26,
+      "community": 27,
       "norm_label": "founderresolved event from founder_escalated \u2192 blocked + reenqueue.",
       "id": "unit_test_transition_coverage_rationale_20"
     },
@@ -7244,7 +7244,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L1",
-      "community": 14,
+      "community": 13,
       "norm_label": "test_dev164_monitor_escalation.py",
       "id": "tests_unit_test_dev164_monitor_escalation_py"
     },
@@ -7253,7 +7253,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L14",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_escalate_monitor_is_valid_rule_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_is_valid_rule_action"
     },
@@ -7262,7 +7262,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L18",
-      "community": 14,
+      "community": 13,
       "norm_label": ".test_monitor_escalate_is_valid_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_monitor_escalate_is_valid_action"
     },
@@ -7271,7 +7271,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L22",
-      "community": 31,
+      "community": 24,
       "norm_label": ".test_escalate_monitor_transitions_to_manager_triage()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_transitions_to_manager_triage"
     },
@@ -7280,7 +7280,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L33",
-      "community": 42,
+      "community": 24,
       "norm_label": ".test_escalate_monitor_returns_monitor_escalate_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_returns_monitor_escalate_action"
     },
@@ -7289,7 +7289,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L44",
-      "community": 50,
+      "community": 24,
       "norm_label": ".test_escalate_monitor_fires_from_any_state()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_fires_from_any_state"
     },
@@ -7298,7 +7298,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L56",
-      "community": 37,
+      "community": 24,
       "norm_label": ".test_escalate_monitor_does_not_conflict_with_escalate_manager()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_does_not_conflict_with_escalate_manager"
     },
@@ -7307,7 +7307,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L1",
-      "community": 14,
+      "community": 13,
       "norm_label": "dev-164: monitor-as-diagnostic-layer \u2014 escalate_monitor rule + monitorescalate a",
       "id": "unit_test_dev164_monitor_escalation_rationale_1"
     },
@@ -7316,7 +7316,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L15",
-      "community": 14,
+      "community": 13,
       "norm_label": "escalate_monitor is a valid ruleaction enum value (ac-1).",
       "id": "unit_test_dev164_monitor_escalation_rationale_15"
     },
@@ -7325,7 +7325,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L19",
-      "community": 14,
+      "community": 13,
       "norm_label": "monitorescalate is a valid action enum value (ac-1).",
       "id": "unit_test_dev164_monitor_escalation_rationale_19"
     },
@@ -7334,7 +7334,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L23",
-      "community": 31,
+      "community": 24,
       "norm_label": "escalate_monitor rule_match \u2192 manager_triage state (ac-1, ac-5).",
       "id": "unit_test_dev164_monitor_escalation_rationale_23"
     },
@@ -7343,7 +7343,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L34",
-      "community": 42,
+      "community": 24,
       "norm_label": "escalate_monitor rule_match \u2192 monitorescalate action (ac-1, ac-5).",
       "id": "unit_test_dev164_monitor_escalation_rationale_34"
     },
@@ -7352,7 +7352,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L45",
-      "community": 50,
+      "community": 24,
       "norm_label": "escalate_monitor overrides state-specific logic regardless of current state.",
       "id": "unit_test_dev164_monitor_escalation_rationale_45"
     },
@@ -7361,7 +7361,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L57",
-      "community": 37,
+      "community": 24,
       "norm_label": "escalate_manager and escalate_monitor produce distinct actions.",
       "id": "unit_test_dev164_monitor_escalation_rationale_57"
     },
@@ -7370,7 +7370,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L1",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_pipeline_registry.py",
       "id": "tests_unit_test_pipeline_registry_py"
     },
@@ -7379,7 +7379,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L46",
-      "community": 24,
+      "community": 25,
       "norm_label": "_write_pipeline_yaml()",
       "id": "unit_test_pipeline_registry_write_pipeline_yaml"
     },
@@ -7388,7 +7388,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L58",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_load_returns_registry_with_all_repos()",
       "id": "unit_test_pipeline_registry_test_load_returns_registry_with_all_repos"
     },
@@ -7397,7 +7397,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L71",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_produces_image_true_for_manager()",
       "id": "unit_test_pipeline_registry_test_produces_image_true_for_manager"
     },
@@ -7406,7 +7406,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L80",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_produces_image_false_for_state_machine()",
       "id": "unit_test_pipeline_registry_test_produces_image_false_for_state_machine"
     },
@@ -7415,7 +7415,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L89",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_get_repo_unknown_returns_none()",
       "id": "unit_test_pipeline_registry_test_get_repo_unknown_returns_none"
     },
@@ -7424,7 +7424,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L98",
-      "community": 24,
+      "community": 25,
       "norm_label": "test_produces_image_unknown_repo_returns_false()",
       "id": "unit_test_pipeline_registry_test_produces_image_unknown_repo_returns_false"
     },
@@ -7433,7 +7433,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_pipeline_registry.py",
       "source_location": "L1",
-      "community": 24,
+      "community": 25,
       "norm_label": "unit tests for pipelineregistry.",
       "id": "unit_test_pipeline_registry_rationale_1"
     },
@@ -7739,7 +7739,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/deploy_targets.py",
       "source_location": "L48",
-      "community": 58,
+      "community": 55,
       "norm_label": "read targets.yaml and return a populated registry.",
       "id": "aethon_state_machine_deploy_targets_rationale_48"
     },
@@ -8072,7 +8072,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/pipeline_registry.py",
       "source_location": "L25",
-      "community": 59,
+      "community": 56,
       "norm_label": "read pipeline.yml and return a populated registry.",
       "id": "aethon_state_machine_pipeline_registry_rationale_25"
     },
@@ -8648,7 +8648,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/engine.py",
       "source_location": "L122",
-      "community": 60,
+      "community": 57,
       "norm_label": "build engine from a config dict. validates at construction.",
       "id": "aethon_state_machine_engine_rationale_122"
     },
@@ -8657,7 +8657,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/engine.py",
       "source_location": "L128",
-      "community": 61,
+      "community": 58,
       "norm_label": "load schema from json or yaml file (extension-detected).",
       "id": "aethon_state_machine_engine_rationale_128"
     },
@@ -27969,5 +27969,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "dd7893f9b6d779046861d7cf3ce62a210d0765f3"
+  "built_at_commit": "34d527e3523bb9e72797f27a3c0cb702dff86baa"
 }
