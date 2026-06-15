@@ -15,14 +15,14 @@ repos:
     story_types: [ARCH]
     steps: []
 
-  - repo: concrain-system/aethon/infra/api/state-machine
+  - repo: concrain-system/aethon/infra/sidecar/state-machine
     story_types: [DEV]
     steps: [lint, test, typecheck]
 
-  - repo: concrain-system/aethon/infra/api/ci-templates
+  - repo: concrain-system/aethon/infra/sidecar/ci-templates
     story_types: [DEV]
     steps: []
 
-  - repo: concrain-system/aethon/infra/api/migration-comparator
+  - repo: concrain-system/aethon/infra/sidecar/migration-comparator
     story_types: [DEV]
     steps: [lint, test, typecheck]

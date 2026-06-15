@@ -1,6 +1,6 @@
 """LabelSyncer — projects state transitions to issue tracker labels.
 
-Uses the aethon/infra/api/circuit-breaker ApiClient base for the
+Uses the aethon/infra/sidecar/circuit-breaker ApiClient base for the
 mutate → read-back → verify handshake (ADR-031, §25).
 
 Generic: the engine does not know which issue tracker is used. The caller
