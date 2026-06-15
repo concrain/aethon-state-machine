@@ -9,7 +9,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/conftest.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_conftest_py",
-      "community": 15,
+      "community": 16,
       "norm_label": "conftest.py"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/conftest.py",
       "source_location": "L1",
       "id": "tests_conftest_rationale_1",
-      "community": 15,
+      "community": 16,
       "norm_label": "extend the aethon namespace package to include aethon-circuit-breaker.  on this"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "community": 17,
+      "community": 13,
       "norm_label": "test_engine.py"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L25",
       "id": "unit_test_engine_engine",
-      "community": 17,
+      "community": 13,
       "norm_label": "engine()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L34",
       "id": "unit_test_engine_testloader",
-      "community": 18,
+      "community": 13,
       "norm_label": "testloader"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L35",
       "id": "unit_test_engine_testloader_test_from_file_yaml",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_from_file_yaml()"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L41",
       "id": "unit_test_engine_testloader_test_from_dict",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_from_dict()"
     },
     {
@@ -81,7 +81,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L53",
       "id": "unit_test_engine_testloader_test_from_file_unsupported_extension",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_from_file_unsupported_extension()"
     },
     {
@@ -90,7 +90,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L65",
       "id": "unit_test_engine_testbackwardcompat",
-      "community": 18,
+      "community": 13,
       "norm_label": "testbackwardcompat"
     },
     {
@@ -99,7 +99,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L66",
       "id": "unit_test_engine_testbackwardcompat_test_transition_module_reexports_transition_result",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_transition_module_reexports_transition_result()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L118",
       "id": "unit_test_engine_engine_result",
-      "community": 13,
+      "community": 14,
       "norm_label": "_engine_result()"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L131",
       "id": "unit_test_engine_testglobaloverrides",
-      "community": 13,
+      "community": 14,
       "norm_label": "testglobaloverrides"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L132",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_founder",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_escalate_founder()"
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L137",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_manager",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_escalate_manager()"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L142",
       "id": "unit_test_engine_testglobaloverrides_test_escalate_monitor",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_escalate_monitor()"
     },
     {
@@ -207,7 +207,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L147",
       "id": "unit_test_engine_testglobaloverrides_test_dlq_below_ceiling",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_dlq_below_ceiling()"
     },
     {
@@ -216,7 +216,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L151",
       "id": "unit_test_engine_testglobaloverrides_test_dlq_at_ceiling",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_dlq_at_ceiling()"
     },
     {
@@ -225,7 +225,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L157",
       "id": "unit_test_engine_testglobaloverrides_test_story_blocked",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_story_blocked()"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L161",
       "id": "unit_test_engine_testglobaloverrides_test_story_blocked_from_terminal_is_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_story_blocked_from_terminal_is_noop()"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L166",
       "id": "unit_test_engine_testglobaloverrides_test_failure_events",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_failure_events()"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L172",
       "id": "unit_test_engine_testglobaloverrides_test_failure_events_terminal_noop",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_failure_events_terminal_noop()"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L178",
       "id": "unit_test_engine_testbacklog",
-      "community": 17,
+      "community": 13,
       "norm_label": "testbacklog"
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L179",
       "id": "unit_test_engine_testbacklog_test_promoted",
-      "community": 17,
+      "community": 13,
       "norm_label": ".test_promoted()"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L184",
       "id": "unit_test_engine_testbacklog_test_unknown_event_noop",
-      "community": 17,
+      "community": 13,
       "norm_label": ".test_unknown_event_noop()"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L190",
       "id": "unit_test_engine_testinprogress",
-      "community": 17,
+      "community": 18,
       "norm_label": "testinprogress"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L191",
       "id": "unit_test_engine_testinprogress_test_pass_true",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_true()"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L196",
       "id": "unit_test_engine_testinprogress_test_pass_false_below_ceiling",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_false_below_ceiling()"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L201",
       "id": "unit_test_engine_testinprogress_test_pass_false_at_ceiling",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_false_at_ceiling()"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L208",
       "id": "unit_test_engine_testtesting",
-      "community": 13,
+      "community": 14,
       "norm_label": "testtesting"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L209",
       "id": "unit_test_engine_testtesting_test_worker_timed_out",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_worker_timed_out()"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L213",
       "id": "unit_test_engine_testtesting_test_ci_failed",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_ci_failed()"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L218",
       "id": "unit_test_engine_testtesting_test_pass_and_ci_success",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_pass_and_ci_success()"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L223",
       "id": "unit_test_engine_testtesting_test_pass_and_ci_pending",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_pass_and_ci_pending()"
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L228",
       "id": "unit_test_engine_testtesting_test_pass_false",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_false()"
     },
     {
@@ -378,7 +378,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L234",
       "id": "unit_test_engine_testchangesneeded",
-      "community": 17,
+      "community": 13,
       "norm_label": "testchangesneeded"
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L235",
       "id": "unit_test_engine_testchangesneeded_test_auto_advance",
-      "community": 17,
+      "community": 13,
       "norm_label": ".test_auto_advance()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L241",
       "id": "unit_test_engine_testverified",
-      "community": 26,
+      "community": 13,
       "norm_label": "testverified"
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L242",
       "id": "unit_test_engine_testverified_test_merge_completed",
-      "community": 26,
+      "community": 13,
       "norm_label": ".test_merge_completed()"
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L246",
       "id": "unit_test_engine_testverified_test_other_event_noop",
-      "community": 26,
+      "community": 13,
       "norm_label": ".test_other_event_noop()"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L252",
       "id": "unit_test_engine_testblocked",
-      "community": 26,
+      "community": 13,
       "norm_label": "testblocked"
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L253",
       "id": "unit_test_engine_testblocked_test_unblocked",
-      "community": 26,
+      "community": 13,
       "norm_label": ".test_unblocked()"
     },
     {
@@ -441,7 +441,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L258",
       "id": "unit_test_engine_testblocked_test_other_event",
-      "community": 26,
+      "community": 13,
       "norm_label": ".test_other_event()"
     },
     {
@@ -450,7 +450,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L264",
       "id": "unit_test_engine_testmanagertriage",
-      "community": 17,
+      "community": 18,
       "norm_label": "testmanagertriage"
     },
     {
@@ -459,7 +459,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L265",
       "id": "unit_test_engine_testmanagertriage_test_pass_true",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_true()"
     },
     {
@@ -468,7 +468,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L270",
       "id": "unit_test_engine_testmanagertriage_test_pass_false",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_false()"
     },
     {
@@ -477,7 +477,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L275",
       "id": "unit_test_engine_testarchitectdelegated",
-      "community": 17,
+      "community": 18,
       "norm_label": "testarchitectdelegated"
     },
     {
@@ -486,7 +486,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L276",
       "id": "unit_test_engine_testarchitectdelegated_test_pass_true",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_true()"
     },
     {
@@ -495,7 +495,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L281",
       "id": "unit_test_engine_testarchitectdelegated_test_pass_false",
-      "community": 17,
+      "community": 18,
       "norm_label": ".test_pass_false()"
     },
     {
@@ -504,7 +504,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L287",
       "id": "unit_test_engine_testfounderescalated",
-      "community": 21,
+      "community": 14,
       "norm_label": "testfounderescalated"
     },
     {
@@ -513,7 +513,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L288",
       "id": "unit_test_engine_testfounderescalated_test_founder_closed",
-      "community": 21,
+      "community": 14,
       "norm_label": ".test_founder_closed()"
     },
     {
@@ -522,7 +522,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L292",
       "id": "unit_test_engine_testfounderescalated_test_founder_resolved",
-      "community": 21,
+      "community": 14,
       "norm_label": ".test_founder_resolved()"
     },
     {
@@ -531,7 +531,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L297",
       "id": "unit_test_engine_testfounderescalated_test_other_noop",
-      "community": 21,
+      "community": 14,
       "norm_label": ".test_other_noop()"
     },
     {
@@ -585,7 +585,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L325",
       "id": "unit_test_engine_testimaged",
-      "community": 13,
+      "community": 21,
       "norm_label": "testimaged"
     },
     {
@@ -594,7 +594,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L326",
       "id": "unit_test_engine_testimaged_test_skip_deploy",
-      "community": 13,
+      "community": 21,
       "norm_label": ".test_skip_deploy()"
     },
     {
@@ -603,7 +603,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L330",
       "id": "unit_test_engine_testimaged_test_start_deploy",
-      "community": 13,
+      "community": 21,
       "norm_label": ".test_start_deploy()"
     },
     {
@@ -612,7 +612,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L334",
       "id": "unit_test_engine_testimaged_test_other_noop",
-      "community": 13,
+      "community": 21,
       "norm_label": ".test_other_noop()"
     },
     {
@@ -621,7 +621,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L340",
       "id": "unit_test_engine_testdefaultfallthrough",
-      "community": 18,
+      "community": 13,
       "norm_label": "testdefaultfallthrough"
     },
     {
@@ -630,7 +630,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L341",
       "id": "unit_test_engine_testdefaultfallthrough_test_open_is_noop",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_open_is_noop()"
     },
     {
@@ -639,7 +639,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L345",
       "id": "unit_test_engine_testdefaultfallthrough_test_deployed_is_noop",
-      "community": 18,
+      "community": 13,
       "norm_label": ".test_deployed_is_noop()"
     },
     {
@@ -648,7 +648,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L1",
       "id": "unit_test_engine_rationale_1",
-      "community": 17,
+      "community": 13,
       "norm_label": "tests for the schema-driven statemachineengine (phase 4, story 9).  proves the e"
     },
     {
@@ -657,7 +657,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L67",
       "id": "unit_test_engine_rationale_67",
-      "community": 18,
+      "community": 13,
       "norm_label": "transition.py re-exports transitionresult for backward compat."
     },
     {
@@ -675,7 +675,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L119",
       "id": "unit_test_engine_rationale_119",
-      "community": 13,
+      "community": 14,
       "norm_label": "call engine.transition with a context dict matching transition() args."
     },
     {
@@ -2394,7 +2394,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py",
-      "community": 15,
+      "community": 16,
       "norm_label": "conftest.py"
     },
     {
@@ -2403,7 +2403,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L11",
       "id": "integration_conftest_fake_redis_server",
-      "community": 15,
+      "community": 16,
       "norm_label": "fake_redis_server()"
     },
     {
@@ -2412,7 +2412,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L21",
       "id": "integration_conftest_redis_client",
-      "community": 15,
+      "community": 16,
       "norm_label": "redis_client()"
     },
     {
@@ -2421,7 +2421,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L31",
       "id": "integration_conftest_redis_factory",
-      "community": 15,
+      "community": 16,
       "norm_label": "redis_factory()"
     },
     {
@@ -2430,7 +2430,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L1",
       "id": "integration_conftest_rationale_1",
-      "community": 15,
+      "community": 16,
       "norm_label": "shared fixtures for integration tests \u2014 tcpfakeserver with lua support."
     },
     {
@@ -2439,7 +2439,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L12",
       "id": "integration_conftest_rationale_12",
-      "community": 15,
+      "community": 16,
       "norm_label": "session-scoped tcpfakeserver bound to an auto-assigned port."
     },
     {
@@ -2448,7 +2448,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L22",
       "id": "integration_conftest_rationale_22",
-      "community": 15,
+      "community": 16,
       "norm_label": "per-test redis client. flushes db after each test for isolation."
     },
     {
@@ -2457,7 +2457,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L32",
       "id": "integration_conftest_rationale_32",
-      "community": 15,
+      "community": 16,
       "norm_label": "factory for creating per-thread redis clients (concurrency tests)."
     },
     {
@@ -2718,7 +2718,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "community": 15,
+      "community": 16,
       "norm_label": "test_cas_integration.py"
     },
     {
@@ -2727,7 +2727,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L29",
       "id": "integration_test_cas_integration_engine",
-      "community": 15,
+      "community": 16,
       "norm_label": "engine()"
     },
     {
@@ -2817,7 +2817,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L175",
       "id": "integration_test_cas_integration_testconcurrenttransitions",
-      "community": 15,
+      "community": 16,
       "norm_label": "testconcurrenttransitions"
     },
     {
@@ -2826,7 +2826,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L178",
       "id": "integration_test_cas_integration_testconcurrenttransitions_test_concurrent_cas_exactly_one_wins",
-      "community": 15,
+      "community": 16,
       "norm_label": ".test_concurrent_cas_exactly_one_wins()"
     },
     {
@@ -2835,7 +2835,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L215",
       "id": "integration_test_cas_integration_testconcurrenttransitions_test_concurrent_different_stories_both_succeed",
-      "community": 15,
+      "community": 16,
       "norm_label": ".test_concurrent_different_stories_both_succeed()"
     },
     {
@@ -2844,7 +2844,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L1",
       "id": "integration_test_cas_integration_rationale_1",
-      "community": 15,
+      "community": 16,
       "norm_label": "integration tests: cas lua script + execute_transition with real redis.  story 2"
     },
     {
@@ -2934,7 +2934,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L176",
       "id": "integration_test_cas_integration_rationale_176",
-      "community": 15,
+      "community": 16,
       "norm_label": "two threads race to transition the same story \u2014 exactly one wins."
     },
     {
@@ -2943,7 +2943,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L179",
       "id": "integration_test_cas_integration_rationale_179",
-      "community": 15,
+      "community": 16,
       "norm_label": "two threads both try backlog -> in_progress. one succeeds, one gets none."
     },
     {
@@ -2952,7 +2952,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L216",
       "id": "integration_test_cas_integration_rationale_216",
-      "community": 15,
+      "community": 16,
       "norm_label": "two threads transition different stories \u2014 both succeed."
     },
     {
@@ -3186,7 +3186,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/transition.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_transition_py",
-      "community": 49,
+      "community": 33,
       "norm_label": "transition.py"
     },
     {
@@ -3195,7 +3195,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/transition.py",
       "source_location": "L1",
       "id": "aethon_state_machine_transition_rationale_1",
-      "community": 49,
+      "community": 33,
       "norm_label": "backward compatibility \u2014 transitionresult re-exported from engine.  the transiti"
     },
     {
@@ -3204,7 +3204,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_init_py",
-      "community": 28,
+      "community": 27,
       "norm_label": "__init__.py"
     },
     {
@@ -3213,7 +3213,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/__init__.py",
       "source_location": "L1",
       "id": "aethon_state_machine_init_rationale_1",
-      "community": 28,
+      "community": 27,
       "norm_label": "aethon-state-machine: generic schema-driven state machine engine."
     },
     {
@@ -3366,7 +3366,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "community": 14,
+      "community": 15,
       "norm_label": "engine.py"
     },
     {
@@ -3375,7 +3375,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L20",
       "id": "aethon_state_machine_engine_schemavalidationerror",
-      "community": 14,
+      "community": 15,
       "norm_label": "schemavalidationerror"
     },
     {
@@ -3384,7 +3384,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L30",
       "id": "aethon_state_machine_engine_condition",
-      "community": 14,
+      "community": 15,
       "norm_label": "condition"
     },
     {
@@ -3393,7 +3393,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L38",
       "id": "aethon_state_machine_engine_transitionrule",
-      "community": 14,
+      "community": 15,
       "norm_label": "transitionrule"
     },
     {
@@ -3402,7 +3402,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L49",
       "id": "aethon_state_machine_engine_globaloverride",
-      "community": 14,
+      "community": 15,
       "norm_label": "globaloverride"
     },
     {
@@ -3411,7 +3411,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L61",
       "id": "aethon_state_machine_engine_transitionresult",
-      "community": 18,
+      "community": 13,
       "norm_label": "transitionresult"
     },
     {
@@ -3420,7 +3420,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L68",
       "id": "aethon_state_machine_engine_schema",
-      "community": 14,
+      "community": 15,
       "norm_label": "schema"
     },
     {
@@ -3429,7 +3429,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L93",
       "id": "aethon_state_machine_engine_eval_condition",
-      "community": 14,
+      "community": 15,
       "norm_label": "_eval_condition()"
     },
     {
@@ -3438,7 +3438,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L103",
       "id": "aethon_state_machine_engine_all_conditions",
-      "community": 14,
+      "community": 15,
       "norm_label": "_all_conditions()"
     },
     {
@@ -3465,7 +3465,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L123",
       "id": "aethon_state_machine_engine_from_dict",
-      "community": 14,
+      "community": 15,
       "norm_label": "from_dict()"
     },
     {
@@ -3474,7 +3474,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L129",
       "id": "aethon_state_machine_engine_from_file",
-      "community": 14,
+      "community": 15,
       "norm_label": "from_file()"
     },
     {
@@ -3492,7 +3492,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L191",
       "id": "aethon_state_machine_engine_parse_conditions",
-      "community": 14,
+      "community": 15,
       "norm_label": "_parse_conditions()"
     },
     {
@@ -3501,7 +3501,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L200",
       "id": "aethon_state_machine_engine_parse_schema",
-      "community": 14,
+      "community": 15,
       "norm_label": "_parse_schema()"
     },
     {
@@ -3510,7 +3510,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L249",
       "id": "aethon_state_machine_engine_validate_references",
-      "community": 14,
+      "community": 15,
       "norm_label": "_validate_references()"
     },
     {
@@ -3519,7 +3519,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L1",
       "id": "aethon_state_machine_engine_rationale_1",
-      "community": 14,
+      "community": 15,
       "norm_label": "schema-driven state machine engine \u2014 generic interpreter (decision h, i, j).  th"
     },
     {
@@ -3528,7 +3528,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L21",
       "id": "aethon_state_machine_engine_rationale_21",
-      "community": 14,
+      "community": 15,
       "norm_label": "raised when a schema is malformed or has structural issues."
     },
     {
@@ -3537,7 +3537,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L31",
       "id": "aethon_state_machine_engine_rationale_31",
-      "community": 14,
+      "community": 15,
       "norm_label": "single predicate evaluated against transition context."
     },
     {
@@ -3546,7 +3546,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L39",
       "id": "aethon_state_machine_engine_rationale_39",
-      "community": 14,
+      "community": 15,
       "norm_label": "one row in the flat transition table."
     },
     {
@@ -3555,7 +3555,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L50",
       "id": "aethon_state_machine_engine_rationale_50",
-      "community": 14,
+      "community": 15,
       "norm_label": "override evaluated before state-specific rules."
     },
     {
@@ -3564,7 +3564,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L62",
       "id": "aethon_state_machine_engine_rationale_62",
-      "community": 18,
+      "community": 13,
       "norm_label": "outcome of a transition evaluation."
     },
     {
@@ -3573,7 +3573,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L69",
       "id": "aethon_state_machine_engine_rationale_69",
-      "community": 14,
+      "community": 15,
       "norm_label": "validated schema loaded from config."
     },
     {
@@ -3618,7 +3618,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L201",
       "id": "aethon_state_machine_engine_rationale_201",
-      "community": 14,
+      "community": 15,
       "norm_label": "parse and validate a raw config dict into a schema."
     },
     {
@@ -3627,7 +3627,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L255",
       "id": "aethon_state_machine_engine_rationale_255",
-      "community": 14,
+      "community": 15,
       "norm_label": "check all dest states and actions reference declared values."
     },
     {
@@ -4203,7 +4203,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_state_machine_readme_md",
-      "community": 16,
+      "community": 17,
       "norm_label": "readme.md"
     },
     {
@@ -4212,7 +4212,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L1",
       "id": "state_machine_readme_aethon_state_machine",
-      "community": 16,
+      "community": 17,
       "norm_label": "aethon-state-machine"
     },
     {
@@ -4221,7 +4221,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L11",
       "id": "state_machine_readme_how_do_i_use_it",
-      "community": 16,
+      "community": 17,
       "norm_label": "how do i use it?"
     },
     {
@@ -4230,7 +4230,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L13",
       "id": "state_machine_readme_1_define_a_schema",
-      "community": 16,
+      "community": 17,
       "norm_label": "1. define a schema"
     },
     {
@@ -4239,7 +4239,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L15",
       "id": "state_machine_readme_codeblock_1",
-      "community": 16,
+      "community": 17,
       "norm_label": "code:yaml (# my-transitions.yaml)"
     },
     {
@@ -4248,7 +4248,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L101",
       "id": "state_machine_readme_2_load_the_engine_and_evaluate_transitions",
-      "community": 16,
+      "community": 17,
       "norm_label": "2. load the engine and evaluate transitions"
     },
     {
@@ -4257,7 +4257,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L103",
       "id": "state_machine_readme_codeblock_2",
-      "community": 16,
+      "community": 17,
       "norm_label": "code:python (from aethon_state_machine import statemachineengine)"
     },
     {
@@ -4266,7 +4266,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L129",
       "id": "state_machine_readme_3_wire_the_executor_for_redis_backed_atomic_transitions",
-      "community": 16,
+      "community": 17,
       "norm_label": "3. wire the executor for redis-backed atomic transitions"
     },
     {
@@ -4275,7 +4275,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L131",
       "id": "state_machine_readme_codeblock_3",
-      "community": 16,
+      "community": 17,
       "norm_label": "code:python (import redis)"
     },
     {
@@ -4284,7 +4284,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L169",
       "id": "state_machine_readme_4_full_wiring_example_all_components",
-      "community": 16,
+      "community": 17,
       "norm_label": "4. full wiring example (all components)"
     },
     {
@@ -4293,7 +4293,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L171",
       "id": "state_machine_readme_codeblock_4",
-      "community": 16,
+      "community": 17,
       "norm_label": "code:python (import redis)"
     },
     {
@@ -4302,7 +4302,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L236",
       "id": "state_machine_readme_schema_reference",
-      "community": 16,
+      "community": 17,
       "norm_label": "schema reference"
     },
     {
@@ -4311,7 +4311,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L238",
       "id": "state_machine_readme_top_level_fields",
-      "community": 16,
+      "community": 17,
       "norm_label": "top-level fields"
     },
     {
@@ -4320,7 +4320,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L249",
       "id": "state_machine_readme_globaloverride",
-      "community": 16,
+      "community": 17,
       "norm_label": "globaloverride"
     },
     {
@@ -4329,7 +4329,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L263",
       "id": "state_machine_readme_transitionrule",
-      "community": 16,
+      "community": 17,
       "norm_label": "transitionrule"
     },
     {
@@ -4338,7 +4338,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L274",
       "id": "state_machine_readme_condition",
-      "community": 16,
+      "community": 17,
       "norm_label": "condition"
     },
     {
@@ -4347,7 +4347,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L282",
       "id": "state_machine_readme_evaluation_order",
-      "community": 16,
+      "community": 17,
       "norm_label": "evaluation order"
     },
     {
@@ -4356,7 +4356,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L288",
       "id": "state_machine_readme_module_reference",
-      "community": 16,
+      "community": 17,
       "norm_label": "module reference"
     },
     {
@@ -4365,7 +4365,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L303",
       "id": "state_machine_readme_error_handling",
-      "community": 16,
+      "community": 17,
       "norm_label": "error handling"
     },
     {
@@ -4374,7 +4374,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L312",
       "id": "state_machine_readme_validation_at_load",
-      "community": 16,
+      "community": 17,
       "norm_label": "validation at load"
     },
     {
@@ -4382,7 +4382,7 @@
       "file_type": "code",
       "source_file": "tests/conftest.py",
       "source_location": "L1",
-      "community": 15,
+      "community": 16,
       "norm_label": "conftest.py",
       "id": "tests_conftest_py"
     },
@@ -4391,7 +4391,7 @@
       "file_type": "code",
       "source_file": "tests/__init__.py",
       "source_location": "L1",
-      "community": 28,
+      "community": 27,
       "norm_label": "__init__.py",
       "id": "tests_init_py"
     },
@@ -4400,7 +4400,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_engine.py",
       "source_location": "L1",
-      "community": 17,
+      "community": 13,
       "norm_label": "test_engine.py",
       "id": "tests_unit_test_engine_py"
     },
@@ -4481,7 +4481,7 @@
       "file_type": "code",
       "source_file": "tests/integration/conftest.py",
       "source_location": "L1",
-      "community": 15,
+      "community": 16,
       "norm_label": "conftest.py",
       "id": "tests_integration_conftest_py"
     },
@@ -4517,7 +4517,7 @@
       "file_type": "code",
       "source_file": "tests/integration/test_cas_integration.py",
       "source_location": "L1",
-      "community": 15,
+      "community": 16,
       "norm_label": "test_cas_integration.py",
       "id": "tests_integration_test_cas_integration_py"
     },
@@ -4544,7 +4544,7 @@
       "file_type": "code",
       "source_file": "src/aethon_state_machine/__init__.py",
       "source_location": "L1",
-      "community": 28,
+      "community": 27,
       "norm_label": "__init__.py",
       "id": "src_aethon_state_machine_init_py"
     },
@@ -4562,7 +4562,7 @@
       "file_type": "code",
       "source_file": "src/aethon_state_machine/engine.py",
       "source_location": "L1",
-      "community": 14,
+      "community": 15,
       "norm_label": "engine.py",
       "id": "src_aethon_state_machine_engine_py"
     },
@@ -4616,7 +4616,7 @@
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
-      "community": 16,
+      "community": 17,
       "norm_label": "readme.md",
       "id": "readme_md"
     },
@@ -5894,7 +5894,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L93",
-      "community": 30,
+      "community": 39,
       "norm_label": "test_story_blocked_not_from_closed()",
       "id": "unit_test_transition_test_story_blocked_not_from_closed"
     },
@@ -5939,7 +5939,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L157",
-      "community": 37,
+      "community": 29,
       "norm_label": "test_testing_worker_timed_out_goes_to_blocked()",
       "id": "unit_test_transition_test_testing_worker_timed_out_goes_to_blocked"
     },
@@ -5957,7 +5957,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L173",
-      "community": 41,
+      "community": 38,
       "norm_label": "test_testing_pass_true_auto_advance()",
       "id": "unit_test_transition_test_testing_pass_true_auto_advance"
     },
@@ -5984,7 +5984,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L200",
-      "community": 35,
+      "community": 32,
       "norm_label": "test_changes_needed_auto_advances_to_in_progress()",
       "id": "unit_test_transition_test_changes_needed_auto_advances_to_in_progress"
     },
@@ -5993,7 +5993,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L207",
-      "community": 45,
+      "community": 28,
       "norm_label": "test_changes_needed_auto_advance_pass_true()",
       "id": "unit_test_transition_test_changes_needed_auto_advance_pass_true"
     },
@@ -6110,7 +6110,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L308",
-      "community": 9,
+      "community": 41,
       "norm_label": "test_no_rule_match_does_not_override()",
       "id": "unit_test_transition_test_no_rule_match_does_not_override"
     },
@@ -6119,7 +6119,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L323",
-      "community": 50,
+      "community": 36,
       "norm_label": "test_retry_ceiling_enforced_at_boundary()",
       "id": "unit_test_transition_test_retry_ceiling_enforced_at_boundary"
     },
@@ -6128,7 +6128,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L333",
-      "community": 33,
+      "community": 49,
       "norm_label": "test_retry_ceiling_not_enforced_below_boundary()",
       "id": "unit_test_transition_test_retry_ceiling_not_enforced_below_boundary"
     },
@@ -6137,7 +6137,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L343",
-      "community": 32,
+      "community": 34,
       "norm_label": "test_retry_ceiling_env_default_is_three()",
       "id": "unit_test_transition_test_retry_ceiling_env_default_is_three"
     },
@@ -6146,7 +6146,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L354",
-      "community": 36,
+      "community": 43,
       "norm_label": "test_imaged_skip_deploy_goes_to_closed()",
       "id": "unit_test_transition_test_imaged_skip_deploy_goes_to_closed"
     },
@@ -6155,7 +6155,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L361",
-      "community": 48,
+      "community": 35,
       "norm_label": "test_imaged_start_deploy_goes_to_deployed()",
       "id": "unit_test_transition_test_imaged_start_deploy_goes_to_deployed"
     },
@@ -6164,7 +6164,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L368",
-      "community": 44,
+      "community": 40,
       "norm_label": "test_imaged_unknown_event_is_noop()",
       "id": "unit_test_transition_test_imaged_unknown_event_is_noop"
     },
@@ -6173,7 +6173,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L380",
-      "community": 34,
+      "community": 48,
       "norm_label": "test_escalate_manager_short_circuits_any_state()",
       "id": "unit_test_transition_test_escalate_manager_short_circuits_any_state"
     },
@@ -6182,7 +6182,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L389",
-      "community": 31,
+      "community": 9,
       "norm_label": "test_dlq_below_ceiling_re_enqueues()",
       "id": "unit_test_transition_test_dlq_below_ceiling_re_enqueues"
     },
@@ -6191,7 +6191,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L397",
-      "community": 38,
+      "community": 44,
       "norm_label": "test_dlq_at_ceiling_escalates_to_manager_triage()",
       "id": "unit_test_transition_test_dlq_at_ceiling_escalates_to_manager_triage"
     },
@@ -6200,7 +6200,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L405",
-      "community": 43,
+      "community": 47,
       "norm_label": "test_dlq_above_ceiling_also_escalates()",
       "id": "unit_test_transition_test_dlq_above_ceiling_also_escalates"
     },
@@ -6209,7 +6209,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L413",
-      "community": 39,
+      "community": 9,
       "norm_label": "test_escalate_founder_still_takes_priority()",
       "id": "unit_test_transition_test_escalate_founder_still_takes_priority"
     },
@@ -6218,7 +6218,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L437",
-      "community": 42,
+      "community": 45,
       "norm_label": "test_failure_events_route_to_manager_triage()",
       "id": "unit_test_transition_test_failure_events_route_to_manager_triage"
     },
@@ -6227,7 +6227,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L451",
-      "community": 40,
+      "community": 30,
       "norm_label": "test_failure_events_noop_in_terminal_states()",
       "id": "unit_test_transition_test_failure_events_noop_in_terminal_states"
     },
@@ -6245,7 +6245,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L94",
-      "community": 30,
+      "community": 39,
       "norm_label": "terminal states cannot be blocked.",
       "id": "unit_test_transition_rationale_94"
     },
@@ -6254,7 +6254,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L158",
-      "community": 37,
+      "community": 29,
       "norm_label": "adr-051 amendment 001: workertimedout from testing \u2192 blocked.",
       "id": "unit_test_transition_rationale_158"
     },
@@ -6263,7 +6263,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L174",
-      "community": 41,
+      "community": 38,
       "norm_label": "pass=true from testing always goes to verified regardless of retry_count (when c",
       "id": "unit_test_transition_rationale_174"
     },
@@ -6281,7 +6281,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L201",
-      "community": 35,
+      "community": 32,
       "norm_label": "changes_needed auto-advances to in_progress + dispatchworker1 on any event.",
       "id": "unit_test_transition_rationale_201"
     },
@@ -6290,7 +6290,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L208",
-      "community": 45,
+      "community": 28,
       "norm_label": "auto-advance fires regardless of pass value.",
       "id": "unit_test_transition_rationale_208"
     },
@@ -6299,7 +6299,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L309",
-      "community": 9,
+      "community": 41,
       "norm_label": "passing rule_match=none should not trigger the escalate_founder path.",
       "id": "unit_test_transition_rationale_309"
     },
@@ -6308,7 +6308,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L324",
-      "community": 50,
+      "community": 36,
       "norm_label": "at retry_count == retry_ceiling the transition escalates to manager_triage.",
       "id": "unit_test_transition_rationale_324"
     },
@@ -6317,7 +6317,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L334",
-      "community": 33,
+      "community": 49,
       "norm_label": "below retry_ceiling the transition re-dispatches worker1.",
       "id": "unit_test_transition_rationale_334"
     },
@@ -6326,7 +6326,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L344",
-      "community": 32,
+      "community": 34,
       "norm_label": "default retry_ceiling is 3 (no env override).",
       "id": "unit_test_transition_rationale_344"
     },
@@ -6335,7 +6335,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L355",
-      "community": 36,
+      "community": 43,
       "norm_label": "skipdeploy event from imaged \u2192 closed + close.",
       "id": "unit_test_transition_rationale_355"
     },
@@ -6344,7 +6344,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L362",
-      "community": 48,
+      "community": 35,
       "norm_label": "startdeploy event from imaged \u2192 deployed + deploy.",
       "id": "unit_test_transition_rationale_362"
     },
@@ -6353,7 +6353,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L369",
-      "community": 44,
+      "community": 40,
       "norm_label": "unknown event from imaged \u2192 imaged + noop (fail-open).",
       "id": "unit_test_transition_rationale_369"
     },
@@ -6362,7 +6362,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L381",
-      "community": 34,
+      "community": 48,
       "norm_label": "escalate_manager short-circuits to manager_triage from any state.",
       "id": "unit_test_transition_rationale_381"
     },
@@ -6371,7 +6371,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L390",
-      "community": 31,
+      "community": 9,
       "norm_label": "dlq rule below retry_ceiling \u2192 reenqueue in current state.",
       "id": "unit_test_transition_rationale_390"
     },
@@ -6380,7 +6380,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L398",
-      "community": 38,
+      "community": 44,
       "norm_label": "dlq rule at retry_ceiling \u2192 manager_triage + triage.",
       "id": "unit_test_transition_rationale_398"
     },
@@ -6389,7 +6389,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L406",
-      "community": 43,
+      "community": 47,
       "norm_label": "dlq rule above retry_ceiling also escalates (boundary + 1).",
       "id": "unit_test_transition_rationale_406"
     },
@@ -6398,7 +6398,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L414",
-      "community": 39,
+      "community": 9,
       "norm_label": "escalate_founder fires before escalate_manager (order preserved).",
       "id": "unit_test_transition_rationale_414"
     },
@@ -6407,7 +6407,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L438",
-      "community": 42,
+      "community": 45,
       "norm_label": "adr-057: all failure events \u2192 manager_triage from any non-terminal state.",
       "id": "unit_test_transition_rationale_438"
     },
@@ -6416,7 +6416,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition.py",
       "source_location": "L452",
-      "community": 40,
+      "community": 30,
       "norm_label": "adr-057: failure events are no-ops in terminal states.",
       "id": "unit_test_transition_rationale_452"
     },
@@ -6677,7 +6677,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L1",
-      "community": 27,
+      "community": 26,
       "norm_label": "test_transition_coverage.py",
       "id": "tests_unit_test_transition_coverage_py"
     },
@@ -6686,7 +6686,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L11",
-      "community": 27,
+      "community": 26,
       "norm_label": "test_founder_escalated_founder_closed_goes_to_abandoned()",
       "id": "unit_test_transition_coverage_test_founder_escalated_founder_closed_goes_to_abandoned"
     },
@@ -6695,7 +6695,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L19",
-      "community": 27,
+      "community": 26,
       "norm_label": "test_founder_escalated_founder_resolved_goes_to_blocked()",
       "id": "unit_test_transition_coverage_test_founder_escalated_founder_resolved_goes_to_blocked"
     },
@@ -6704,7 +6704,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L1",
-      "community": 27,
+      "community": 26,
       "norm_label": "branch coverage tests for transition.py \u2014 fills ac-6 gaps.  covers the two found",
       "id": "unit_test_transition_coverage_rationale_1"
     },
@@ -6713,7 +6713,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L12",
-      "community": 27,
+      "community": 26,
       "norm_label": "founderclosed event from founder_escalated \u2192 abandoned + abandon.",
       "id": "unit_test_transition_coverage_rationale_12"
     },
@@ -6722,7 +6722,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_transition_coverage.py",
       "source_location": "L20",
-      "community": 27,
+      "community": 26,
       "norm_label": "founderresolved event from founder_escalated \u2192 blocked + reenqueue.",
       "id": "unit_test_transition_coverage_rationale_20"
     },
@@ -7244,7 +7244,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L1",
-      "community": 13,
+      "community": 14,
       "norm_label": "test_dev164_monitor_escalation.py",
       "id": "tests_unit_test_dev164_monitor_escalation_py"
     },
@@ -7253,7 +7253,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L14",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_escalate_monitor_is_valid_rule_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_is_valid_rule_action"
     },
@@ -7262,7 +7262,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L18",
-      "community": 13,
+      "community": 14,
       "norm_label": ".test_monitor_escalate_is_valid_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_monitor_escalate_is_valid_action"
     },
@@ -7271,7 +7271,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L22",
-      "community": 29,
+      "community": 31,
       "norm_label": ".test_escalate_monitor_transitions_to_manager_triage()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_transitions_to_manager_triage"
     },
@@ -7280,7 +7280,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L33",
-      "community": 9,
+      "community": 42,
       "norm_label": ".test_escalate_monitor_returns_monitor_escalate_action()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_returns_monitor_escalate_action"
     },
@@ -7289,7 +7289,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L44",
-      "community": 47,
+      "community": 50,
       "norm_label": ".test_escalate_monitor_fires_from_any_state()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_fires_from_any_state"
     },
@@ -7298,7 +7298,7 @@
       "file_type": "code",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L56",
-      "community": 9,
+      "community": 37,
       "norm_label": ".test_escalate_monitor_does_not_conflict_with_escalate_manager()",
       "id": "unit_test_dev164_monitor_escalation_testescalatemonitoraction_test_escalate_monitor_does_not_conflict_with_escalate_manager"
     },
@@ -7307,7 +7307,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L1",
-      "community": 13,
+      "community": 14,
       "norm_label": "dev-164: monitor-as-diagnostic-layer \u2014 escalate_monitor rule + monitorescalate a",
       "id": "unit_test_dev164_monitor_escalation_rationale_1"
     },
@@ -7316,7 +7316,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L15",
-      "community": 13,
+      "community": 14,
       "norm_label": "escalate_monitor is a valid ruleaction enum value (ac-1).",
       "id": "unit_test_dev164_monitor_escalation_rationale_15"
     },
@@ -7325,7 +7325,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L19",
-      "community": 13,
+      "community": 14,
       "norm_label": "monitorescalate is a valid action enum value (ac-1).",
       "id": "unit_test_dev164_monitor_escalation_rationale_19"
     },
@@ -7334,7 +7334,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L23",
-      "community": 29,
+      "community": 31,
       "norm_label": "escalate_monitor rule_match \u2192 manager_triage state (ac-1, ac-5).",
       "id": "unit_test_dev164_monitor_escalation_rationale_23"
     },
@@ -7343,7 +7343,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L34",
-      "community": 9,
+      "community": 42,
       "norm_label": "escalate_monitor rule_match \u2192 monitorescalate action (ac-1, ac-5).",
       "id": "unit_test_dev164_monitor_escalation_rationale_34"
     },
@@ -7352,7 +7352,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L45",
-      "community": 47,
+      "community": 50,
       "norm_label": "escalate_monitor overrides state-specific logic regardless of current state.",
       "id": "unit_test_dev164_monitor_escalation_rationale_45"
     },
@@ -7361,7 +7361,7 @@
       "file_type": "rationale",
       "source_file": "tests/unit/test_dev164_monitor_escalation.py",
       "source_location": "L57",
-      "community": 9,
+      "community": 37,
       "norm_label": "escalate_manager and escalate_monitor produce distinct actions.",
       "id": "unit_test_dev164_monitor_escalation_rationale_57"
     },
@@ -8675,7 +8675,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/engine.py",
       "source_location": "L199",
-      "community": 14,
+      "community": 15,
       "norm_label": "parse and validate a raw config dict into a schema.",
       "id": "aethon_state_machine_engine_rationale_199"
     },
@@ -8684,7 +8684,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon_state_machine/engine.py",
       "source_location": "L253",
-      "community": 14,
+      "community": 15,
       "norm_label": "check all dest states and actions reference declared values.",
       "id": "aethon_state_machine_engine_rationale_253"
     },
@@ -8693,7 +8693,7 @@
       "file_type": "code",
       "source_file": "engine.py",
       "source_location": "L1",
-      "community": 14,
+      "community": 15,
       "norm_label": "engine.py",
       "id": "engine_py"
     }
@@ -8705,9 +8705,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_conftest_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_conftest_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_conftest_py"
     },
     {
       "relation": "rationale_for",
@@ -8725,9 +8725,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_engine",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_engine"
     },
     {
       "relation": "contains",
@@ -8735,9 +8735,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testloader",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testloader"
     },
     {
       "relation": "contains",
@@ -8745,9 +8745,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testbackwardcompat",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testbackwardcompat"
     },
     {
       "relation": "contains",
@@ -8755,9 +8755,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testvalidation",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testvalidation"
     },
     {
       "relation": "contains",
@@ -8765,9 +8765,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_engine_result",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_engine_result"
     },
     {
       "relation": "contains",
@@ -8775,9 +8775,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testglobaloverrides",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testglobaloverrides"
     },
     {
       "relation": "contains",
@@ -8785,9 +8785,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L178",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testbacklog",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testbacklog"
     },
     {
       "relation": "contains",
@@ -8795,9 +8795,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L190",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testinprogress",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testinprogress"
     },
     {
       "relation": "contains",
@@ -8805,9 +8805,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L208",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testtesting",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testtesting"
     },
     {
       "relation": "contains",
@@ -8815,9 +8815,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L234",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testchangesneeded",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testchangesneeded"
     },
     {
       "relation": "contains",
@@ -8825,9 +8825,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L241",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testverified",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testverified"
     },
     {
       "relation": "contains",
@@ -8835,9 +8835,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L252",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testblocked",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testblocked"
     },
     {
       "relation": "contains",
@@ -8845,9 +8845,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L264",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testmanagertriage",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testmanagertriage"
     },
     {
       "relation": "contains",
@@ -8855,9 +8855,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L275",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testarchitectdelegated",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testarchitectdelegated"
     },
     {
       "relation": "contains",
@@ -8865,9 +8865,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L287",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testfounderescalated",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testfounderescalated"
     },
     {
       "relation": "contains",
@@ -8875,9 +8875,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L303",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testmerged",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testmerged"
     },
     {
       "relation": "contains",
@@ -8885,9 +8885,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L325",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testimaged",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testimaged"
     },
     {
       "relation": "contains",
@@ -8895,9 +8895,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L340",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "target": "unit_test_engine_testdefaultfallthrough",
-      "confidence_score": 1.0
+      "target": "unit_test_engine_testdefaultfallthrough"
     },
     {
       "relation": "rationale_for",
@@ -8905,9 +8905,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_engine.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_engine_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_engine_py"
     },
     {
       "relation": "contains",
@@ -10829,9 +10829,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_make_projector",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_make_projector"
     },
     {
       "relation": "contains",
@@ -10839,9 +10839,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_apply_writes_known_fields_to_hash",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_apply_writes_known_fields_to_hash"
     },
     {
       "relation": "contains",
@@ -10849,9 +10849,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_apply_skips_hset_when_no_known_fields",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_apply_skips_hset_when_no_known_fields"
     },
     {
       "relation": "contains",
@@ -10859,9 +10859,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_apply_calls_syncer_with_old_and_new_state",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_apply_calls_syncer_with_old_and_new_state"
     },
     {
       "relation": "contains",
@@ -10869,9 +10869,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L85",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_apply_no_syncer_does_not_error",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_apply_no_syncer_does_not_error"
     },
     {
       "relation": "contains",
@@ -10879,9 +10879,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L90",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_apply_skips_syncer_when_event_has_no_state",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_apply_skips_syncer_when_event_has_no_state"
     },
     {
       "relation": "contains",
@@ -10889,9 +10889,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L102",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_testing_to_changes_needed_label_applied",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_testing_to_changes_needed_label_applied"
     },
     {
       "relation": "contains",
@@ -10899,9 +10899,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L110",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_changes_needed_to_in_progress_label_applied",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_changes_needed_to_in_progress_label_applied"
     },
     {
       "relation": "contains",
@@ -10909,9 +10909,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_testto_label_in_progress",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_testto_label_in_progress"
     },
     {
       "relation": "contains",
@@ -10919,9 +10919,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L127",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_testto_label_changes_needed",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_testto_label_changes_needed"
     },
     {
       "relation": "contains",
@@ -10929,9 +10929,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_testto_label_closed_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_testto_label_closed_returns_none"
     },
     {
       "relation": "contains",
@@ -10939,9 +10939,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L135",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_testto_label_abandoned_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_testto_label_abandoned_returns_none"
     },
     {
       "relation": "contains",
@@ -10949,9 +10949,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L139",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_testto_label_unknown_raises_unmapped_state_error",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_testto_label_unknown_raises_unmapped_state_error"
     },
     {
       "relation": "contains",
@@ -10959,9 +10959,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L147",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "target": "unit_test_projector_test_all_states_are_mapped",
-      "confidence_score": 1.0
+      "target": "unit_test_projector_test_all_states_are_mapped"
     },
     {
       "relation": "rationale_for",
@@ -10969,9 +10969,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_projector.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_projector_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_projector_py"
     },
     {
       "relation": "calls",
@@ -11472,9 +11472,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_policy",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_policy"
     },
     {
       "relation": "contains",
@@ -11482,9 +11482,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_below_ceiling_returns_dispatch_worker1_command",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_below_ceiling_returns_dispatch_worker1_command"
     },
     {
       "relation": "contains",
@@ -11492,9 +11492,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_below_ceiling_retry_2_returns_dispatch_worker1",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_below_ceiling_retry_2_returns_dispatch_worker1"
     },
     {
       "relation": "contains",
@@ -11502,9 +11502,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_pass_true_from_in_progress_returns_dispatch_worker2",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_pass_true_from_in_progress_returns_dispatch_worker2"
     },
     {
       "relation": "contains",
@@ -11512,9 +11512,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_at_ceiling_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_at_ceiling_returns_none"
     },
     {
       "relation": "contains",
@@ -11522,9 +11522,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_above_ceiling_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_above_ceiling_returns_none"
     },
     {
       "relation": "contains",
@@ -11532,9 +11532,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L64",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_escalate_founder_rule_match_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_escalate_founder_rule_match_returns_none"
     },
     {
       "relation": "contains",
@@ -11542,9 +11542,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_escalate_founder_from_testing_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_escalate_founder_from_testing_returns_none"
     },
     {
       "relation": "contains",
@@ -11552,9 +11552,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L86",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_testing_pass_false_changes_needed_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_testing_pass_false_changes_needed_returns_none"
     },
     {
       "relation": "contains",
@@ -11562,9 +11562,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L92",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_testing_pass_true_verified_push_and_merge_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_testing_pass_true_verified_push_and_merge_returns_none"
     },
     {
       "relation": "contains",
@@ -11572,9 +11572,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L98",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_blocked_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_blocked_returns_none"
     },
     {
       "relation": "contains",
@@ -11582,9 +11582,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L104",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_open_state_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_open_state_returns_none"
     },
     {
       "relation": "contains",
@@ -11592,9 +11592,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L114",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_changes_needed_auto_advance_returns_dispatch_worker1",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_changes_needed_auto_advance_returns_dispatch_worker1"
     },
     {
       "relation": "contains",
@@ -11602,9 +11602,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L126",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_expected_version_propagated_to_command",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_expected_version_propagated_to_command"
     },
     {
       "relation": "contains",
@@ -11612,9 +11612,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L132",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "target": "unit_test_retry_policy_test_expected_version_defaults_to_zero",
-      "confidence_score": 1.0
+      "target": "unit_test_retry_policy_test_expected_version_defaults_to_zero"
     },
     {
       "relation": "rationale_for",
@@ -11622,9 +11622,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_retry_policy.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_retry_policy_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_retry_policy_py"
     },
     {
       "relation": "calls",
@@ -11954,9 +11954,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_engine",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_engine"
     },
     {
       "relation": "contains",
@@ -11964,9 +11964,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_mock_redis",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_mock_redis"
     },
     {
       "relation": "contains",
@@ -11974,9 +11974,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_mock_store",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_mock_store"
     },
     {
       "relation": "contains",
@@ -11984,9 +11984,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L58",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_w1_success_state_is_testing_for_w2_guard",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_w1_success_state_is_testing_for_w2_guard"
     },
     {
       "relation": "contains",
@@ -11994,9 +11994,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_w2_success_state_is_verified_for_merge_guard",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_w2_success_state_is_verified_for_merge_guard"
     },
     {
       "relation": "contains",
@@ -12004,9 +12004,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L97",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_merge_completed_state_is_merged",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_merge_completed_state_is_merged"
     },
     {
       "relation": "contains",
@@ -12014,9 +12014,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L115",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_double_delivery_second_call_blocked_by_cas",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_double_delivery_second_call_blocked_by_cas"
     },
     {
       "relation": "contains",
@@ -12024,9 +12024,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L142",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_double_block_second_call_blocked",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_double_block_second_call_blocked"
     },
     {
       "relation": "contains",
@@ -12034,9 +12034,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L169",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_concurrent_w1_and_block_one_wins",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_concurrent_w1_and_block_one_wins"
     },
     {
       "relation": "contains",
@@ -12044,9 +12044,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L194",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_concurrent_w2_approve_and_timeout_one_wins",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_concurrent_w2_approve_and_timeout_one_wins"
     },
     {
       "relation": "contains",
@@ -12054,9 +12054,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L224",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_label_failure_does_not_rollback_cas",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_label_failure_does_not_rollback_cas"
     },
     {
       "relation": "contains",
@@ -12064,9 +12064,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L247",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_label_failure_on_block_still_commits",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_label_failure_on_block_still_commits"
     },
     {
       "relation": "contains",
@@ -12074,9 +12074,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L269",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_lifecycle_redis",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_lifecycle_redis"
     },
     {
       "relation": "contains",
@@ -12084,9 +12084,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L310",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_full_lifecycle_backlog_to_merged",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_full_lifecycle_backlog_to_merged"
     },
     {
       "relation": "contains",
@@ -12094,9 +12094,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L360",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_lifecycle_with_retry",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_lifecycle_with_retry"
     },
     {
       "relation": "contains",
@@ -12104,9 +12104,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L395",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_lifecycle_block_and_unblock",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_lifecycle_block_and_unblock"
     },
     {
       "relation": "contains",
@@ -12114,9 +12114,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L430",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "target": "unit_test_race_conditions_test_lifecycle_w2_timeout_blocks",
-      "confidence_score": 1.0
+      "target": "unit_test_race_conditions_test_lifecycle_w2_timeout_blocks"
     },
     {
       "relation": "rationale_for",
@@ -12124,9 +12124,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_race_conditions.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_race_conditions_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_race_conditions_py"
     },
     {
       "relation": "contains",
@@ -13285,9 +13285,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_engine",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_engine"
     },
     {
       "relation": "contains",
@@ -13295,9 +13295,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_mock_redis",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_mock_redis"
     },
     {
       "relation": "contains",
@@ -13305,9 +13305,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_mock_store",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_mock_store"
     },
     {
       "relation": "contains",
@@ -13315,9 +13315,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_mock_syncer",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_mock_syncer"
     },
     {
       "relation": "contains",
@@ -13325,9 +13325,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_success_returns_transition_result",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_success_returns_transition_result"
     },
     {
       "relation": "contains",
@@ -13335,9 +13335,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_cas_called_with_correct_args",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_cas_called_with_correct_args"
     },
     {
       "relation": "contains",
@@ -13345,9 +13345,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L86",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_event_appended_to_stream",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_event_appended_to_stream"
     },
     {
       "relation": "contains",
@@ -13355,9 +13355,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L102",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_stream_key_is_story_scoped",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_stream_key_is_story_scoped"
     },
     {
       "relation": "contains",
@@ -13365,9 +13365,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L114",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_hash_last_action_ts_written",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_hash_last_action_ts_written"
     },
     {
       "relation": "contains",
@@ -13375,9 +13375,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_cas_failure_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_cas_failure_returns_none"
     },
     {
       "relation": "contains",
@@ -13385,9 +13385,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L145",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_cas_failure_skips_hash_write",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_cas_failure_skips_hash_write"
     },
     {
       "relation": "contains",
@@ -13395,9 +13395,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L162",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_no_hash_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_no_hash_returns_none"
     },
     {
       "relation": "contains",
@@ -13405,9 +13405,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L178",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_noop_skips_cas_and_stream",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_noop_skips_cas_and_stream"
     },
     {
       "relation": "contains",
@@ -13415,9 +13415,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L198",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_extra_fields_written_to_hash",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_extra_fields_written_to_hash"
     },
     {
       "relation": "contains",
@@ -13425,9 +13425,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L210",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_extra_fields_included_in_event",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_extra_fields_included_in_event"
     },
     {
       "relation": "contains",
@@ -13435,9 +13435,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L228",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_label_syncer_called_on_success",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_label_syncer_called_on_success"
     },
     {
       "relation": "contains",
@@ -13445,9 +13445,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L240",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_label_sync_failure_does_not_break_transition",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_label_sync_failure_does_not_break_transition"
     },
     {
       "relation": "contains",
@@ -13455,9 +13455,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L254",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_no_syncer_skips_label_projection",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_no_syncer_skips_label_projection"
     },
     {
       "relation": "contains",
@@ -13465,9 +13465,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L270",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_reenqueue_increments_retry_count",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_reenqueue_increments_retry_count"
     },
     {
       "relation": "contains",
@@ -13475,9 +13475,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L284",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_retrigger_ci_increments_ci_build_retry_count",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_retrigger_ci_increments_ci_build_retry_count"
     },
     {
       "relation": "contains",
@@ -13485,9 +13485,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L302",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_idempotent_second_call_returns_none",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_idempotent_second_call_returns_none"
     },
     {
       "relation": "contains",
@@ -13495,9 +13495,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L330",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_same_state_non_noop_runs_cas",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_same_state_non_noop_runs_cas"
     },
     {
       "relation": "contains",
@@ -13505,9 +13505,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L352",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_event_store_receives_correct_version",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_event_store_receives_correct_version"
     },
     {
       "relation": "contains",
@@ -13515,9 +13515,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L370",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_w2_approved_transitions_to_verified",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_w2_approved_transitions_to_verified"
     },
     {
       "relation": "contains",
@@ -13525,9 +13525,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L384",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_w2_rejected_transitions_to_changes_needed",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_w2_rejected_transitions_to_changes_needed"
     },
     {
       "relation": "contains",
@@ -13535,9 +13535,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L397",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "target": "unit_test_executor_test_merge_completed_transitions_to_merged",
-      "confidence_score": 1.0
+      "target": "unit_test_executor_test_merge_completed_transitions_to_merged"
     },
     {
       "relation": "rationale_for",
@@ -13545,9 +13545,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_executor.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_executor_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_executor_py"
     },
     {
       "relation": "contains",
@@ -14825,9 +14825,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_make_qm",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_make_qm"
     },
     {
       "relation": "contains",
@@ -14835,9 +14835,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_score",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_score"
     },
     {
       "relation": "contains",
@@ -14845,9 +14845,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_score_formula_backlog",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_score_formula_backlog"
     },
     {
       "relation": "contains",
@@ -14855,9 +14855,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_score_formula_in_progress",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_score_formula_in_progress"
     },
     {
       "relation": "contains",
@@ -14865,9 +14865,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_backlog_score_below_active_threshold",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_backlog_score_below_active_threshold"
     },
     {
       "relation": "contains",
@@ -14875,9 +14875,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L66",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_in_progress_score_above_active_threshold_at_ts_zero",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_in_progress_score_above_active_threshold_at_ts_zero"
     },
     {
       "relation": "contains",
@@ -14885,9 +14885,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_state_priorities_ordered",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_state_priorities_ordered"
     },
     {
       "relation": "contains",
@@ -14895,9 +14895,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_active_threshold_equals_in_progress_base",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_active_threshold_equals_in_progress_base"
     },
     {
       "relation": "contains",
@@ -14905,9 +14905,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L87",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_enqueue_non_terminal_calls_zadd",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_enqueue_non_terminal_calls_zadd"
     },
     {
       "relation": "contains",
@@ -14915,9 +14915,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_enqueue_backlog_calls_zadd_with_backlog_score",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_enqueue_backlog_calls_zadd_with_backlog_score"
     },
     {
       "relation": "contains",
@@ -14925,9 +14925,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L101",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_enqueue_all_non_terminal_states_call_zadd",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_enqueue_all_non_terminal_states_call_zadd"
     },
     {
       "relation": "contains",
@@ -14935,9 +14935,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L115",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_enqueue_closed_calls_zrem_not_zadd",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_enqueue_closed_calls_zrem_not_zadd"
     },
     {
       "relation": "contains",
@@ -14945,9 +14945,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_enqueue_abandoned_calls_zrem_not_zadd",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_enqueue_abandoned_calls_zrem_not_zadd"
     },
     {
       "relation": "contains",
@@ -14955,9 +14955,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L129",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_remove_calls_zrem",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_remove_calls_zrem"
     },
     {
       "relation": "contains",
@@ -14965,9 +14965,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L140",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_capacity_available_returns_true_when_count_zero",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_capacity_available_returns_true_when_count_zero"
     },
     {
       "relation": "contains",
@@ -14975,9 +14975,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L145",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_capacity_available_returns_false_when_count_one",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_capacity_available_returns_false_when_count_one"
     },
     {
       "relation": "contains",
@@ -14985,9 +14985,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L150",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_capacity_available_returns_false_when_count_above_one",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_capacity_available_returns_false_when_count_above_one"
     },
     {
       "relation": "contains",
@@ -14995,9 +14995,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L155",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_capacity_available_queries_correct_range",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_capacity_available_queries_correct_range"
     },
     {
       "relation": "contains",
@@ -15005,9 +15005,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L166",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_dequeue_backlog_queries_bounded_range",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_dequeue_backlog_queries_bounded_range"
     },
     {
       "relation": "contains",
@@ -15015,9 +15015,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L175",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_dequeue_backlog_removes_popped_entry",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_dequeue_backlog_removes_popped_entry"
     },
     {
       "relation": "contains",
@@ -15025,9 +15025,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L181",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_dequeue_backlog_returns_story_id",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_dequeue_backlog_returns_story_id"
     },
     {
       "relation": "contains",
@@ -15035,9 +15035,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L186",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_dequeue_backlog_returns_none_when_queue_empty",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_dequeue_backlog_returns_none_when_queue_empty"
     },
     {
       "relation": "contains",
@@ -15045,9 +15045,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L191",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_dequeue_backlog_decodes_bytes_member",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_dequeue_backlog_decodes_bytes_member"
     },
     {
       "relation": "contains",
@@ -15055,9 +15055,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L202",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_fires_on_story_closed",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_fires_on_story_closed"
     },
     {
       "relation": "contains",
@@ -15065,9 +15065,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L211",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_fires_on_story_abandoned",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_fires_on_story_abandoned"
     },
     {
       "relation": "contains",
@@ -15075,9 +15075,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L219",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_does_not_fire_on_non_terminal_state",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_does_not_fire_on_non_terminal_state"
     },
     {
       "relation": "contains",
@@ -15085,9 +15085,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L228",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_does_not_fire_when_capacity_full",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_does_not_fire_when_capacity_full"
     },
     {
       "relation": "contains",
@@ -15095,9 +15095,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L237",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_does_not_fire_when_backlog_empty",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_does_not_fire_when_backlog_empty"
     },
     {
       "relation": "contains",
@@ -15105,9 +15105,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L245",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "target": "unit_test_queue_manager_test_promotion_does_not_error_without_registered_callback",
-      "confidence_score": 1.0
+      "target": "unit_test_queue_manager_test_promotion_does_not_error_without_registered_callback"
     },
     {
       "relation": "rationale_for",
@@ -15115,9 +15115,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_queue_manager.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_queue_manager_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_queue_manager_py"
     },
     {
       "relation": "calls",
@@ -15926,9 +15926,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_make_store",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_make_store"
     },
     {
       "relation": "contains",
@@ -15936,9 +15936,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_make_store_version_mismatch",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_make_store_version_mismatch"
     },
     {
       "relation": "contains",
@@ -15946,9 +15946,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_append_succeeds_when_version_matches",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_append_succeeds_when_version_matches"
     },
     {
       "relation": "contains",
@@ -15956,9 +15956,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_append_raises_on_version_mismatch",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_append_raises_on_version_mismatch"
     },
     {
       "relation": "contains",
@@ -15966,9 +15966,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_append_at_version_zero_succeeds_on_empty_stream",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_append_at_version_zero_succeeds_on_empty_stream"
     },
     {
       "relation": "contains",
@@ -15976,9 +15976,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L72",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_append_dual_write_uses_both_keys",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_append_dual_write_uses_both_keys"
     },
     {
       "relation": "contains",
@@ -15986,9 +15986,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L84",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_version_mismatch_error_message_contains_stream_key",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_version_mismatch_error_message_contains_stream_key"
     },
     {
       "relation": "contains",
@@ -15996,9 +15996,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_read_group_returns_parsed_events",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_read_group_returns_parsed_events"
     },
     {
       "relation": "contains",
@@ -16006,9 +16006,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L111",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_read_group_returns_empty_list_when_no_messages",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_read_group_returns_empty_list_when_no_messages"
     },
     {
       "relation": "contains",
@@ -16016,9 +16016,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_read_group_passes_count_to_xreadgroup",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_read_group_passes_count_to_xreadgroup"
     },
     {
       "relation": "contains",
@@ -16026,9 +16026,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L138",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_create_group_calls_xgroup_create",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_create_group_calls_xgroup_create"
     },
     {
       "relation": "contains",
@@ -16036,9 +16036,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L149",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_create_group_ignores_busygroup_error",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_create_group_ignores_busygroup_error"
     },
     {
       "relation": "contains",
@@ -16046,9 +16046,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L158",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_create_group_reraises_other_errors",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_create_group_reraises_other_errors"
     },
     {
       "relation": "contains",
@@ -16056,9 +16056,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L172",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_ack_calls_xack_with_message_ids",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_ack_calls_xack_with_message_ids"
     },
     {
       "relation": "contains",
@@ -16066,9 +16066,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L181",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "target": "unit_test_event_store_test_ack_with_no_ids_does_not_call_xack",
-      "confidence_score": 1.0
+      "target": "unit_test_event_store_test_ack_with_no_ids_does_not_call_xack"
     },
     {
       "relation": "rationale_for",
@@ -16076,9 +16076,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_event_store.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_event_store_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_event_store_py"
     },
     {
       "relation": "calls",
@@ -16605,9 +16605,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_engine",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_engine"
     },
     {
       "relation": "contains",
@@ -16615,9 +16615,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_make_dispatcher",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_make_dispatcher"
     },
     {
       "relation": "contains",
@@ -16625,9 +16625,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_dispatch_reads_retry_count_from_redis",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_dispatch_reads_retry_count_from_redis"
     },
     {
       "relation": "contains",
@@ -16635,9 +16635,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_dispatch_re_enqueue_does_not_increment_counter",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_dispatch_re_enqueue_does_not_increment_counter"
     },
     {
       "relation": "contains",
@@ -16645,9 +16645,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_dispatch_non_retry_does_not_increment",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_dispatch_non_retry_does_not_increment"
     },
     {
       "relation": "contains",
@@ -16655,9 +16655,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_make_dispatcher_with_registry",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_make_dispatcher_with_registry"
     },
     {
       "relation": "contains",
@@ -16665,9 +16665,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L79",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_registry_escalate_founder_short_circuits",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_registry_escalate_founder_short_circuits"
     },
     {
       "relation": "contains",
@@ -16675,9 +16675,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L101",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_registry_escalate_manager_passed_to_transition",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_registry_escalate_manager_passed_to_transition"
     },
     {
       "relation": "contains",
@@ -16685,9 +16685,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "target": "unit_test_dispatcher_test_registry_no_match_passes_none_to_transition",
-      "confidence_score": 1.0
+      "target": "unit_test_dispatcher_test_registry_no_match_passes_none_to_transition"
     },
     {
       "relation": "rationale_for",
@@ -16695,9 +16695,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/unit/test_dispatcher.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_dispatcher_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_unit_test_dispatcher_py"
     },
     {
       "relation": "contains",
@@ -17059,9 +17059,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py",
-      "target": "integration_conftest_fake_redis_server",
-      "confidence_score": 1.0
+      "target": "integration_conftest_fake_redis_server"
     },
     {
       "relation": "contains",
@@ -17069,9 +17069,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py",
-      "target": "integration_conftest_redis_client",
-      "confidence_score": 1.0
+      "target": "integration_conftest_redis_client"
     },
     {
       "relation": "contains",
@@ -17079,9 +17079,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py",
-      "target": "integration_conftest_redis_factory",
-      "confidence_score": 1.0
+      "target": "integration_conftest_redis_factory"
     },
     {
       "relation": "rationale_for",
@@ -17089,9 +17089,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_conftest_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_conftest_py"
     },
     {
       "relation": "rationale_for",
@@ -17242,9 +17242,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_eventstore_toctou.py",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_eventstore_toctou_py",
-      "target": "integration_test_eventstore_toctou_testeventstoretoctou",
-      "confidence_score": 1.0
+      "target": "integration_test_eventstore_toctou_testeventstoretoctou"
     },
     {
       "relation": "rationale_for",
@@ -17252,9 +17252,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_eventstore_toctou.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_eventstore_toctou_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_eventstore_toctou_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_eventstore_toctou_py"
     },
     {
       "relation": "method",
@@ -17508,9 +17508,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_projector_executor_ordering.py",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_projector_executor_ordering_py",
-      "target": "integration_test_projector_executor_ordering_engine",
-      "confidence_score": 1.0
+      "target": "integration_test_projector_executor_ordering_engine"
     },
     {
       "relation": "contains",
@@ -17518,9 +17518,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_projector_executor_ordering.py",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_projector_executor_ordering_py",
-      "target": "integration_test_projector_executor_ordering_seed_story",
-      "confidence_score": 1.0
+      "target": "integration_test_projector_executor_ordering_seed_story"
     },
     {
       "relation": "contains",
@@ -17528,9 +17528,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_projector_executor_ordering.py",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_projector_executor_ordering_py",
-      "target": "integration_test_projector_executor_ordering_testprojectorexecutorordering",
-      "confidence_score": 1.0
+      "target": "integration_test_projector_executor_ordering_testprojectorexecutorordering"
     },
     {
       "relation": "rationale_for",
@@ -17538,9 +17538,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_projector_executor_ordering.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_projector_executor_ordering_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_projector_executor_ordering_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_projector_executor_ordering_py"
     },
     {
       "relation": "contains",
@@ -17988,9 +17988,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "target": "integration_test_cas_integration_engine",
-      "confidence_score": 1.0
+      "target": "integration_test_cas_integration_engine"
     },
     {
       "relation": "contains",
@@ -17998,9 +17998,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "target": "integration_test_cas_integration_seed_story",
-      "confidence_score": 1.0
+      "target": "integration_test_cas_integration_seed_story"
     },
     {
       "relation": "contains",
@@ -18008,9 +18008,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "target": "integration_test_cas_integration_testcasluaintegration",
-      "confidence_score": 1.0
+      "target": "integration_test_cas_integration_testcasluaintegration"
     },
     {
       "relation": "contains",
@@ -18018,9 +18018,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L175",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "target": "integration_test_cas_integration_testconcurrenttransitions",
-      "confidence_score": 1.0
+      "target": "integration_test_cas_integration_testconcurrenttransitions"
     },
     {
       "relation": "rationale_for",
@@ -18028,9 +18028,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/tests/integration/test_cas_integration.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_cas_integration_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_tests_integration_test_cas_integration_py"
     },
     {
       "relation": "contains",
@@ -18597,9 +18597,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/dispatcher.py",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_dispatcher_py",
-      "target": "aethon_state_machine_dispatcher_read_int",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_dispatcher_read_int"
     },
     {
       "relation": "contains",
@@ -18607,9 +18607,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/dispatcher.py",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_dispatcher_py",
-      "target": "aethon_state_machine_dispatcher_read_str",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_dispatcher_read_str"
     },
     {
       "relation": "contains",
@@ -18617,9 +18617,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/dispatcher.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_dispatcher_py",
-      "target": "aethon_state_machine_dispatcher_commanddispatcher",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_dispatcher_commanddispatcher"
     },
     {
       "relation": "rationale_for",
@@ -18627,9 +18627,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/dispatcher.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_dispatcher_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_dispatcher_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_dispatcher_py"
     },
     {
       "relation": "calls",
@@ -19438,9 +19438,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/transition.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_transition_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_transition_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_transition_py"
     },
     {
       "relation": "rationale_for",
@@ -19458,9 +19458,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_init_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_init_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_init_py"
     },
     {
       "relation": "rationale_for",
@@ -19488,9 +19488,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/event_store.py",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_event_store_py",
-      "target": "aethon_state_machine_event_store_versionmismatcherror",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_event_store_versionmismatcherror"
     },
     {
       "relation": "contains",
@@ -19498,9 +19498,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/event_store.py",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_event_store_py",
-      "target": "aethon_state_machine_event_store_eventstore",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_event_store_eventstore"
     },
     {
       "relation": "rationale_for",
@@ -19508,9 +19508,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/event_store.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_event_store_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_event_store_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_event_store_py"
     },
     {
       "relation": "inherits",
@@ -19820,9 +19820,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_schemavalidationerror",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_schemavalidationerror"
     },
     {
       "relation": "contains",
@@ -19830,9 +19830,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_condition",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_condition"
     },
     {
       "relation": "contains",
@@ -19840,9 +19840,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_transitionrule",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_transitionrule"
     },
     {
       "relation": "contains",
@@ -19850,9 +19850,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_globaloverride",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_globaloverride"
     },
     {
       "relation": "contains",
@@ -19860,9 +19860,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_transitionresult",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_transitionresult"
     },
     {
       "relation": "contains",
@@ -19870,9 +19870,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L119",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_schema",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_schema"
     },
     {
       "relation": "contains",
@@ -19880,9 +19880,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L93",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_eval_condition",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_eval_condition"
     },
     {
       "relation": "contains",
@@ -19890,9 +19890,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L103",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_all_conditions",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_all_conditions"
     },
     {
       "relation": "contains",
@@ -19900,9 +19900,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L112",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_statemachineengine",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_statemachineengine"
     },
     {
       "relation": "contains",
@@ -19910,9 +19910,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_from_dict",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_from_dict"
     },
     {
       "relation": "contains",
@@ -19920,9 +19920,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L129",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_from_file",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_from_file"
     },
     {
       "relation": "contains",
@@ -19930,9 +19930,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L191",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_parse_conditions",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_parse_conditions"
     },
     {
       "relation": "contains",
@@ -19940,9 +19940,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L200",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_parse_schema",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_parse_schema"
     },
     {
       "relation": "contains",
@@ -19950,9 +19950,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L249",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "target": "aethon_state_machine_engine_validate_references",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_engine_validate_references"
     },
     {
       "relation": "rationale_for",
@@ -19960,9 +19960,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/engine.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_engine_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_engine_py"
     },
     {
       "relation": "calls",
@@ -20773,9 +20773,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/projector.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_projector_py",
-      "target": "aethon_state_machine_projector_projector",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_projector_projector"
     },
     {
       "relation": "rationale_for",
@@ -20783,9 +20783,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/projector.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_projector_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_projector_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_projector_py"
     },
     {
       "relation": "method",
@@ -21058,9 +21058,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/retry_policy.py",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_retry_policy_py",
-      "target": "aethon_state_machine_retry_policy_command",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_retry_policy_command"
     },
     {
       "relation": "contains",
@@ -21068,9 +21068,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/retry_policy.py",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_retry_policy_py",
-      "target": "aethon_state_machine_retry_policy_retrypolicy",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_retry_policy_retrypolicy"
     },
     {
       "relation": "rationale_for",
@@ -21078,9 +21078,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/retry_policy.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_retry_policy_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_retry_policy_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_retry_policy_py"
     },
     {
       "relation": "calls",
@@ -21230,9 +21230,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_execute_transition",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_execute_transition"
     },
     {
       "relation": "contains",
@@ -21240,9 +21240,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_read_state_and_context",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_read_state_and_context"
     },
     {
       "relation": "contains",
@@ -21250,9 +21250,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L111",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_cas_state",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_cas_state"
     },
     {
       "relation": "contains",
@@ -21260,9 +21260,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_commit",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_commit"
     },
     {
       "relation": "contains",
@@ -21270,9 +21270,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L147",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_write_hash_fields",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_write_hash_fields"
     },
     {
       "relation": "contains",
@@ -21280,9 +21280,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L165",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "target": "aethon_state_machine_executor_sync_labels",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_executor_sync_labels"
     },
     {
       "relation": "rationale_for",
@@ -21290,9 +21290,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/executor.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_executor_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_executor_py"
     },
     {
       "relation": "calls",
@@ -21569,9 +21569,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/queue_manager.py",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_queue_manager_py",
-      "target": "aethon_state_machine_queue_manager_queuemanager",
-      "confidence_score": 1.0
+      "target": "aethon_state_machine_queue_manager_queuemanager"
     },
     {
       "relation": "rationale_for",
@@ -21579,9 +21579,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/src/aethon_state_machine/queue_manager.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_state_machine_queue_manager_rationale_1",
-      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_queue_manager_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_state_machine_src_aethon_state_machine_queue_manager_py"
     },
     {
       "relation": "method",
@@ -21944,9 +21944,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/CHANGELOG.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_changelog_md",
-      "target": "state_machine_changelog_changelog",
-      "confidence_score": 1.0
+      "target": "state_machine_changelog_changelog"
     },
     {
       "relation": "contains",
@@ -22074,9 +22074,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/state-machine/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_state_machine_readme_md",
-      "target": "state_machine_readme_aethon_state_machine",
-      "confidence_score": 1.0
+      "target": "state_machine_readme_aethon_state_machine"
     },
     {
       "relation": "contains",

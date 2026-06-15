@@ -136,8 +136,8 @@ Cohesion: 0.09
 Nodes (31): Return the label for a state using the provided label map.      Raises UnmappedS, Return the label for a state using the provided label map.      Raises UnmappedS, Return the GitLab label for a pipeline state (enum or string).      Raises Unmap, to_label(), CIPipelineCompleted only writes ci_status — does not write other fields., ImageBuildCompleted must not increment ci_build_retry_count., ImageBuildFailed writes image_status=failed and increments ci_build_retry_count., _make_projector() (+23 more)
 
 ### Community 9 - "Retry Policy Tests"
-Cohesion: 0.1
-Nodes (32): Evaluate transition rules. First match wins., Compute the next state and action from a given state and event.      Routing rul, ESCALATE_MONITOR rule_match → MonitorEscalate action (AC-1, AC-5)., ESCALATE_MANAGER and ESCALATE_MONITOR produce distinct actions., Unit tests for the pure transition function — no Redis, no mocks., Passing rule_match=None should not trigger the ESCALATE_FOUNDER path., test_architect_delegated_pass_false_escalates_to_founder(), test_architect_delegated_pass_true_re_enqueues() (+24 more)
+Cohesion: 0.11
+Nodes (32): Evaluate transition rules. First match wins., Compute the next state and action from a given state and event.      Routing rul, Unit tests for the pure transition function — no Redis, no mocks., DLQ rule below RETRY_CEILING → ReEnqueue in current state., ESCALATE_FOUNDER fires before ESCALATE_MANAGER (order preserved)., test_architect_delegated_pass_false_escalates_to_founder(), test_architect_delegated_pass_true_re_enqueues(), test_backlog_state_returns_noop() (+24 more)
 
 ### Community 10 - "Monitor Escalation Tests (legacy)"
 Cohesion: 0.09
@@ -152,28 +152,28 @@ Cohesion: 0.11
 Nodes (28): policy(), Unit tests for RetryPolicy — pure Command-or-None dispatch logic (AC-5)., Changes_Needed always auto-advances to In_Progress+DispatchWorker1., Changes_Needed always auto-advances to In_Progress+DispatchWorker1., Testing path: In_Progress + pass=True → Testing → DispatchWorker2., Testing path: In_Progress + pass=True → Testing → DispatchWorker2., retry_count == RETRY_CEILING (3) → Manager_Triage → None., rule_match=ESCALATE_FOUNDER short-circuits to Founder_Escalated → None. (+20 more)
 
 ### Community 13 - "Event Store"
-Cohesion: 0.11
-Nodes (8): DEV-164: MONITOR-as-diagnostic-layer — ESCALATE_MONITOR rule + MonitorEscalate a, ESCALATE_MONITOR is a valid RuleAction enum value (AC-1)., MonitorEscalate is a valid Action enum value (AC-1)., _engine_result(), Call engine.transition with a context dict matching transition() args., TestGlobalOverrides, TestImaged, TestTesting
+Cohesion: 0.13
+Nodes (12): Outcome of a transition evaluation., TransitionResult, engine(), Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, transition.py re-exports TransitionResult for backward compat., TestBacklog, TestBackwardCompat, TestBlocked (+4 more)
 
 ### Community 14 - "Dispatcher + CI Gate"
+Cohesion: 0.11
+Nodes (8): DEV-164: MONITOR-as-diagnostic-layer — ESCALATE_MONITOR rule + MonitorEscalate a, ESCALATE_MONITOR is a valid RuleAction enum value (AC-1)., MonitorEscalate is a valid Action enum value (AC-1)., _engine_result(), Call engine.transition with a context dict matching transition() args., TestFounderEscalated, TestGlobalOverrides, TestTesting
+
+### Community 15 - "Engine Tests"
 Cohesion: 0.2
 Nodes (22): _all_conditions(), Condition, _eval_condition(), from_dict(), from_file(), GlobalOverride, _parse_conditions(), _parse_schema() (+14 more)
 
-### Community 15 - "Engine Tests"
+### Community 16 - "Property-Based Tests (legacy)"
 Cohesion: 0.13
 Nodes (14): fake_redis_server(), Shared fixtures for integration tests — TcpFakeServer with Lua support., Session-scoped TcpFakeServer bound to an auto-assigned port., Per-test Redis client. Flushes DB after each test for isolation., Factory for creating per-thread Redis clients (concurrency tests)., redis_client(), redis_factory(), engine() (+6 more)
 
-### Community 16 - "Property-Based Tests (legacy)"
+### Community 17 - "Integration Test Fixtures"
 Cohesion: 0.1
 Nodes (19): 1. Define a schema, 2. Load the engine and evaluate transitions, 3. Wire the executor for Redis-backed atomic transitions, 4. Full wiring example (all components), aethon-state-machine, code:yaml (# my-transitions.yaml), code:python (from aethon_state_machine import StateMachineEngine), code:python (import redis) (+11 more)
 
-### Community 17 - "Integration Test Fixtures"
-Cohesion: 0.15
-Nodes (7): engine(), Tests for the schema-driven StateMachineEngine (Phase 4, Story 9).  Proves the e, TestArchitectDelegated, TestBacklog, TestChangesNeeded, TestInProgress, TestManagerTriage
-
 ### Community 18 - "Engine Founder Escalation"
-Cohesion: 0.15
-Nodes (10): Generic state machine engine — loads schema, evaluates transitions., Generic state machine engine — loads schema, evaluates transitions., Evaluate transition rules. First match wins., Outcome of a transition evaluation., StateMachineEngine, TransitionResult, transition.py re-exports TransitionResult for backward compat., TestBackwardCompat (+2 more)
+Cohesion: 0.14
+Nodes (7): Generic state machine engine — loads schema, evaluates transitions., Generic state machine engine — loads schema, evaluates transitions., Evaluate transition rules. First match wins., StateMachineEngine, TestArchitectDelegated, TestInProgress, TestManagerTriage
 
 ### Community 19 - "Label Syncer API"
 Cohesion: 0.14
@@ -185,7 +185,7 @@ Nodes (13): Property-based and fuzz tests for transition() — AC-1 through AC-5
 
 ### Community 21 - "Community 21"
 Cohesion: 0.18
-Nodes (4): ImageBuildFailed below CI_BUILD_RETRY_CEILING → RetriggerCI, stay Merged., ImageBuildCompleted writes image_sha, image_status=success, last_action_ts., TestFounderEscalated, TestMerged
+Nodes (4): ImageBuildFailed below CI_BUILD_RETRY_CEILING → RetriggerCI, stay Merged., ImageBuildCompleted writes image_sha, image_status=success, last_action_ts., TestImaged, TestMerged
 
 ### Community 22 - "Community 22"
 Cohesion: 0.2
@@ -199,7 +199,7 @@ Nodes (5): DEV-181: State machine enforced as SSOT — no bypass paths to lifecy
 Cohesion: 0.43
 Nodes (7): Unit tests for PipelineRegistry., test_get_repo_unknown_returns_none(), test_load_returns_registry_with_all_repos(), test_produces_image_false_for_state_machine(), test_produces_image_true_for_manager(), test_produces_image_unknown_repo_returns_false(), _write_pipeline_yaml()
 
-### Community 27 - "Community 27"
+### Community 26 - "Community 26"
 Cohesion: 0.33
 Nodes (5): Branch coverage tests for transition.py — fills AC-6 gaps.  Covers the two Found, FounderClosed event from Founder_Escalated → Abandoned + Abandon., FounderResolved event from Founder_Escalated → Blocked + ReEnqueue., test_founder_escalated_founder_closed_goes_to_abandoned(), test_founder_escalated_founder_resolved_goes_to_blocked()
 
@@ -213,7 +213,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `execute_transition()` connect `Executor + CAS Tests` to `Queue Manager`, `Story Hash (legacy)`, `Dispatcher Internals`, `Retry Policy Tests`?**
   _High betweenness centrality (0.178) - this node is a cross-community bridge._
-- **Why does `StateMachineEngine` connect `Engine Founder Escalation` to `Queue Manager`, `Story Hash (legacy)`, `Transition Compat`, `Retry Policy Tests`, `Event Store`, `Dispatcher + CI Gate`, `Engine Tests`, `Integration Test Fixtures`, `Community 21`, `Community 25`, `Community 26`?**
+- **Why does `StateMachineEngine` connect `Engine Founder Escalation` to `Queue Manager`, `Story Hash (legacy)`, `Transition Compat`, `Retry Policy Tests`, `Event Store`, `Dispatcher + CI Gate`, `Engine Tests`, `Property-Based Tests (legacy)`, `Community 21`, `Community 25`?**
   _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Why does `State` connect `Transition Compat` to `Story Hash (legacy)`, `Dispatcher Internals`, `Label Syncer + Projector Tests`, `Dispatcher Tests`, `Retry Policy Tests`?**
   _High betweenness centrality (0.095) - this node is a cross-community bridge._
