@@ -12,6 +12,9 @@ dependencies = ["redis>=5.0", "aethon-rule-registry>=0.1.0", "aethon-circuit-bre
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+aethon_state_machine = ["py.typed"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py313"
