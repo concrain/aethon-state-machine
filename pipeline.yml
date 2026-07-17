@@ -1,16 +1,4 @@
 repos:
-  - repo: concrain-system/aethon/infra/pipeline/manager
-    story_types: [DEV]
-    steps: [lint, test, typecheck, image-build]
-
-  - repo: concrain-system/aethon/infra/pipeline/webhook-receiver
-    story_types: [DEV]
-    steps: [lint, test, typecheck, image-build]
-
-  - repo: concrain-system/aethon/infra/pipeline/event-state
-    story_types: [DEV]
-    steps: [lint, test, typecheck]
-
   - repo: concrain-system/aethon/infra/brain
     story_types: [ARCH]
     steps: []

@@ -10,7 +10,7 @@ from aethon_state_machine.event_store import (
 
 _STREAM = "stream:story:DEV-153"
 _GLOBAL_STREAM = "stream:pipeline:events"
-_GROUP = "cg:projector"
+_GROUP = "cg:test_consumer"
 _CONSUMER = "projector-worker"
 
 

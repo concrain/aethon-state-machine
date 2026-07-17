@@ -36,7 +36,7 @@ def _make_qm(
         redis.zrevrangebyscore.return_value = [backlog_member.encode()]
     else:
         redis.zrevrangebyscore.return_value = []
-    return QueueManager(redis, _PRIORITY, queue_key="story:queue", _now=lambda: _TS), redis
+    return QueueManager(redis, _PRIORITY, queue_key="entity:queue", _now=lambda: _TS), redis
 
 
 def _score(state: str, ts: int) -> int:
@@ -88,14 +88,14 @@ def test_enqueue_non_terminal_calls_zadd():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "in_progress")
     expected_score = _score("in_progress", _TS)
-    redis.zadd.assert_called_once_with("story:queue", {_STORY: expected_score})
+    redis.zadd.assert_called_once_with("entity:queue", {_STORY: expected_score})
 
 
 def test_enqueue_backlog_calls_zadd_with_backlog_score():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "backlog")
     expected_score = _score("backlog", _TS)
-    redis.zadd.assert_called_once_with("story:queue", {_STORY: expected_score})
+    redis.zadd.assert_called_once_with("entity:queue", {_STORY: expected_score})
 
 
 def test_enqueue_all_non_terminal_states_call_zadd():
@@ -115,21 +115,21 @@ def test_enqueue_all_non_terminal_states_call_zadd():
 def test_enqueue_closed_calls_zrem_not_zadd():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "closed")
-    redis.zrem.assert_any_call("story:queue", _STORY)
+    redis.zrem.assert_any_call("entity:queue", _STORY)
     redis.zadd.assert_not_called()
 
 
 def test_enqueue_abandoned_calls_zrem_not_zadd():
     qm, redis = _make_qm()
     qm.enqueue(_STORY, "abandoned")
-    redis.zrem.assert_any_call("story:queue", _STORY)
+    redis.zrem.assert_any_call("entity:queue", _STORY)
     redis.zadd.assert_not_called()
 
 
 def test_remove_calls_zrem():
     qm, redis = _make_qm()
     qm.remove(_STORY)
-    redis.zrem.assert_called_once_with("story:queue", _STORY)
+    redis.zrem.assert_called_once_with("entity:queue", _STORY)
 
 
 # ---------------------------------------------------------------------------
@@ -155,7 +155,7 @@ def test_capacity_available_returns_false_when_count_above_one():
 def test_capacity_available_queries_correct_range():
     qm, redis = _make_qm()
     qm.capacity_available()
-    redis.zcount.assert_called_once_with("story:queue", ACTIVE_THRESHOLD, "+inf")
+    redis.zcount.assert_called_once_with("entity:queue", ACTIVE_THRESHOLD, "+inf")
 
 
 # ---------------------------------------------------------------------------
@@ -168,14 +168,14 @@ def test_dequeue_backlog_queries_bounded_range():
     qm, redis = _make_qm(backlog_member=_STORY)
     qm.dequeue_backlog()
     redis.zrevrangebyscore.assert_called_once_with(
-        "story:queue", ACTIVE_THRESHOLD - 1, 0, start=0, num=1
+        "entity:queue", ACTIVE_THRESHOLD - 1, 0, start=0, num=1
     )
 
 
 def test_dequeue_backlog_removes_popped_entry():
     qm, redis = _make_qm(backlog_member=_STORY)
     qm.dequeue_backlog()
-    redis.zrem.assert_called_once_with("story:queue", _STORY.encode())
+    redis.zrem.assert_called_once_with("entity:queue", _STORY.encode())
 
 
 def test_dequeue_backlog_returns_story_id():

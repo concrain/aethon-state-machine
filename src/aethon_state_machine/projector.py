@@ -11,7 +11,7 @@ from typing import Any
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.label_syncer import LabelSyncer
 
-_PROJECTOR_GROUP = "cg:projector"
+_PROJECTOR_GROUP = "cg:event_projector"
 _PROJECTOR_CONSUMER = "projector-worker"
 
 # Hook type: (redis_client, hash_key, event) -> bool
