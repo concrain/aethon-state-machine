@@ -1,3 +1,11 @@
+---
+module: infra/sidecar/state-machine
+type: library
+owner: god-node
+depends: [infra/sidecar/redis]
+consumers: [infra/gitlab-pipeline/projector]
+---
+
 # aethon-state-machine
 
 Generic schema-driven state machine engine backed by Redis. Provides atomic state
