@@ -2,8 +2,8 @@
 module: infra/sidecar/state-machine
 type: library
 owner: god-node
-depends: [infra/sidecar/redis, infra/sidecar/circuit-breaker]
-consumers: [infra/gitlab-pipeline/projector]
+depends: [infra/sidecar/rule-registry, infra/sidecar/circuit-breaker]
+consumers: [infra/sidecar/chassis]
 last-verified: 2026-08-06
 ---
 
