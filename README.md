@@ -2,8 +2,9 @@
 module: infra/sidecar/state-machine
 type: library
 owner: god-node
-depends: [infra/sidecar/redis]
+depends: [infra/sidecar/redis, infra/sidecar/circuit-breaker]
 consumers: [infra/gitlab-pipeline/projector]
+last-verified: 2026-08-06
 ---
 
 # aethon-state-machine
@@ -15,6 +16,40 @@ and configurable label sync, priority queuing, and event projection.
 The engine is application-agnostic. States, actions, transition rules, and all
 configuration are defined in a YAML or JSON schema. The consuming service owns
 the schema; the engine interprets it.
+
+## How does it work?
+
+```mermaid
+flowchart TD
+    A["execute_transition(entity_id, event)"] --> B["HMGET hash: state + context_fields"]
+    B --> C{state exists?}
+    C -- No --> D["return None"]
+    C -- Yes --> E["engine.transition(state, event, context)"]
+    E --> F{NoOp?}
+    F -- Yes --> G["return TransitionResult (no write)"]
+    F -- No --> H["CAS Lua script (atomic)"]
+
+    subgraph LUA_CAS ["Lua CAS (single Redis eval)"]
+        H --> I{"HGET state == expected?"}
+        I -- Mismatch --> J["return 0"]
+        I -- Match --> K["HSET state = new_state"]
+        K --> L["return 1"]
+    end
+
+    J --> M["return None (another writer won)"]
+    L --> N["HSET timestamp + extra_fields"]
+    N --> O["HINCRBY counter if action in counter_fields"]
+
+    subgraph LUA_APPEND ["EventStore Lua (single Redis eval)"]
+        O --> P{"XLEN == expected_version?"}
+        P -- Mismatch --> Q["raise VersionMismatchError"]
+        P -- Match --> R["XADD entity stream"]
+        R --> S["XADD global stream (if configured)"]
+    end
+
+    S --> T["LabelSyncer.sync (fire-and-forget)"]
+    T --> U["return TransitionResult"]
+```
 
 ## How do I use it?
 
@@ -306,7 +341,11 @@ At least one of `rule_match`, `event`, or `events` must be present.
 | `dispatcher.py` | `CommandDispatcher` | Event consumer group to transition results |
 | `queue_manager.py` | `QueueManager` | Sorted set priority queue with capacity gate |
 | `label_syncer.py` | `LabelSyncer` | State-to-label sync via caller-provided callback |
+| `label_syncer.py` | `to_label()` | Standalone label lookup from state + label map |
 | `retry_policy.py` | `RetryPolicy` | Maps state + context to dispatch commands |
+| `retry_policy.py` | `Command` | Frozen dataclass: `command_type: str`, `expected_version: int` |
+| `queue_manager.py` | `ACTIVE_THRESHOLD` | Score boundary between Backlog and active entries |
+| `queue_manager.py` | `PRIORITY_MULTIPLIER` | Base multiplier for priority score calculation (10^12) |
 
 ## Error handling
 
