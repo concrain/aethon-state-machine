@@ -12,5 +12,6 @@ build/
 .coverage
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 # (GRAPH_REPORT.md / graph.json / graph.html stay tracked — §20)
 graphify-out/
