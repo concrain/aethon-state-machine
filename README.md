@@ -364,3 +364,6 @@ At least one of `rule_match`, `event`, or `events` must be present.
 - All `action` values must exist in `actions` (except `NoOp`, always valid)
 - All `source` states in transitions must exist in `states`
 - `SchemaValidationError` lists every violation (not just the first)
+
+
+Last verified: 2026-08-08
