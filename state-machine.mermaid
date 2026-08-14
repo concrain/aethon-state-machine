@@ -1,0 +1,72 @@
+%%{ init : { "theme" : "default" } }%%
+flowchart TD
+    Open([Open]) --> Backlog([Backlog])
+    Backlog -->|MANAGER promotes when capacity| InProgress
+
+    InProgress[In Progress<br/>MANAGER cuts branch feat/DEV-NNN from main<br/>dispatches WORKER-1<br/>WORKER-1 self-tests: compile + test + lint]
+
+    InProgress -->|pass=true| Testing
+    InProgress -->|pass=false retry less than 3<br/>compile_error/test_failed/lint_failed| InProgress
+    InProgress -->|pass=false retry equal to 3| MgrTriage
+    InProgress -. short-circuit<br/>credit_balance_low<br/>auth_failure .-> FounderEsc
+
+    Testing[Testing<br/>MANAGER opens MR feat to main<br/>dispatches WORKER-2 with story body + diff<br/>CI runs on the MR]
+
+    Testing -->|WORKER-2 pass=true AND CI green<br/>all ACs satisfied| Verified
+    Testing -->|FAIL: AC unsatisfied| ChgNeeded
+    Testing -->|FAIL: CI lint error| ChgNeeded
+    Testing -->|FAIL: CI compile/test error| ChgNeeded
+    Testing -->|FAIL retry equal to 3| MgrTriage
+
+    ChgNeeded[Changes Needed<br/>auto-advance<br/>verdict details + CI errors<br/>become next WORKER-1 prompt]
+    ChgNeeded ==>|loop back| InProgress
+
+    Verified[Verified<br/>auto-advance<br/>post pass-verdict comment]
+    Verified ==>|immediate| Merged
+
+    Merged[Merged<br/>MANAGER pushes branch<br/>merges MR + applies label<br/>fixes known GitLab errors<br/>via rule registry]
+    Merged --> CIWait{CI build<br/>complete?}
+
+    CIWait -->|success| ImageCheck{image_required<br/>= true?}
+    CIWait -->|fail or timeout| Blocked
+
+    ImageCheck -->|yes| Imaged
+    ImageCheck -->|no| DeployCheck
+
+    Imaged[Imaged<br/>auto-advance<br/>post audit comment<br/>image SHA recorded]
+    Imaged ==>|immediate| DeployCheck
+
+    DeployCheck{deploy_required<br/>AND deploy_target_ip<br/>present?}
+    DeployCheck -->|yes| Deployed
+    DeployCheck -->|no| Closed
+
+    Deployed[Deployed<br/>MANAGER pushes image to deploy_target_ip<br/>verifies service responds<br/>records deploy SHA]
+    Deployed -->|deploy success| Closed
+    Deployed -->|deploy fail| Blocked
+
+    Closed([Closed - terminal success])
+
+    Blocked[Blocked<br/>rule registry classifies<br/>MonitorAlert recorded]
+    Blocked -->|rule = retryable retry less than 2| Blocked
+    Blocked -->|rule = retryable retry succeeded| ReEnq
+    Blocked -->|rule = non-retryable OR retry exhausts| MgrTriage
+
+    MgrTriage[Manager Triage<br/>MANAGER CL3 LLM consumes<br/>structured MonitorAlert<br/>1 round only]
+    MgrTriage -->|resolution actionable<br/>close-and-refile / scope-fix / env-bump| ReEnq
+    MgrTriage -->|MANAGER cannot resolve| ArchDel
+
+    ArchDel[Architect Delegated<br/>publishes to aethon:architect_delegations<br/>per ADR-041 timeout 24h]
+    ArchDel -->|ARCHITECT response actionable| ReEnq
+    ArchDel -->|ARCHITECT cannot resolve OR timeout| FounderEsc
+
+    FounderEsc[Founder Escalated<br/>structured note posted<br/>pipeline halts until<br/>founder label transition]
+    FounderEsc -->|founder applies actionable label| ReEnq
+    FounderEsc -->|founder closes OR applies Abandoned| Abandoned
+
+    ReEnq[re-enqueue at last board state]
+    ReEnq -.-> Backlog
+    ReEnq -.-> InProgress
+    ReEnq -.-> Testing
+    ReEnq -.-> Merged
+
+    Abandoned([Abandoned - terminal fail])
