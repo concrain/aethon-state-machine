@@ -30,7 +30,7 @@ twine = ">=5.0"
 default = { features = ["dev"], solve-group = "default" }
 
 [tasks]
-test = "pytest tests/ -v --cov=aethon_state_machine --cov-report=term-missing --cov-fail-under=92"
+test = "pytest tests/ -v --cov=aethon_state_machine --cov-report=term-missing --cov-report=json --cov-fail-under=92"
 lint = "ruff check src/"
 typecheck = "pyright src/"
 build = "python -m build"
