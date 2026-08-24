@@ -5,7 +5,7 @@ owner: god-node
 depends: [infra/sidecar/rule-registry, infra/sidecar/circuit-breaker]
 consumers: [infra/sidecar/chassis]
 related: [brain:rule:internal-state-identifiers, brain:arch:distributed-patterns]
-last-verified: 2026-08-14T05:35:00Z
+last-verified: 2026-08-24T06:25:19Z
 ---
 
 # aethon-state-machine
@@ -367,4 +367,4 @@ At least one of `rule_match`, `event`, or `events` must be present.
 - `SchemaValidationError` lists every violation (not just the first)
 
 
-Last verified: 2026-08-08
+Last verified: 2026-08-24
