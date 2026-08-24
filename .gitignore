@@ -16,3 +16,4 @@ __pycache__/
 # (GRAPH_REPORT.md / graph.json / graph.html stay tracked — §20)
 graphify-out/
 .mypy_cache/
+coverage.json
