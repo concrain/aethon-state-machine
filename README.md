@@ -5,7 +5,7 @@ owner: god-node
 depends: [infra/sidecar/rule-registry, infra/sidecar/circuit-breaker]
 consumers: [infra/sidecar/chassis]
 related: [brain:rule:internal-state-identifiers, brain:arch:distributed-patterns]
-last-verified: 2026-08-24T17:40:14Z
+last-verified: 2026-10-10T03:20:51Z
 ---
 
 # aethon-state-machine
