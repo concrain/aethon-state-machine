@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 _CAS_SCRIPT = """\
 local current = redis.call("HGET", KEYS[1], "state")
 if current == ARGV[1] then
-    redis.call("HSET", KEYS[1], "state", ARGV[2])
+    redis.call("HSET", KEYS[1], "state", ARGV[2], "updated_at", ARGV[3])
     return 1
 end
 return 0
@@ -69,13 +69,14 @@ def execute_transition(
     if result.next_state == state and result.action == "NoOp":
         return result
 
-    if not _cas_state(redis_client, hash_key, state, result.next_state):
+    ts = str(int(time.time()))
+    if not _cas_state(redis_client, hash_key, state, result.next_state, ts):
         return None
 
     stream_key = f"{stream_prefix}{entity_id}"
     _commit(
         redis_client, event_store, hash_key, stream_key,
-        entity_id, result, event_type, extra_fields, counter_fields or {},
+        entity_id, result, event_type, extra_fields, counter_fields or {}, ts,
     )
     _sync_labels(label_syncer, entity_id, state, result.next_state)
 
@@ -109,10 +110,10 @@ def _read_state_and_context(
 
 
 def _cas_state(
-    redis_client: Any, hash_key: str, expected: str, new: str,
+    redis_client: Any, hash_key: str, expected: str, new: str, ts: str,
 ) -> bool:
-    """Atomic CAS on state field. Returns True on success."""
-    ok = redis_client.eval(_CAS_SCRIPT, 1, hash_key, expected, new)
+    """Atomic CAS on state + updated_at fields. Returns True on success."""
+    ok = redis_client.eval(_CAS_SCRIPT, 1, hash_key, expected, new, ts)
     if not ok:
         logger.info("CAS failed for %s: expected %s", hash_key, expected)
     return bool(ok)
@@ -128,9 +129,9 @@ def _commit(
     event_type: str,
     extra_fields: dict[str, str] | None,
     counter_fields: dict[str, str],
+    ts: str,
 ) -> None:
     """Write extra fields, increment counters, append event to stream."""
-    ts = str(int(time.time()))
     _write_hash_fields(redis_client, hash_key, result.action, ts, extra_fields, counter_fields)
     event: dict[str, str] = {
         "event_type": event_type,

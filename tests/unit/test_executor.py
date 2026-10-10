@@ -78,9 +78,13 @@ def test_cas_called_with_correct_args(engine):
         context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
         extra_context={"pass": True},
     )
-    redis.eval.assert_called_once_with(
-        _CAS_SCRIPT, 1, _HASH_KEY, "in_progress", "testing",
-    )
+    args = redis.eval.call_args[0]
+    assert args[0] == _CAS_SCRIPT
+    assert args[1] == 1
+    assert args[2] == _HASH_KEY
+    assert args[3] == "in_progress"
+    assert args[4] == "testing"
+    assert args[5]  # ts — non-empty timestamp string
 
 
 def test_event_appended_to_stream(engine):

@@ -75,7 +75,7 @@ class TestCasLuaIntegration:
         redis_client.hset("state:story:DEV-101", "state", "in_progress")
 
         # CAS expects "backlog" but current is "in_progress" — must reject
-        ok = redis_client.eval(_CAS_SCRIPT, 1, "state:story:DEV-101", "backlog", "testing")
+        ok = redis_client.eval(_CAS_SCRIPT, 1, "state:story:DEV-101", "backlog", "testing", "12345")
         assert ok == 0
 
         # State unchanged
@@ -83,14 +83,16 @@ class TestCasLuaIntegration:
         assert actual == "in_progress"
 
     def test_cas_lua_accepts_match(self, redis_client) -> None:
-        """Lua CAS script returns 1 and swaps state when expected matches."""
+        """Lua CAS script returns 1 and swaps state + updated_at when expected matches."""
         redis_client.hset("state:story:DEV-102a", "state", "backlog")
 
-        ok = redis_client.eval(_CAS_SCRIPT, 1, "state:story:DEV-102a", "backlog", "in_progress")
+        ok = redis_client.eval(_CAS_SCRIPT, 1, "state:story:DEV-102a", "backlog", "in_progress", "12345")
         assert ok == 1
 
         actual = redis_client.hget("state:story:DEV-102a", "state")
         assert actual == "in_progress"
+        updated = redis_client.hget("state:story:DEV-102a", "updated_at")
+        assert updated == "12345"
 
     def test_event_appended_to_stream(self, redis_client, engine) -> None:
         """Successful transition appends event to per-story stream."""
