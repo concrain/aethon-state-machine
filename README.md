@@ -33,12 +33,12 @@ flowchart TD
     subgraph LUA_CAS ["Lua CAS (single Redis eval)"]
         H --> I{"HGET state == expected?"}
         I -- Mismatch --> J["return 0"]
-        I -- Match --> K["HSET state = new_state"]
+        I -- Match --> K["HSET state + updated_at (atomic)"]
         K --> L["return 1"]
     end
 
     J --> M["return None (another writer won)"]
-    L --> N["HSET timestamp + extra_fields"]
+    L --> N["HSET extra_fields"]
     N --> O["HINCRBY counter if action in counter_fields"]
 
     subgraph LUA_APPEND ["EventStore Lua (single Redis eval)"]
@@ -202,8 +202,8 @@ The executor performs these steps atomically:
 
 1. **HMGET** — read current state + context fields from the Redis hash
 2. **Engine** — evaluate `engine.transition(state, event, context)`
-3. **CAS** — Lua script: compare current state, swap if match
-4. **HSET** — write timestamp + extra fields to hash
+3. **CAS** — Lua script: compare current state, swap state + updated_at atomically if match
+4. **HSET** — write extra fields to hash
 5. **HINCRBY** — increment counter if action matches `counter_fields`
 6. **XADD** — append event to per-entity stream (+ optional global stream)
 7. **Label sync** — fire-and-forget via `LabelSyncer` (optional)
