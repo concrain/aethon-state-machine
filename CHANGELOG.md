@@ -7,6 +7,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-15
+
+phase 5: the event store's second key by presence
+
+
 ## [2.0.0] — 2026-12-15
 
 ### Removed
