@@ -7,6 +7,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-15
+
 ### Removed
 
 - The pipeline domain leaves the lib: `CommandDispatcher`, `QueueManager`, `Projector`, `LabelSyncer`/`to_label`, the `transition` shim, and the `aethon-rule-registry`/`aethon-circuit-breaker` dependencies. `execute_transition` takes `after=` (a callable) in place of `label_syncer=`.
