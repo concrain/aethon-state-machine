@@ -11,7 +11,6 @@ from aethon_state_machine.executor import (
     _CAS_SCRIPT,
     execute_transition,
 )
-from aethon_state_machine.label_syncer import LabelSyncer
 
 _STORY = "DEV-332"
 _HASH_PREFIX = "state:story:"
@@ -49,7 +48,7 @@ def _mock_store() -> MagicMock:
 
 
 def _mock_syncer() -> MagicMock:
-    return MagicMock(spec=LabelSyncer)
+    return MagicMock()
 
 
 # ---------------------------------------------------------------------------
@@ -229,33 +228,33 @@ def test_extra_fields_included_in_event(engine):
 # ---------------------------------------------------------------------------
 
 
-def test_label_syncer_called_on_success(engine):
+def test_after_hook_called_on_success(engine):
     redis = _mock_redis("in_progress")
     syncer = _mock_syncer()
     execute_transition(
         redis, _mock_store(), _STORY, "WorkerCompleted",
         engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
         context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
-        extra_context={"pass": True}, label_syncer=syncer,
+        extra_context={"pass": True}, after=syncer,
     )
-    syncer.sync.assert_called_once_with(_STORY, "in_progress", "testing")
+    syncer.assert_called_once_with(_STORY, "in_progress", "testing")
 
 
-def test_label_sync_failure_does_not_break_transition(engine):
+def test_after_hook_failure_does_not_break_transition(engine):
     redis = _mock_redis("in_progress")
     syncer = _mock_syncer()
-    syncer.sync.side_effect = ConnectionError("GitLab down")
+    syncer.side_effect = ConnectionError("GitLab down")
     result = execute_transition(
         redis, _mock_store(), _STORY, "WorkerCompleted",
         engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
         context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
-        extra_context={"pass": True}, label_syncer=syncer,
+        extra_context={"pass": True}, after=syncer,
     )
     assert result is not None
     assert result.next_state == "testing"
 
 
-def test_no_syncer_skips_label_projection(engine):
+def test_no_hook_skips_projection(engine):
     redis = _mock_redis("in_progress")
     result = execute_transition(
         redis, _mock_store(), _STORY, "WorkerCompleted",

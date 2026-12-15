@@ -14,7 +14,7 @@ from typing import Any
 
 from aethon_state_machine.engine import StateMachineEngine, TransitionResult
 from aethon_state_machine.event_store import EventStore
-from aethon_state_machine.label_syncer import LabelSyncer
+from collections.abc import Callable
 
 logger = logging.getLogger(__name__)
 
@@ -43,9 +43,9 @@ def execute_transition(
     counter_fields: dict[str, str] | None = None,
     extra_context: dict[str, Any] | None = None,
     extra_fields: dict[str, str] | None = None,
-    label_syncer: LabelSyncer | None = None,
+    after: Callable[[str, str, str], None] | None = None,
 ) -> TransitionResult | None:
-    """Execute a state transition: CAS -> hash write -> stream -> label sync.
+    """Execute a state transition: CAS -> hash write -> stream -> the caller's after hook.
 
     Returns TransitionResult on success, None if CAS failed (state moved).
 
@@ -78,7 +78,7 @@ def execute_transition(
         redis_client, event_store, hash_key, stream_key,
         entity_id, result, event_type, extra_fields, counter_fields or {}, ts,
     )
-    _sync_labels(label_syncer, entity_id, state, result.next_state)
+    _after(after, entity_id, state, result.next_state)
 
     logger.info(
         "execute_transition %s: %s -> %s (action=%s)",
@@ -163,19 +163,16 @@ def _write_hash_fields(
         redis_client.hincrby(hash_key, counter_field, 1)
 
 
-def _sync_labels(
-    syncer: LabelSyncer | None,
+def _after(
+    hook: Callable[[str, str, str], None] | None,
     entity_id: str,
     old_state: str,
     new_state: str,
 ) -> None:
-    """Fire-and-forget label projection. Non-fatal."""
-    if syncer is None:
+    """The caller's projection of a committed transition; its failure never undoes the transition."""
+    if hook is None:
         return
     try:
-        syncer.sync(entity_id, old_state, new_state)
+        hook(entity_id, old_state, new_state)
     except Exception:
-        logger.exception(
-            "Label sync failed for %s (%s -> %s); transition committed",
-            entity_id, old_state, new_state,
-        )
+        logger.exception("after-transition hook failed for %s (%s -> %s); transition committed", entity_id, old_state, new_state)

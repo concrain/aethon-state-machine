@@ -2,7 +2,7 @@
 module: infra/sidecar/state-machine
 type: library
 owner: god-node
-depends: [infra/sidecar/rule-registry, infra/sidecar/circuit-breaker]
+depends: []
 consumers: [infra/sidecar/chassis]
 related: [brain:rule:internal-state-identifiers, brain:arch:distributed-patterns]
 last-verified: 2026-10-10T03:20:51Z
@@ -48,7 +48,7 @@ flowchart TD
         R --> S["XADD global stream (if configured)"]
     end
 
-    S --> T["LabelSyncer.sync (fire-and-forget)"]
+    S --> T["after hook (the caller's projection; its failure never undoes the transition)"]
     T --> U["return TransitionResult"]
 ```
 
@@ -206,76 +206,9 @@ The executor performs these steps atomically:
 4. **HSET** — write extra fields to hash
 5. **HINCRBY** — increment counter if action matches `counter_fields`
 6. **XADD** — append event to per-entity stream (+ optional global stream)
-7. **Label sync** — fire-and-forget via `LabelSyncer` (optional)
+7. **after** — the caller's hook `(entity_id, old_state, new_state)`; its failure is logged, the transition stands
 
 If CAS fails (another writer moved the state), returns `None` — no side effects.
-
-### 4. Full wiring example (all components)
-
-```python
-import redis
-from aethon_state_machine import (
-    StateMachineEngine,
-    EventStore,
-    Projector,
-    CommandDispatcher,
-    QueueManager,
-    LabelSyncer,
-    execute_transition,
-)
-
-r = redis.Redis()
-engine = StateMachineEngine.from_file("my-transitions.yaml")
-
-# Event store — atomic append with optional global stream
-store = EventStore(r, global_stream="stream:all:events")
-
-# Projector — copies event fields to state hash
-projector = Projector(
-    r, store,
-    direct_fields=("version", "last_action_ts", "retry_count"),
-    hash_prefix="state:entity:",
-)
-
-# Dispatcher — reads events from a consumer group, evaluates transitions
-dispatcher = CommandDispatcher(
-    r, store, engine,
-    hash_prefix="state:entity:",
-    consumer_group="cg:dispatcher",
-    consumer_name="worker-1",
-)
-
-# Queue manager — sorted set priority queue with capacity gate
-queue = QueueManager(
-    r,
-    priority_ordering={"failed": 3, "review": 2, "active": 1, "pending": 0},
-    queue_key="entity:queue",
-    terminal_states=frozenset({"done", "failed"}),
-)
-
-# Label syncer — maps states to labels via caller-provided callback
-def sync_labels(entity_id, old_label, new_label):
-    # Your API call here (GitLab, Jira, Linear, etc.)
-    ...
-
-syncer = LabelSyncer(
-    label_map={"pending": None, "active": "In Progress", "review": "Review",
-               "done": None, "failed": "Blocked"},
-    sync_fn=sync_labels,
-)
-
-# Execute a transition
-result = execute_transition(
-    r, store, "entity-42", "WorkDone",
-    engine=engine,
-    hash_prefix="state:entity:",
-    stream_prefix="stream:entity:",
-    context_fields=("retry_count",),
-    counter_fields={"Retry": "retry_count"},
-    extra_context={"pass": True},
-    label_syncer=syncer,
-)
-```
 
 ## Schema reference
 
@@ -336,17 +269,10 @@ At least one of `rule_match`, `event`, or `events` must be present.
 | `engine.py` | `StateMachineEngine` | Schema loader + flat-table transition evaluator |
 | `engine.py` | `TransitionResult` | Frozen dataclass: `next_state: str`, `action: str` |
 | `engine.py` | `SchemaValidationError` | Raised on malformed schemas |
-| `executor.py` | `execute_transition()` | Atomic CAS + event append + label sync |
+| `executor.py` | `execute_transition()` | Atomic CAS + event append + the after hook |
 | `event_store.py` | `EventStore` | Atomic Lua append with version check |
-| `projector.py` | `Projector` | Event replay to state hash (direct fields + hooks) |
-| `dispatcher.py` | `CommandDispatcher` | Event consumer group to transition results |
-| `queue_manager.py` | `QueueManager` | Sorted set priority queue with capacity gate |
-| `label_syncer.py` | `LabelSyncer` | State-to-label sync via caller-provided callback |
-| `label_syncer.py` | `to_label()` | Standalone label lookup from state + label map |
 | `retry_policy.py` | `RetryPolicy` | Maps state + context to dispatch commands |
 | `retry_policy.py` | `Command` | Frozen dataclass: `command_type: str`, `expected_version: int` |
-| `queue_manager.py` | `ACTIVE_THRESHOLD` | Score boundary between Backlog and active entries |
-| `queue_manager.py` | `PRIORITY_MULTIPLIER` | Base multiplier for priority score calculation (10^12) |
 
 ## Error handling
 

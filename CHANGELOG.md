@@ -5,6 +5,16 @@ All notable changes to `aethon-state-machine` are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Removed
+
+- The pipeline domain leaves the lib: `CommandDispatcher`, `QueueManager`, `Projector`, `LabelSyncer`/`to_label`, the `transition` shim, and the `aethon-rule-registry`/`aethon-circuit-breaker` dependencies. `execute_transition` takes `after=` (a callable) in place of `label_syncer=`.
+
+### Added
+
+- `aethon-machine step FILE STATE EVENT [k=v...]`: the engine as a CLI; prints `NEXT ACTION`.
+
 ## [1.0.0] - 2026-05-31
 
 ### Changed

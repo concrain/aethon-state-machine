@@ -14,7 +14,6 @@ from unittest.mock import MagicMock
 from aethon_state_machine.engine import StateMachineEngine, TransitionResult
 from aethon_state_machine.event_store import EventStore
 from aethon_state_machine.executor import execute_transition
-from aethon_state_machine.label_syncer import LabelSyncer
 
 _STORY = "DEV-369"
 _HASH_PREFIX = "state:story:"
@@ -225,14 +224,14 @@ def test_label_failure_does_not_rollback_cas(engine):
     """Label sync raises but CAS already committed — state is correct."""
     redis = _mock_redis("in_progress")
     store = _mock_store()
-    syncer = MagicMock(spec=LabelSyncer)
-    syncer.sync.side_effect = ConnectionError("GitLab 502")
+    syncer = MagicMock()
+    syncer.side_effect = ConnectionError("GitLab 502")
 
     result = execute_transition(
         redis, store, _STORY, "WorkerCompleted",
         engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
         context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
-        extra_context={"pass": True}, label_syncer=syncer,
+        extra_context={"pass": True}, after=syncer,
     )
 
     assert result is not None
@@ -244,15 +243,15 @@ def test_label_failure_does_not_rollback_cas(engine):
     # Syncer was called and failed — but transition still returned
 
 
-def test_label_failure_on_block_still_commits(engine):
+def test_hook_failure_on_block_still_commits(engine):
     """Block with label failure — state transitions to blocked anyway."""
     redis = _mock_redis("testing")
     store = _mock_store()
-    syncer = MagicMock(spec=LabelSyncer)
-    syncer.sync.side_effect = TimeoutError("label sync timeout")
+    syncer = MagicMock()
+    syncer.side_effect = TimeoutError("label sync timeout")
 
     result = execute_transition(
-        redis, store, _STORY, "StoryBlocked", label_syncer=syncer,
+        redis, store, _STORY, "StoryBlocked", after=syncer,
         engine=engine, hash_prefix=_HASH_PREFIX, stream_prefix=_STREAM_PREFIX,
         context_fields=_CONTEXT_FIELDS, counter_fields=_COUNTER_FIELDS,
     )
