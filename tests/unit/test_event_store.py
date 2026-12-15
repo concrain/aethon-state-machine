@@ -43,7 +43,7 @@ def test_append_succeeds_when_version_matches():
 
     mock_redis.eval.assert_called_once()
     call_args = mock_redis.eval.call_args
-    # KEYS: stream_key, _GLOBAL_STREAM
+    # the script keys: stream_key, _GLOBAL_STREAM
     assert call_args[0][1] == 2  # numkeys
     assert call_args[0][2] == _STREAM
     assert call_args[0][3] == _GLOBAL_STREAM
@@ -70,7 +70,7 @@ def test_append_at_version_zero_succeeds_on_empty_stream():
 
 
 def test_append_dual_write_uses_both_keys():
-    """AC-1: Lua script receives both per-story and global stream as KEYS."""
+    """AC-1: Lua script receives both per-story and global stream as its two keys."""
     store, mock_redis = _make_store(eval_return=1)
 
     store.append(_STREAM, {"type": "StoryOpened"}, expected_version=0)

@@ -14,7 +14,7 @@ if current ~= tonumber(ARGV[1]) then
     )
 end
 redis.call("XADD", KEYS[1], "*", unpack(ARGV, 2))
-if #KEYS > 1 then
+if KEYS[2] then
     redis.call("XADD", KEYS[2], "*", unpack(ARGV, 2))
 end
 return current + 1
