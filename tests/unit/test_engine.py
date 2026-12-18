@@ -13,7 +13,6 @@ from aethon_state_machine.engine import (
     StateMachineEngine,
     TransitionResult,
 )
-from aethon_state_machine.transition import TransitionResult as _BackcompatTR
 
 _FIXTURE = Path(__file__).parent.parent / "fixtures" / "pipeline-transitions.yaml"
 
@@ -60,12 +59,6 @@ class TestLoader:
 # ---------------------------------------------------------------------------
 # Validation tests
 # ---------------------------------------------------------------------------
-
-
-class TestBackwardCompat:
-    def test_transition_module_reexports_transition_result(self) -> None:
-        """transition.py re-exports TransitionResult for backward compat."""
-        assert _BackcompatTR is TransitionResult
 
 
 class TestValidation:

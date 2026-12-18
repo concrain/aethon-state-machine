@@ -14,7 +14,7 @@ def test_step_prints_next_and_action(capsys):
 
 def test_rows_lists_every_transition(capsys):
     assert main(["rows", _FIXTURE]) == 0
-    assert "in_progress WorkerCompleted testing DispatchWorker2" in capsys.readouterr().out
+    assert "in_progress * testing DispatchWorker2" in capsys.readouterr().out
 
 
 def test_usage(capsys):
