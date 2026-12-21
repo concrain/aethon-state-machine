@@ -5,7 +5,7 @@ owner: god-node
 depends: []
 consumers: [infra/sidecar/chassis]
 related: [rules:rule:internal-state-identifiers, knowledge:arch:distributed-patterns]
-last-verified: 2026-12-18T23:18:41Z
+last-verified: 2026-12-21T12:02:49Z
 ---
 
 # aethon-state-machine
