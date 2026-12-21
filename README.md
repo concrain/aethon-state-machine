@@ -4,7 +4,7 @@ type: library
 owner: god-node
 depends: []
 consumers: [infra/sidecar/chassis]
-related: [brain:rule:internal-state-identifiers, brain:arch:distributed-patterns]
+related: [rules:rule:internal-state-identifiers, knowledge:arch:distributed-patterns]
 last-verified: 2026-12-18T23:18:41Z
 ---
 
