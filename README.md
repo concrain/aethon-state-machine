@@ -18,6 +18,24 @@ The engine is application-agnostic. States, actions, transition rules, and all
 configuration are defined in a YAML or JSON schema. The consuming service owns
 the schema; the engine interprets it.
 
+## Install
+
+This package is part of the aethon sidecar family. Clone it beside the other packages with the one-command bootstrap in the [aethon-chassis README](https://github.com/concrain/aethon-chassis#workspace-layout), then add it to your `pixi.toml` as a path dependency:
+
+```toml
+[pypi-dependencies]
+aethon-state-machine = { path = "../state-machine", editable = true }
+```
+
+Or take it through the chassis, which re-exports every sidecar from one install:
+
+```toml
+[pypi-dependencies]
+aethon-chassis = { path = "../chassis", editable = true }
+```
+
+Source: https://github.com/concrain/aethon-state-machine
+
 ## How does it work?
 
 ```mermaid
