@@ -81,7 +81,7 @@ if result is None:
 flowchart TD
     call["execute_transition(entity, event)"] --> read["HMGET state + context fields"]
     read --> eval["engine.transition(state, event, context)"]
-    eval -- NoOp --> ret0[return, no write]
+    eval -- NoOp --> ret0["return · no write"]
     eval -- next_state --> cas["Lua CAS: HGET state == expected? → HSET state, updated_at"]
     cas -- mismatch --> lost[return None]
     cas -- ok --> extra["HSET extra fields · HINCRBY counter"]
